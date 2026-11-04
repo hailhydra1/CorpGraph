@@ -1,0 +1,66 @@
+{
+  "accounts": {
+    "accounting_reference_date": {
+      "day": "31",
+      "month": "10"
+    },
+    "last_accounts": {
+      "made_up_to": "2024-10-31",
+      "period_end_on": "2024-10-31",
+      "period_start_on": "2023-11-01",
+      "type": "total-exemption-full"
+    },
+    "next_accounts": {
+      "due_on": "2026-07-31",
+      "overdue": true,
+      "period_end_on": "2025-10-31",
+      "period_start_on": "2024-11-01"
+    },
+    "next_due": "2026-07-31",
+    "next_made_up_to": "2025-10-31",
+    "overdue": true
+  },
+  "can_file": true,
+  "company_name": "BAKERY ANDANTE LIMITED",
+  "company_number": "SC241685",
+  "company_status": "liquidation",
+  "confirmation_statement": {
+    "last_made_up_to": "2024-12-01",
+    "next_due": "2025-12-15",
+    "next_made_up_to": "2025-12-01",
+    "overdue": true
+  },
+  "date_of_creation": "2002-12-31",
+  "etag": "26f883e99116a7fbda144f5db92e3c59c744a098",
+  "has_been_liquidated": false,
+  "has_charges": false,
+  "has_insolvency_history": true,
+  "jurisdiction": "scotland",
+  "last_full_members_list_date": "2015-12-31",
+  "links": {
+    "persons_with_significant_control": "/company/SC241685/persons-with-significant-control",
+    "self": "/company/SC241685",
+    "filing_history": "/company/SC241685/filing-history",
+    "insolvency": "/company/SC241685/insolvency",
+    "officers": "/company/SC241685/officers"
+  },
+  "previous_company_names": [
+    {
+      "ceased_on": "2011-09-12",
+      "effective_from": "2002-12-31",
+      "name": "THE NATURAL BREAD COMPANY LIMITED"
+    }
+  ],
+  "registered_office_address": {
+    "address_line_1": "8 Walker Street",
+    "locality": "Edinburgh",
+    "postal_code": "EH3 7LA"
+  },
+  "registered_office_is_in_dispute": false,
+  "sic_codes": [
+    "47240"
+  ],
+  "type": "ltd",
+  "undeliverable_registered_office_address": false,
+  "has_super_secure_pscs": false
+}

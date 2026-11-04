@@ -1,0 +1,59 @@
+{
+  "accounts": {
+    "accounting_reference_date": {
+      "day": "31",
+      "month": "10"
+    },
+    "last_accounts": {
+      "made_up_to": "2025-10-31",
+      "period_end_on": "2025-10-31",
+      "period_start_on": "2024-11-01",
+      "type": "total-exemption-full"
+    },
+    "next_accounts": {
+      "due_on": "2027-07-31",
+      "overdue": false,
+      "period_end_on": "2026-10-31",
+      "period_start_on": "2025-11-01"
+    },
+    "next_due": "2027-07-31",
+    "next_made_up_to": "2026-10-31",
+    "overdue": false
+  },
+  "can_file": true,
+  "company_name": "BAKERY AND CATERING SUPPLIES LIMITED",
+  "company_number": "04095977",
+  "company_status": "active",
+  "confirmation_statement": {
+    "last_made_up_to": "2026-02-20",
+    "next_due": "2027-03-06",
+    "next_made_up_to": "2027-02-20",
+    "overdue": false
+  },
+  "date_of_creation": "2000-10-25",
+  "etag": "12ccd27af49a153e255679b48846ba43418027d6",
+  "has_been_liquidated": false,
+  "has_charges": false,
+  "has_insolvency_history": false,
+  "jurisdiction": "england-wales",
+  "last_full_members_list_date": "2015-10-25",
+  "links": {
+    "persons_with_significant_control": "/company/04095977/persons-with-significant-control",
+    "self": "/company/04095977",
+    "filing_history": "/company/04095977/filing-history",
+    "officers": "/company/04095977/officers"
+  },
+  "registered_office_address": {
+    "address_line_1": "C/O Murugesu & Associates",
+    "address_line_2": "77 Milson Road West Kensington",
+    "locality": "London",
+    "postal_code": "W14 0LH"
+  },
+  "registered_office_is_in_dispute": false,
+  "sic_codes": [
+    "46390"
+  ],
+  "type": "ltd",
+  "undeliverable_registered_office_address": false,
+  "has_super_secure_pscs": false
+}

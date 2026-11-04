@@ -1,0 +1,32 @@
+{
+  "active_count": 0,
+  "etag": "7dd0558da91b3b1257f4b518fcdca8c1a2cb0004",
+  "items": [
+    {
+      "appointed_on": "2021-05-12",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "England",
+      "name": "SURNAME1, Forename1",
+      "nationality": "British",
+      "officer_role": "director"
+    },
+    {
+      "appointed_on": "2021-05-12",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "United Kingdom",
+      "name": "SURNAME2, Forename2",
+      "nationality": "British",
+      "officer_role": "director",
+      "resigned_on": "2024-08-14"
+    }
+  ],
+  "items_per_page": 100,
+  "kind": "officer-list",
+  "links": {
+    "self": "/company/13391258/officers"
+  },
+  "resigned_count": 1,
+  "inactive_count": 1,
+  "start_index": 0,
+  "total_results": 2
+}

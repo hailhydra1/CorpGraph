@@ -1,0 +1,48 @@
+{
+  "accounts": {
+    "accounting_reference_date": {
+      "day": "31",
+      "month": "05"
+    },
+    "last_accounts": {
+      "made_up_to": "2022-05-31",
+      "period_end_on": "2022-05-31",
+      "type": "dormant"
+    }
+  },
+  "can_file": false,
+  "company_name": "BAKERY AND BISTRO LTD",
+  "company_number": "13391258",
+  "company_status": "dissolved",
+  "confirmation_statement": {
+    "last_made_up_to": "2023-05-11"
+  },
+  "date_of_cessation": "2026-08-11",
+  "date_of_creation": "2021-05-12",
+  "etag": "a69277342c7cb4f63d3fbcf56e7ebe26f124c5cb",
+  "has_charges": false,
+  "has_insolvency_history": false,
+  "jurisdiction": "england-wales",
+  "links": {
+    "persons_with_significant_control_statements": "/company/13391258/persons-with-significant-control-statements",
+    "self": "/company/13391258",
+    "filing_history": "/company/13391258/filing-history",
+    "officers": "/company/13391258/officers"
+  },
+  "registered_office_address": {
+    "address_line_1": "5 Collier Row Road",
+    "country": "United Kingdom",
+    "locality": "Romford",
+    "postal_code": "RM5 3NP",
+    "region": "Essex"
+  },
+  "registered_office_is_in_dispute": false,
+  "sic_codes": [
+    "56101",
+    "56103",
+    "56290"
+  ],
+  "type": "ltd",
+  "undeliverable_registered_office_address": false,
+  "has_super_secure_pscs": false
+}

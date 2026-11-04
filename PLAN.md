@@ -17,7 +17,7 @@
 ## Status
 
 - **Current phase:** 2
-- **Last completed feature:** 2.1 Company lookup (next: 2.2 Snapshot)
+- **Last completed feature:** 2.2 Snapshot (next: 2.3 Snapshot API)
 - **Notes / decisions:** Python 3.11 only (local and Docker). Docker image build not yet verified. Commits are made by the user; Claude only supplies the message in chat.
 
 ---
@@ -111,7 +111,7 @@ corpgraph/
 - [x] **2.1 Company lookup.** The input has a `name` (required unless a number is given), `company_number` (optional) and `country` (optional; only UK is supported, so anything else returns a clear "not supported yet").
   - If the number is given, fetch the company directly. Otherwise search by name and return ranked candidates for the user to pick (never silently pick a wrong company).
   - *Done when:* exact number lookup, an ambiguous name (multiple candidates) and a not-found case are all tested.
-- [ ] **2.2 Snapshot.** Profile (status, type, incorporation date, SIC codes, accounts and confirmation-statement due dates), registered office, previous company names, officers (current + resigned, with dates), charges and insolvency (if present).
+- [x] **2.2 Snapshot.** Profile (status, type, incorporation date, SIC codes, accounts and confirmation-statement due dates), registered office, previous company names, officers (current + resigned, with dates), charges and insolvency (if present).
   - *Done when:* `python -m corpgraph.snapshot <number>` prints a full snapshot, and fixtures exist for 5 diverse companies (active, dissolved, a PLC, a small private company, one with charges).
 - [ ] **2.3 Snapshot API.** `GET /companies/search?q=` and `GET /companies/{number}`.
   - *Done when:* endpoint tests pass.

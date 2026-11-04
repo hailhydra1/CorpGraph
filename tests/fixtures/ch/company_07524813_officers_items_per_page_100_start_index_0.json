@@ -1,0 +1,1523 @@
+{
+  "active_count": 15,
+  "etag": "a3dd5a712b3075b63b0a5dfa23338471a4232bf9",
+  "items": [
+    {
+      "etag": "a3dd5a712b3075b63b0a5dfa23338471a4232bf9",
+      "address": {
+        "address_line_1": "90 York Way",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "N1 9FX",
+        "premises": "Kings Place"
+      },
+      "appointed_on": "2024-09-10",
+      "is_pre_1992_appointment": false,
+      "links": {
+        "self": "/company/07524813/appointments/jg44IqGGh37JDR9sdIZnARke8mg",
+        "officer": {
+          "appointments": "/officers/O0xd4mqXTvOr3GVX4uzQHjyD4PE/appointments"
+        }
+      },
+      "name": "O'GRADY, Claire-Marie",
+      "officer_role": "secretary",
+      "person_number": "327075890001"
+    },
+    {
+      "etag": "8c8a46796755d12ee3fc2b4f25d184a9c732ff54",
+      "address": {
+        "address_line_1": "90 York Way",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "N1 9FX",
+        "premises": "Kings Place"
+      },
+      "appointed_on": "2023-05-11",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "Germany",
+      "date_of_birth": {
+        "month": 9,
+        "year": 1959
+      },
+      "links": {
+        "self": "/company/07524813/appointments/iz3o-21pJQCq5nOoreGV8GHBh5k",
+        "officer": {
+          "appointments": "/officers/WCjAlFZqBNS_8bw6er_4TO6w8g8/appointments"
+        }
+      },
+      "name": "BEHRENDT, Birgit",
+      "nationality": "German",
+      "officer_role": "director",
+      "person_number": "309401900001",
+      "identity_verification_details": {
+        "anti_money_laundering_supervisory_bodies": [
+          "Faculty Office of the Archbishop of Canterbury (FO)"
+        ],
+        "appointment_verification_end_on": "9999-12-31",
+        "appointment_verification_start_on": "2026-10-07",
+        "authorised_corporate_service_provider_name": "DE PINNA LLP ACSP",
+        "identity_verified_on": "2025-12-10",
+        "preferred_name": "Birgit Annelies Behrendt"
+      }
+    },
+    {
+      "etag": "7e115010574c5344f80251d78ed61b3916248d68",
+      "address": {
+        "address_line_1": "90 York Way",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "N1 9FX",
+        "premises": "Kings Place"
+      },
+      "appointed_on": "2023-05-11",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "England",
+      "date_of_birth": {
+        "month": 8,
+        "year": 1966
+      },
+      "links": {
+        "self": "/company/07524813/appointments/CMPL3F5NmssttuVMLAOzO63dVW8",
+        "officer": {
+          "appointments": "/officers/tlofk4uE1DjpK312iHzN6qRhAJc/appointments"
+        }
+      },
+      "name": "BRADIE, Stuart John Baxter",
+      "nationality": "British",
+      "officer_role": "director",
+      "person_number": "269092110002",
+      "identity_verification_details": {
+        "anti_money_laundering_supervisory_bodies": [
+          "Faculty Office of the Archbishop of Canterbury (FO)"
+        ],
+        "appointment_verification_end_on": "9999-12-31",
+        "appointment_verification_start_on": "2026-10-07",
+        "authorised_corporate_service_provider_name": "DE PINNA LLP ACSP",
+        "identity_verified_on": "2025-10-31",
+        "preferred_name": "Stuart John Baxter Bradie"
+      }
+    },
+    {
+      "etag": "926ebf374c701d1993163bc3626a31a2d9d1f3f0",
+      "address": {
+        "address_line_1": "90 York Way",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "N1 9FX",
+        "premises": "Kings Place"
+      },
+      "appointed_on": "2020-01-02",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "England",
+      "date_of_birth": {
+        "month": 10,
+        "year": 1962
+      },
+      "links": {
+        "self": "/company/07524813/appointments/ZMGL-5pfIDPEHV9nhcojaUPeWKE",
+        "officer": {
+          "appointments": "/officers/zAbAZRmNW4XxSsklaKYTMUSEhXA/appointments"
+        }
+      },
+      "name": "CULMER, Mark George",
+      "nationality": "British",
+      "officer_role": "director",
+      "person_number": "98008120001",
+      "identity_verification_details": {
+        "appointment_verification_end_on": "9999-12-31",
+        "appointment_verification_start_on": "2026-10-07"
+      }
+    },
+    {
+      "etag": "562afeaf0b0fd461135cbadc510d4b97a25005dc",
+      "address": {
+        "address_line_1": "90 York Way",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "N1 9FX",
+        "premises": "Kings Place"
+      },
+      "appointed_on": "2023-09-01",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "Brazil",
+      "date_of_birth": {
+        "month": 10,
+        "year": 1955
+      },
+      "links": {
+        "self": "/company/07524813/appointments/WX7r3gv_qY9jKPrCepwRnCqt_b0",
+        "officer": {
+          "appointments": "/officers/vPomuRnOtGHlk4neOpcwm7xs0gA/appointments"
+        }
+      },
+      "name": "DE SOUZA E SILVA, Paulo Cesar",
+      "nationality": "Brazilian",
+      "officer_role": "director",
+      "person_number": "313431410001",
+      "identity_verification_details": {
+        "anti_money_laundering_supervisory_bodies": [
+          "Faculty Office of the Archbishop of Canterbury (FO)"
+        ],
+        "appointment_verification_end_on": "9999-12-31",
+        "appointment_verification_start_on": "2026-10-07",
+        "authorised_corporate_service_provider_name": "DE PINNA LLP ACSP",
+        "identity_verified_on": "2025-12-10",
+        "preferred_name": "Paulo Cesar De Souza E Silva"
+      }
+    },
+    {
+      "etag": "db4f4d8ecc7d4b7ddeef07987cfad75d0be53164",
+      "address": {
+        "address_line_1": "90 York Way",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "N1 9FX",
+        "premises": "Kings Place"
+      },
+      "appointed_on": "2023-01-01",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "United Kingdom",
+      "date_of_birth": {
+        "month": 9,
+        "year": 1959
+      },
+      "links": {
+        "self": "/company/07524813/appointments/nMWHxiI9qlzBLN4xOfRQ3UWMQSk",
+        "officer": {
+          "appointments": "/officers/_NUbIwk-U8hw0YQrRFi203fPteo/appointments"
+        }
+      },
+      "name": "ERGINBILGIC, Tufan",
+      "nationality": "British",
+      "officer_role": "director",
+      "person_number": "303992200001",
+      "identity_verification_details": {
+        "anti_money_laundering_supervisory_bodies": [
+          "Faculty Office of the Archbishop of Canterbury (FO)"
+        ],
+        "appointment_verification_end_on": "9999-12-31",
+        "appointment_verification_start_on": "2026-10-07",
+        "authorised_corporate_service_provider_name": "DE PINNA LLP ACSP",
+        "identity_verified_on": "2026-01-28",
+        "preferred_name": "Tufan ERGINBILGIC"
+      }
+    },
+    {
+      "etag": "0f64c1faa7a77d460e12da1cf1bfc6c5a5132ea6",
+      "address": {
+        "address_line_1": "90 York Way",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "N1 9FX",
+        "premises": "Kings Place"
+      },
+      "appointed_on": "2021-07-01",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "United Kingdom",
+      "date_of_birth": {
+        "month": 6,
+        "year": 1957
+      },
+      "links": {
+        "self": "/company/07524813/appointments/6FreHso5HwvfOcxFMyj7COxPsu4",
+        "officer": {
+          "appointments": "/officers/GOnZv4hD4JRq3sDIZSw_zqHhXaE/appointments"
+        }
+      },
+      "name": "FREW, Anita Margaret",
+      "nationality": "British",
+      "officer_role": "director",
+      "person_number": "24689070006",
+      "identity_verification_details": {
+        "anti_money_laundering_supervisory_bodies": [
+          "Faculty Office of the Archbishop of Canterbury (FO)"
+        ],
+        "appointment_verification_end_on": "9999-12-31",
+        "appointment_verification_start_on": "2026-10-07",
+        "authorised_corporate_service_provider_name": "DE PINNA LLP ACSP",
+        "identity_verified_on": "2025-12-10",
+        "preferred_name": "Anita Margaret Frew"
+      }
+    },
+    {
+      "etag": "fb0151e8c2e46f68bc9137ef55a3bf2d5d95568c",
+      "address": {
+        "address_line_1": "90 York Way",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "N1 9FX",
+        "premises": "Kings Place"
+      },
+      "appointed_on": "2022-04-01",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "United Kingdom",
+      "date_of_birth": {
+        "month": 5,
+        "year": 1970
+      },
+      "links": {
+        "self": "/company/07524813/appointments/hvJx0Kqhhzc_1KIbRJQnJS4GZ9g",
+        "officer": {
+          "appointments": "/officers/yZYLMqT39akvg3QEGXXtulG2FI4/appointments"
+        }
+      },
+      "name": "GADHIA, Jitesh Kishorekumar, Lord",
+      "nationality": "British",
+      "officer_role": "director",
+      "person_number": "189774290001",
+      "identity_verification_details": {
+        "appointment_verification_end_on": "9999-12-31",
+        "appointment_verification_start_on": "2026-10-07"
+      }
+    },
+    {
+      "etag": "444e635913903818a2ed8bbf3008cbf1b9b380d3",
+      "address": {
+        "address_line_1": "90 York Way",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "N1 9FX",
+        "premises": "Kings Place"
+      },
+      "appointed_on": "2026-09-01",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "United Kingdom",
+      "date_of_birth": {
+        "month": 8,
+        "year": 1973
+      },
+      "links": {
+        "self": "/company/07524813/appointments/2LBAEjmIHUsUTxIqoR4MQcp6tfA",
+        "officer": {
+          "appointments": "/officers/VuXKHtTglQR9AKT9ioquc_ks9Ig/appointments"
+        }
+      },
+      "name": "GENCO, Alessandra",
+      "nationality": "Italian",
+      "officer_role": "director",
+      "person_number": "351996780001",
+      "identity_verification_details": {
+        "appointment_verification_end_on": "9999-12-31",
+        "appointment_verification_start_on": "2026-09-02"
+      }
+    },
+    {
+      "etag": "4c734f094a9f61b7a121351f91dd27cae43890e1",
+      "address": {
+        "address_line_1": "90 York Way",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "N1 9FX",
+        "premises": "Kings Place"
+      },
+      "appointed_on": "2017-07-03",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "United States",
+      "date_of_birth": {
+        "month": 9,
+        "year": 1954
+      },
+      "links": {
+        "self": "/company/07524813/appointments/ThOv5kfKcHqcMulMW9J8MH-p0z8",
+        "officer": {
+          "appointments": "/officers/Pmpd06CMW8sWfJJUSJ8Rgr3xcyo/appointments"
+        }
+      },
+      "name": "GOULET, Beverly Kenyon",
+      "nationality": "American",
+      "officer_role": "director",
+      "person_number": "234760180001",
+      "identity_verification_details": {
+        "anti_money_laundering_supervisory_bodies": [
+          "Faculty Office of the Archbishop of Canterbury (FO)"
+        ],
+        "appointment_verification_end_on": "9999-12-31",
+        "appointment_verification_start_on": "2026-10-07",
+        "authorised_corporate_service_provider_name": "DE PINNA LLP ACSP",
+        "identity_verified_on": "2025-12-10",
+        "preferred_name": "Beverly Kenyon Goulet"
+      }
+    },
+    {
+      "etag": "2957bc43d5b21562684bb05b1fb265eb0cd026c1",
+      "address": {
+        "address_line_1": "90 York Way",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "N1 9FX",
+        "premises": "Kings Place"
+      },
+      "appointed_on": "2018-05-03",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "United Kingdom",
+      "date_of_birth": {
+        "month": 3,
+        "year": 1967
+      },
+      "links": {
+        "self": "/company/07524813/appointments/MUiSutHvPvSVV979fBy2unlBMeY",
+        "officer": {
+          "appointments": "/officers/6J7Sq-OCtrCrq6ceObJubc3mJgc/appointments"
+        }
+      },
+      "name": "LUFF, Nicholas Lawrence",
+      "nationality": "British",
+      "officer_role": "director",
+      "person_number": "246229020002",
+      "identity_verification_details": {
+        "appointment_verification_end_on": "9999-12-31",
+        "appointment_verification_start_on": "2026-10-07"
+      }
+    },
+    {
+      "etag": "102e477b81dcb3601d0804eedd5c8dc604299b56",
+      "address": {
+        "address_line_1": "90 York Way",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "N1 9FX",
+        "premises": "Kings Place"
+      },
+      "appointed_on": "2021-12-08",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "United Kingdom",
+      "date_of_birth": {
+        "month": 12,
+        "year": 1968
+      },
+      "links": {
+        "self": "/company/07524813/appointments/236kkp7L2V9wA4uTW1Wlc1c4gA8",
+        "officer": {
+          "appointments": "/officers/yiiCzzukm2kIahEzTvSaYlug3vQ/appointments"
+        }
+      },
+      "name": "MARS, Wendy Yvonne",
+      "nationality": "British",
+      "officer_role": "director",
+      "person_number": "291353850001",
+      "identity_verification_details": {
+        "appointment_verification_end_on": "9999-12-31",
+        "appointment_verification_start_on": "2026-10-07"
+      }
+    },
+    {
+      "etag": "3f21106634361d07ea0dcb62e48af8fdb9f026c5",
+      "address": {
+        "address_line_1": "90 York Way",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "N1 9FX",
+        "premises": "Kings Place"
+      },
+      "appointed_on": "2023-08-04",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "United Kingdom",
+      "date_of_birth": {
+        "month": 5,
+        "year": 1969
+      },
+      "links": {
+        "self": "/company/07524813/appointments/OptvaGS8AMQn8_o5oozpzAXUrkY",
+        "officer": {
+          "appointments": "/officers/4pbEioI6zWZkSHhnp_vaLCnI1SI/appointments"
+        }
+      },
+      "name": "MCCABE, Helen",
+      "nationality": "British",
+      "officer_role": "director",
+      "person_number": "312273800001",
+      "identity_verification_details": {
+        "anti_money_laundering_supervisory_bodies": [
+          "Faculty Office of the Archbishop of Canterbury (FO)"
+        ],
+        "appointment_verification_end_on": "9999-12-31",
+        "appointment_verification_start_on": "2026-10-07",
+        "authorised_corporate_service_provider_name": "DE PINNA LLP ACSP",
+        "identity_verified_on": "2025-12-10",
+        "preferred_name": "Helen McCabe"
+      }
+    },
+    {
+      "etag": "3343884e714fa8c0c95b9c17b829750205d9b5b8",
+      "address": {
+        "address_line_1": "90 York Way",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "N1 9FX",
+        "premises": "Kings Place"
+      },
+      "appointed_on": "2020-05-01",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "England",
+      "date_of_birth": {
+        "month": 10,
+        "year": 1952
+      },
+      "links": {
+        "self": "/company/07524813/appointments/tbO6l6ZWEEloAC7XOv3bfTs0hok",
+        "officer": {
+          "appointments": "/officers/cLsJUjyw-9pquPSf7KhY0BjPSfo/appointments"
+        }
+      },
+      "name": "STRANK, Angela Rosemary Emily, Dr",
+      "nationality": "British",
+      "officer_role": "director",
+      "person_number": "269318170001",
+      "identity_verification_details": {
+        "appointment_verification_end_on": "9999-12-31",
+        "appointment_verification_start_on": "2026-10-07"
+      }
+    },
+    {
+      "etag": "7eac376a16c51ce9dbfce69aa58db8598692e6b7",
+      "address": {
+        "address_line_1": "90 York Way",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "N1 9FX",
+        "premises": "Kings Place"
+      },
+      "appointed_on": "2026-07-01",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "United Kingdom",
+      "date_of_birth": {
+        "month": 9,
+        "year": 1968
+      },
+      "links": {
+        "self": "/company/07524813/appointments/hS3RNKipj_vGOl75sQdlSNXNwBA",
+        "officer": {
+          "appointments": "/officers/BJSMiwfFDynsvuTsRehYGFrUAkY/appointments"
+        }
+      },
+      "name": "WATKINS, Gretchen",
+      "nationality": "American",
+      "officer_role": "director",
+      "person_number": "350099420001",
+      "identity_verification_details": {
+        "appointment_verification_end_on": "9999-12-31",
+        "appointment_verification_start_on": "2026-07-03"
+      }
+    },
+    {
+      "etag": "a3dd5a712b3075b63b0a5dfa23338471a4232bf9",
+      "address": {
+        "address_line_1": "90 York Way",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "N1 9FX",
+        "premises": "Kings Place"
+      },
+      "appointed_on": "2014-10-01",
+      "is_pre_1992_appointment": false,
+      "links": {
+        "self": "/company/07524813/appointments/80mkGhXSLUqEtpxo3GmWlADiE04",
+        "officer": {
+          "appointments": "/officers/QDhbv8_QG7JGqZ7d0pK0b8uqiwk/appointments"
+        }
+      },
+      "name": "COLES, Pamela Mary",
+      "officer_role": "secretary",
+      "resigned_on": "2024-05-30",
+      "person_number": "191537640001"
+    },
+    {
+      "etag": "a3dd5a712b3075b63b0a5dfa23338471a4232bf9",
+      "address": {
+        "address_line_1": "Bryn Y Berthen",
+        "address_line_2": "Lixwm",
+        "country": "Wales",
+        "locality": "Holywell",
+        "postal_code": "CH8 8LT",
+        "premises": "Joleen",
+        "region": "Wales"
+      },
+      "appointed_on": "2011-11-29",
+      "is_pre_1992_appointment": false,
+      "links": {
+        "self": "/company/07524813/appointments/hxmHV9vi7D0GgUb19vDh2M8tWMg",
+        "officer": {
+          "appointments": "/officers/an6kc3JMWVIT1lLpd4MbVq6tfus/appointments"
+        }
+      },
+      "name": "DAVIES, Paul Anthony",
+      "officer_role": "secretary",
+      "resigned_on": "2012-12-01",
+      "person_number": "164983590001"
+    },
+    {
+      "etag": "a3dd5a712b3075b63b0a5dfa23338471a4232bf9",
+      "address": {
+        "address_line_1": "Buckingham Gate",
+        "country": "England",
+        "locality": "London",
+        "postal_code": "SW1E 6AT",
+        "premises": "65"
+      },
+      "appointed_on": "2012-12-01",
+      "is_pre_1992_appointment": false,
+      "links": {
+        "self": "/company/07524813/appointments/Wau8TwDNr0tUBTTSFDyV2J19F3c",
+        "officer": {
+          "appointments": "/officers/GMfmOtX4bEHrSFnxkGiqK7YSoAU/appointments"
+        }
+      },
+      "name": "GOLDSWORTHY, Nigel Timothy",
+      "officer_role": "secretary",
+      "resigned_on": "2014-12-31",
+      "person_number": "174077980001"
+    },
+    {
+      "etag": "a3dd5a712b3075b63b0a5dfa23338471a4232bf9",
+      "address": {
+        "address_line_1": "90 York Way",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "N1 9FX",
+        "premises": "Kings Place"
+      },
+      "appointed_on": "2024-05-30",
+      "is_pre_1992_appointment": false,
+      "links": {
+        "self": "/company/07524813/appointments/YCePaSE6Ku5N285k94DuK76c5Rs",
+        "officer": {
+          "appointments": "/officers/Sn2BQvHXxngrJW29DU-mpdIkqMk/appointments"
+        }
+      },
+      "name": "GREGORY, Mark",
+      "officer_role": "secretary",
+      "resigned_on": "2024-09-10",
+      "person_number": "324027530001"
+    },
+    {
+      "etag": "a3dd5a712b3075b63b0a5dfa23338471a4232bf9",
+      "address": {
+        "address_line_1": "Buckingham Gate",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "SW1E 6AT",
+        "premises": "65"
+      },
+      "appointed_on": "2011-02-10",
+      "is_pre_1992_appointment": false,
+      "links": {
+        "self": "/company/07524813/appointments/J4SX4RC0LHto3qWr0lokqPLUR2c",
+        "officer": {
+          "appointments": "/officers/E2QUfBWWwVoXmQF8fvfrT9i-Mz8/appointments"
+        }
+      },
+      "name": "RAYNER, Tim",
+      "officer_role": "secretary",
+      "resigned_on": "2011-11-29",
+      "person_number": "157656270001"
+    },
+    {
+      "etag": "a3dd5a712b3075b63b0a5dfa23338471a4232bf9",
+      "address": {
+        "address_line_1": "90 York Way",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "N1 9FX",
+        "premises": "Kings Place"
+      },
+      "appointed_on": "2021-03-11",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "United States",
+      "date_of_birth": {
+        "month": 5,
+        "year": 1961
+      },
+      "links": {
+        "self": "/company/07524813/appointments/JEZjVu4Ui8rr77s3_Tw9hsrGnAw",
+        "officer": {
+          "appointments": "/officers/PrPhSDHppp1WgnRi4dbDIzSohV4/appointments"
+        }
+      },
+      "name": "ADAMS, Paul Roger",
+      "nationality": "American",
+      "officer_role": "director",
+      "resigned_on": "2023-09-01",
+      "person_number": "281754260001"
+    },
+    {
+      "etag": "a3dd5a712b3075b63b0a5dfa23338471a4232bf9",
+      "address": {
+        "address_line_1": "Buckingham Gate",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "SW1E 6AT",
+        "premises": "62"
+      },
+      "appointed_on": "2011-05-23",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "United Kingdom",
+      "date_of_birth": {
+        "month": 2,
+        "year": 1957
+      },
+      "links": {
+        "self": "/company/07524813/appointments/KPiJKiRgUOWzM_ePFNzofySNwV8",
+        "officer": {
+          "appointments": "/officers/comQA6NWZ2Fa8o2m0ZwYR9Gewnk/appointments"
+        }
+      },
+      "name": "ALEXANDER, Helen, Ms.",
+      "nationality": "British",
+      "officer_role": "director",
+      "resigned_on": "2016-05-05",
+      "person_number": "12524550007"
+    },
+    {
+      "etag": "a3dd5a712b3075b63b0a5dfa23338471a4232bf9",
+      "address": {
+        "address_line_1": "90 York Way",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "N1 9FX",
+        "premises": "Kings Place"
+      },
+      "appointed_on": "2011-05-25",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "United States",
+      "date_of_birth": {
+        "month": 11,
+        "year": 1948
+      },
+      "links": {
+        "self": "/company/07524813/appointments/7_XAXGoTnst1vk6IFPrNRFuNwdY",
+        "officer": {
+          "appointments": "/officers/pfwehh2uQT6UUVauzmMSBHowSPc/appointments"
+        }
+      },
+      "name": "BOOTH, Lewis William Killcross",
+      "nationality": "British",
+      "officer_role": "director",
+      "resigned_on": "2021-05-13",
+      "former_names": [
+        {
+          "forenames": "LEWIS",
+          "surname": "BOOTH"
+        }
+      ],
+      "person_number": "160333490002"
+    },
+    {
+      "etag": "a3dd5a712b3075b63b0a5dfa23338471a4232bf9",
+      "address": {
+        "address_line_1": "Buckingham Gate",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "SW1E 6AT",
+        "premises": "65"
+      },
+      "appointed_on": "2011-02-23",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "United Kingdom",
+      "date_of_birth": {
+        "month": 6,
+        "year": 1944
+      },
+      "links": {
+        "self": "/company/07524813/appointments/7rqsRcuyVdpEqE6OcZ7NZMZ5rYI",
+        "officer": {
+          "appointments": "/officers/8_UC-Gl1DJikmG2Rj9YzB1o2jrE/appointments"
+        }
+      },
+      "name": "BYROM, Peter John",
+      "nationality": "British",
+      "officer_role": "director",
+      "resigned_on": "2013-05-02",
+      "person_number": "30613970004"
+    },
+    {
+      "etag": "a3dd5a712b3075b63b0a5dfa23338471a4232bf9",
+      "address": {
+        "address_line_1": "Buckingham Gate",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "SW1E 6AT",
+        "premises": "62"
+      },
+      "appointed_on": "2014-09-01",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "England",
+      "date_of_birth": {
+        "month": 12,
+        "year": 1953
+      },
+      "links": {
+        "self": "/company/07524813/appointments/k2qgY3O3WGpjWOnL1WXa-vZcDX8",
+        "officer": {
+          "appointments": "/officers/tJQBepJjZOd9GVrA7Wwzk80QUzk/appointments"
+        }
+      },
+      "name": "CAIRNIE, Linda Ruth",
+      "nationality": "British",
+      "officer_role": "director",
+      "resigned_on": "2019-12-31",
+      "person_number": "151895420001"
+    },
+    {
+      "etag": "a3dd5a712b3075b63b0a5dfa23338471a4232bf9",
+      "address": {
+        "address_line_1": "Thames Valley Park Drive",
+        "country": "United Kingdom",
+        "locality": "Reading",
+        "postal_code": "RG6 1PT",
+        "premises": "100"
+      },
+      "appointed_on": "2011-11-10",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "England",
+      "date_of_birth": {
+        "month": 6,
+        "year": 1953
+      },
+      "links": {
+        "self": "/company/07524813/appointments/d5D2JZQ1huLnmmjQSsN1AwuAW2Y",
+        "officer": {
+          "appointments": "/officers/OG68dlxwrRWlsPmeRprJTwe6NLs/appointments"
+        }
+      },
+      "name": "CHAPMAN, Frank Joseph, Sir",
+      "nationality": "British",
+      "officer_role": "director",
+      "resigned_on": "2021-05-13",
+      "person_number": "50519430010"
+    },
+    {
+      "etag": "a3dd5a712b3075b63b0a5dfa23338471a4232bf9",
+      "address": {
+        "address_line_1": "St. James's Square",
+        "locality": "London",
+        "postal_code": "SW1Y 4PD",
+        "premises": "1"
+      },
+      "appointed_on": "2011-05-23",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "United Kingdom",
+      "date_of_birth": {
+        "month": 10,
+        "year": 1962
+      },
+      "links": {
+        "self": "/company/07524813/appointments/duCb1uPM0g6K8TveZq6BBo0-2O4",
+        "officer": {
+          "appointments": "/officers/capW3fjsXnUu-q5OS1eQh5U5-zw/appointments"
+        }
+      },
+      "name": "CONN, Iain Cameron",
+      "nationality": "British",
+      "officer_role": "director",
+      "resigned_on": "2014-05-01",
+      "person_number": "81412420002"
+    },
+    {
+      "etag": "a3dd5a712b3075b63b0a5dfa23338471a4232bf9",
+      "address": {
+        "address_line_1": "90 York Way",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "N1 9FX",
+        "premises": "Kings Place"
+      },
+      "appointed_on": "2017-04-07",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "England",
+      "date_of_birth": {
+        "month": 5,
+        "year": 1964
+      },
+      "links": {
+        "self": "/company/07524813/appointments/LYgTRVxIbIX7MPSYZbSrwOSvXA0",
+        "officer": {
+          "appointments": "/officers/xZgtIQnfBV2hBPosa8zLljcIA-k/appointments"
+        }
+      },
+      "name": "DAINTITH, Stephen Wayne",
+      "nationality": "British",
+      "officer_role": "director",
+      "resigned_on": "2021-03-19",
+      "person_number": "157590080001"
+    },
+    {
+      "etag": "a3dd5a712b3075b63b0a5dfa23338471a4232bf9",
+      "address": {
+        "address_line_1": "Buckingham Gate",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "SW1E 6AT",
+        "premises": "62"
+      },
+      "appointed_on": "2015-11-01",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "United Kingdom",
+      "date_of_birth": {
+        "month": 10,
+        "year": 1970
+      },
+      "links": {
+        "self": "/company/07524813/appointments/vVzr2oyubPuSAJ7B5ZKjqw2MLFw",
+        "officer": {
+          "appointments": "/officers/usGkw2r8pryF87sRJyFfkC1Z_1A/appointments"
+        }
+      },
+      "name": "DAVIES, Alan John Bruce",
+      "nationality": "Australian",
+      "officer_role": "director",
+      "resigned_on": "2016-11-18",
+      "person_number": "162734360002"
+    },
+    {
+      "etag": "a3dd5a712b3075b63b0a5dfa23338471a4232bf9",
+      "address": {
+        "address_line_1": "90 York Way",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "N1 9FX",
+        "premises": "Kings Place"
+      },
+      "appointed_on": "2013-03-01",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "England",
+      "date_of_birth": {
+        "month": 3,
+        "year": 1951
+      },
+      "links": {
+        "self": "/company/07524813/appointments/A_kDXTi9iII2cn0szic-28ushGs",
+        "officer": {
+          "appointments": "/officers/bg2GVYTrz26whbjtxWHUsrs8bns/appointments"
+        }
+      },
+      "name": "DAVIS, Ian Edward Lamert, Sir",
+      "nationality": "British",
+      "officer_role": "director",
+      "resigned_on": "2021-09-30",
+      "person_number": "150287160002"
+    },
+    {
+      "etag": "a3dd5a712b3075b63b0a5dfa23338471a4232bf9",
+      "address": {
+        "address_line_1": "90 York Way",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "N1 9FX",
+        "premises": "Kings Place"
+      },
+      "appointed_on": "2015-07-27",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "England",
+      "date_of_birth": {
+        "month": 12,
+        "year": 1954
+      },
+      "links": {
+        "self": "/company/07524813/appointments/04zrYLZew7XPp3QudcsZQzvKMBg",
+        "officer": {
+          "appointments": "/officers/oK-Xe7_TARQ22NKDIToSE-zACBI/appointments"
+        }
+      },
+      "name": "DORNER, Irene Mitchell",
+      "nationality": "British",
+      "officer_role": "director",
+      "resigned_on": "2022-05-12",
+      "person_number": "199702500001"
+    },
+    {
+      "etag": "a3dd5a712b3075b63b0a5dfa23338471a4232bf9",
+      "address": {
+        "address_line_1": "90 York Way",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "N1 9FX",
+        "premises": "Kings Place"
+      },
+      "appointed_on": "2014-01-01",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "United Kingdom",
+      "date_of_birth": {
+        "month": 10,
+        "year": 1961
+      },
+      "links": {
+        "self": "/company/07524813/appointments/tKEe-kYm72525sHti-cOGtklMeI",
+        "officer": {
+          "appointments": "/officers/HG1PWdJYN8Z24QOc4i1_HmDi4J4/appointments"
+        }
+      },
+      "name": "EAST, David Warren Arthur",
+      "nationality": "British",
+      "officer_role": "director",
+      "resigned_on": "2022-12-31",
+      "person_number": "66941740002"
+    },
+    {
+      "etag": "a3dd5a712b3075b63b0a5dfa23338471a4232bf9",
+      "address": {
+        "address_line_1": "Buckingham Gate",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "SW1E 6AT",
+        "premises": "65"
+      },
+      "appointed_on": "2011-05-23",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "United Kingdom",
+      "date_of_birth": {
+        "month": 11,
+        "year": 1957
+      },
+      "links": {
+        "self": "/company/07524813/appointments/gz-kCWsj2N8szKG1z2onj_19LPU",
+        "officer": {
+          "appointments": "/officers/GOx8MbVNMXxPUai2m-9N4GKJVI8/appointments"
+        }
+      },
+      "name": "GREGSON, Peter, Professor",
+      "nationality": "British",
+      "officer_role": "director",
+      "resigned_on": "2012-05-04",
+      "person_number": "120685730001"
+    },
+    {
+      "etag": "a3dd5a712b3075b63b0a5dfa23338471a4232bf9",
+      "address": {
+        "address_line_1": "Buckingham Gate",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "SW1E 6AT",
+        "premises": "62"
+      },
+      "appointed_on": "2011-05-23",
+      "is_pre_1992_appointment": false,
+      "date_of_birth": {
+        "month": 4,
+        "year": 1945
+      },
+      "links": {
+        "self": "/company/07524813/appointments/5wZOuCbJh0O1FTehCzp0m95WCoI",
+        "officer": {
+          "appointments": "/officers/O-N9pj6rFhAdpWaMdcZz_dM_5hc/appointments"
+        }
+      },
+      "name": "GUYETTE, James Mathew",
+      "nationality": "American",
+      "officer_role": "director",
+      "resigned_on": "2015-05-08",
+      "person_number": "56368170003"
+    },
+    {
+      "etag": "a3dd5a712b3075b63b0a5dfa23338471a4232bf9",
+      "address": {
+        "address_line_1": "90 York Way",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "N1 9FX",
+        "premises": "Kings Place"
+      },
+      "appointed_on": "2021-05-03",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "United Kingdom",
+      "date_of_birth": {
+        "month": 10,
+        "year": 1967
+      },
+      "links": {
+        "self": "/company/07524813/appointments/7lpns-Hnj4l0hDx0xespJQnjLDQ",
+        "officer": {
+          "appointments": "/officers/NbTG0SE4o5opHjP5cmAlwT5WoPg/appointments"
+        }
+      },
+      "name": "KAKOULLIS, Panos Koulis",
+      "nationality": "British",
+      "officer_role": "director",
+      "resigned_on": "2023-08-04",
+      "person_number": "283063980001"
+    },
+    {
+      "etag": "a3dd5a712b3075b63b0a5dfa23338471a4232bf9",
+      "address": {
+        "address_line_1": "90 York Way",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "N1 9FX",
+        "premises": "Kings Place"
+      },
+      "appointed_on": "2014-01-01",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "Singapore",
+      "date_of_birth": {
+        "month": 9,
+        "year": 1957
+      },
+      "links": {
+        "self": "/company/07524813/appointments/KkpJrL2HqKvsWf24g8HskPggN2I",
+        "officer": {
+          "appointments": "/officers/1LDJF7uJW_LsrViIkGe55vXAZLM/appointments"
+        }
+      },
+      "name": "LEE, Hsien Yang",
+      "nationality": "Singaporean",
+      "officer_role": "director",
+      "resigned_on": "2022-12-31",
+      "person_number": "149715560001"
+    },
+    {
+      "etag": "a3dd5a712b3075b63b0a5dfa23338471a4232bf9",
+      "address": {
+        "address_line_1": "90 York Way",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "N1 9FX",
+        "premises": "Kings Place"
+      },
+      "appointed_on": "2021-07-01",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "United States",
+      "date_of_birth": {
+        "month": 3,
+        "year": 1964
+      },
+      "links": {
+        "self": "/company/07524813/appointments/QtvQscbIMv9_XwbVp3gv_tvvpnE",
+        "officer": {
+          "appointments": "/officers/7tneggQbXwmdsuFipqIFhuV51I0/appointments"
+        }
+      },
+      "name": "MANLEY, Michael Mark",
+      "nationality": "British",
+      "officer_role": "director",
+      "resigned_on": "2023-05-11",
+      "person_number": "286207760001"
+    },
+    {
+      "etag": "a3dd5a712b3075b63b0a5dfa23338471a4232bf9",
+      "address": {
+        "address_line_1": "Buckingham Gate",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "SW1E 6AT",
+        "premises": "62"
+      },
+      "appointed_on": "2011-05-23",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "United Kingdom",
+      "date_of_birth": {
+        "month": 4,
+        "year": 1948
+      },
+      "links": {
+        "self": "/company/07524813/appointments/uogdGaof2-At4jmaXwfV7k_1TC0",
+        "officer": {
+          "appointments": "/officers/X1CIm56OyLqc9Y5NFCBj4zaVZfo/appointments"
+        }
+      },
+      "name": "MCADAM, John David Gibson",
+      "nationality": "British",
+      "officer_role": "director",
+      "resigned_on": "2017-05-04",
+      "person_number": "160360160001"
+    },
+    {
+      "etag": "a3dd5a712b3075b63b0a5dfa23338471a4232bf9",
+      "address": {
+        "address_line_1": "Buckingham Gate",
+        "country": "England",
+        "locality": "London",
+        "postal_code": "SW1E 6AT",
+        "premises": "65"
+      },
+      "appointed_on": "2012-01-01",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "United Kingdom",
+      "date_of_birth": {
+        "month": 12,
+        "year": 1963
+      },
+      "links": {
+        "self": "/company/07524813/appointments/utteaAT5Z95-NKHPlm81cp-5IIY",
+        "officer": {
+          "appointments": "/officers/vH4bBuDVV-OxjohbjesY5ke17dA/appointments"
+        }
+      },
+      "name": "MORRIS, Mark Nicholas",
+      "nationality": "British",
+      "officer_role": "director",
+      "resigned_on": "2014-11-04",
+      "person_number": "34478180002"
+    },
+    {
+      "etag": "a3dd5a712b3075b63b0a5dfa23338471a4232bf9",
+      "address": {
+        "address_line_1": "Buckingham Gate",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "SW1E 6AT",
+        "premises": "62"
+      },
+      "appointed_on": "2011-05-23",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "England",
+      "date_of_birth": {
+        "month": 7,
+        "year": 1947
+      },
+      "links": {
+        "self": "/company/07524813/appointments/VIHEE9oFbqHVKKYQCDPNR9Lw_Uw",
+        "officer": {
+          "appointments": "/officers/89pg7WluSKMgF9_xtxO0zgJZJnI/appointments"
+        }
+      },
+      "name": "NEILL, John Mitchell",
+      "nationality": "British",
+      "officer_role": "director",
+      "resigned_on": "2015-05-08",
+      "person_number": "27195420006"
+    },
+    {
+      "etag": "a3dd5a712b3075b63b0a5dfa23338471a4232bf9",
+      "address": {
+        "address_line_1": "Buckingham Gate",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "SW1E 6AT",
+        "premises": "65"
+      },
+      "appointed_on": "2011-02-10",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "United Kingdom",
+      "date_of_birth": {
+        "month": 8,
+        "year": 1960
+      },
+      "links": {
+        "self": "/company/07524813/appointments/dFDCYnZIXVtUAxSfx7xs47ke89Y",
+        "officer": {
+          "appointments": "/officers/YWZiKs9rwtQ3uzBN8-nlwyRZjMI/appointments"
+        }
+      },
+      "name": "RAYNER, Tim",
+      "nationality": "British",
+      "officer_role": "director",
+      "resigned_on": "2011-03-08",
+      "person_number": "157656250001"
+    },
+    {
+      "etag": "a3dd5a712b3075b63b0a5dfa23338471a4232bf9",
+      "address": {
+        "address_line_1": "Buckingham Gate",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "SW1E 6AT",
+        "premises": "62"
+      },
+      "appointed_on": "2011-02-23",
+      "is_pre_1992_appointment": false,
+      "date_of_birth": {
+        "month": 2,
+        "year": 1958
+      },
+      "links": {
+        "self": "/company/07524813/appointments/qNxpY5rSrNdijA_fPHNz92PQ_3U",
+        "officer": {
+          "appointments": "/officers/Iabr5u4E8KKpSr6ZIOEeq73pY_8/appointments"
+        }
+      },
+      "name": "RISHTON, John Frederick",
+      "nationality": "British",
+      "officer_role": "director",
+      "resigned_on": "2015-07-02",
+      "person_number": "120685560003"
+    },
+    {
+      "etag": "a3dd5a712b3075b63b0a5dfa23338471a4232bf9",
+      "address": {
+        "address_line_1": "Canada Square",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "E14 5HQ",
+        "premises": "8"
+      },
+      "appointed_on": "2011-02-23",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "United Kingdom",
+      "date_of_birth": {
+        "month": 3,
+        "year": 1941
+      },
+      "links": {
+        "self": "/company/07524813/appointments/TjVmPTlCBXhtF3W_ARcuR7nZq7A",
+        "officer": {
+          "appointments": "/officers/Cr9229lEWN8HWaSlkRDsnuedvG0/appointments"
+        }
+      },
+      "name": "ROBERTSON, Simon Manwaring, Sir",
+      "nationality": "British",
+      "officer_role": "director",
+      "resigned_on": "2013-05-02",
+      "person_number": "10155690004"
+    },
+    {
+      "etag": "a3dd5a712b3075b63b0a5dfa23338471a4232bf9",
+      "address": {
+        "address_line_1": "Buckingham Gate",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "SW1E 6AT",
+        "premises": "65"
+      },
+      "appointed_on": "2011-02-23",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "United Kingdom",
+      "date_of_birth": {
+        "month": 10,
+        "year": 1952
+      },
+      "links": {
+        "self": "/company/07524813/appointments/zocTFAbR4xdPgciz3csHCz6Ga9A",
+        "officer": {
+          "appointments": "/officers/TyeOtvwJ_9ob2GYT0fJ5OdePOPo/appointments"
+        }
+      },
+      "name": "ROSE, John Edward Victor, Sir",
+      "nationality": "British",
+      "officer_role": "director",
+      "resigned_on": "2011-03-31",
+      "person_number": "83748570002"
+    },
+    {
+      "etag": "a3dd5a712b3075b63b0a5dfa23338471a4232bf9",
+      "address": {
+        "address_line_1": "Buckingham Gate",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "SW1E 6AT",
+        "premises": "65"
+      },
+      "appointed_on": "2011-02-10",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "United Kingdom",
+      "date_of_birth": {
+        "month": 10,
+        "year": 1955
+      },
+      "links": {
+        "self": "/company/07524813/appointments/OskKu6kd1y4HfNt7VBPF-iD837I",
+        "officer": {
+          "appointments": "/officers/W3HJC3gW-QCbOo5rqTBzWALpOLQ/appointments"
+        }
+      },
+      "name": "SHILSTON, Andrew Barkley",
+      "nationality": "British",
+      "officer_role": "director",
+      "resigned_on": "2011-12-31",
+      "person_number": "165848450001"
+    },
+    {
+      "etag": "a3dd5a712b3075b63b0a5dfa23338471a4232bf9",
+      "address": {
+        "address_line_1": "Buckingham Gate",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "SW1E 6AT",
+        "premises": "62"
+      },
+      "appointed_on": "2016-03-02",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "United States",
+      "date_of_birth": {
+        "month": 7,
+        "year": 1966
+      },
+      "links": {
+        "self": "/company/07524813/appointments/MvWUfBRLZ8Yu3NGFQmj4Q38UDLw",
+        "officer": {
+          "appointments": "/officers/lwmfHJOs5QTDtHi__PMxXyCN_mQ/appointments"
+        }
+      },
+      "name": "SINGER, Bradley",
+      "nationality": "American",
+      "officer_role": "director",
+      "resigned_on": "2019-12-09",
+      "person_number": "206855050002"
+    },
+    {
+      "etag": "a3dd5a712b3075b63b0a5dfa23338471a4232bf9",
+      "address": {
+        "address_line_1": "Buckingham Gate",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "SW1E 6AT",
+        "premises": "62"
+      },
+      "appointed_on": "2011-05-23",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "England",
+      "date_of_birth": {
+        "month": 11,
+        "year": 1955
+      },
+      "links": {
+        "self": "/company/07524813/appointments/fuV4XYdVtJsQTxCDL4YM4GNmrPU",
+        "officer": {
+          "appointments": "/officers/5U-le6korHJNFL-mUl25GhC0-vA/appointments"
+        }
+      },
+      "name": "SMITH, Colin Peter",
+      "nationality": "British",
+      "officer_role": "director",
+      "resigned_on": "2017-05-04",
+      "person_number": "106263510002"
+    },
+    {
+      "etag": "a3dd5a712b3075b63b0a5dfa23338471a4232bf9",
+      "address": {
+        "address_line_1": "Buckingham Gate",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "SW1E 6AT",
+        "premises": "62"
+      },
+      "appointed_on": "2014-11-04",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "England",
+      "date_of_birth": {
+        "month": 3,
+        "year": 1961
+      },
+      "links": {
+        "self": "/company/07524813/appointments/AmyBG5EtdpsCciCAUGjkGojYqQQ",
+        "officer": {
+          "appointments": "/officers/ng0nr2Agdbm_PE4oINoXbayQysc/appointments"
+        }
+      },
+      "name": "SMITH, David Miles",
+      "nationality": "British",
+      "officer_role": "director",
+      "resigned_on": "2017-02-24",
+      "person_number": "153009420003"
+    },
+    {
+      "etag": "a3dd5a712b3075b63b0a5dfa23338471a4232bf9",
+      "address": {
+        "address_line_1": "90 York Way",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "N1 9FX",
+        "premises": "Kings Place"
+      },
+      "appointed_on": "2015-11-01",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "United Kingdom",
+      "date_of_birth": {
+        "month": 5,
+        "year": 1954
+      },
+      "links": {
+        "self": "/company/07524813/appointments/qks2AfFKAyheQY00HvqUv32JwVE",
+        "officer": {
+          "appointments": "/officers/yyerG3cn_T37BEaIlbzk3I_tFpA/appointments"
+        }
+      },
+      "name": "SMITH, Kevin, Sir",
+      "nationality": "British",
+      "officer_role": "director",
+      "resigned_on": "2023-05-11",
+      "person_number": "202722920001"
+    },
+    {
+      "etag": "a3dd5a712b3075b63b0a5dfa23338471a4232bf9",
+      "address": {
+        "address_line_1": "Ch. De Mornex 10",
+        "country": "Switzerland",
+        "locality": "Lausanne",
+        "postal_code": "1003",
+        "premises": "C/O Alpiq Holding Ltd"
+      },
+      "appointed_on": "2012-05-21",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "Switzerland",
+      "date_of_birth": {
+        "month": 3,
+        "year": 1970
+      },
+      "links": {
+        "self": "/company/07524813/appointments/X6qpLUrBnfMgXzHtFz3WluJAF2U",
+        "officer": {
+          "appointments": "/officers/EE8kpVzhU8pZsnv84GjxrA42Bpc/appointments"
+        }
+      },
+      "name": "STAIBLIN, Jasmin",
+      "nationality": "German",
+      "officer_role": "director",
+      "resigned_on": "2021-05-13",
+      "person_number": "170099840002"
+    },
+    {
+      "etag": "a3dd5a712b3075b63b0a5dfa23338471a4232bf9",
+      "address": {
+        "address_line_1": "Buckingham Gate",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "SW1E 6AT",
+        "premises": "65"
+      },
+      "appointed_on": "2011-05-23",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "United Kingdom",
+      "date_of_birth": {
+        "month": 4,
+        "year": 1943
+      },
+      "links": {
+        "self": "/company/07524813/appointments/01rZ0AVPyjs5xCgeEiyEfhdaHo8",
+        "officer": {
+          "appointments": "/officers/kaRyJD0etC8WUOy74lE6bY_CrRI/appointments"
+        }
+      },
+      "name": "STRACHAN, Charles",
+      "nationality": "British",
+      "officer_role": "director",
+      "resigned_on": "2013-05-02",
+      "person_number": "160386010001"
+    },
+    {
+      "etag": "a3dd5a712b3075b63b0a5dfa23338471a4232bf9",
+      "address": {
+        "address_line_1": "Buckingham Gate",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "SW1E 6AT",
+        "premises": "65"
+      },
+      "appointed_on": "2011-02-23",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "England",
+      "date_of_birth": {
+        "month": 11,
+        "year": 1956
+      },
+      "links": {
+        "self": "/company/07524813/appointments/FgdlQaLpKujr30D9rUo92Q_bBtw",
+        "officer": {
+          "appointments": "/officers/Rh5IyGFAcE9EKmQgh7y7D-amYQo/appointments"
+        }
+      },
+      "name": "TERRETT, Michael James",
+      "nationality": "British",
+      "officer_role": "director",
+      "resigned_on": "2012-12-31",
+      "person_number": "124615030001"
+    }
+  ],
+  "items_per_page": 100,
+  "kind": "officer-list",
+  "links": {
+    "self": "/company/07524813/officers"
+  },
+  "resigned_count": 37,
+  "inactive_count": 0,
+  "start_index": 0,
+  "total_results": 52
+}

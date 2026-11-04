@@ -1,0 +1,40 @@
+{
+  "active_count": 1,
+  "etag": "37e801dd9d87efcab372b8dde75e7a55539b80e4",
+  "items": [
+    {
+      "appointed_on": "2002-12-31",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "Scotland",
+      "name": "SURNAME1, Forename1",
+      "nationality": "British",
+      "officer_role": "director"
+    },
+    {
+      "appointed_on": "2002-12-31",
+      "is_pre_1992_appointment": false,
+      "name": "SURNAME2, Forename2",
+      "nationality": "British,American",
+      "officer_role": "secretary",
+      "resigned_on": "2013-10-18"
+    },
+    {
+      "appointed_on": "2002-12-31",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "Scotland",
+      "name": "SURNAME2, Forename2",
+      "nationality": "British,American",
+      "officer_role": "director",
+      "resigned_on": "2013-10-18"
+    }
+  ],
+  "items_per_page": 100,
+  "kind": "officer-list",
+  "links": {
+    "self": "/company/SC241685/officers"
+  },
+  "resigned_count": 2,
+  "inactive_count": 0,
+  "start_index": 0,
+  "total_results": 3
+}

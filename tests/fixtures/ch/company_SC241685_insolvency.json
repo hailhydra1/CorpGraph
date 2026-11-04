@@ -1,0 +1,45 @@
+{
+  "cases": [
+    {
+      "dates": [
+        {
+          "date": "2025-10-17",
+          "type": "petitioned-on"
+        },
+        {
+          "date": "2025-10-17",
+          "type": "wound-up-on"
+        }
+      ],
+      "notes": [
+        "scottish-insolvency-info"
+      ],
+      "number": "1",
+      "practitioners": [
+        {
+          "address": {
+            "address_line_1": "8 Walker Street",
+            "locality": "Edinburgh",
+            "postal_code": "EH3 7LA"
+          },
+          "name": "Paul Dounis",
+          "role": "practitioner"
+        },
+        {
+          "address": {
+            "address_line_1": "9 George Square",
+            "locality": "Glasgow",
+            "postal_code": "G2 1QQ"
+          },
+          "name": "Mark Harper",
+          "role": "practitioner"
+        }
+      ],
+      "type": "compulsory-liquidation"
+    }
+  ],
+  "etag": "fa2ab3d7ab6858e86e5c7af3ceaef6f9ef0f5da4",
+  "status": [
+    "liquidation"
+  ]
+}

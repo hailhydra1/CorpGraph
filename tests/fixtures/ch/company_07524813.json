@@ -1,0 +1,67 @@
+{
+  "accounts": {
+    "accounting_reference_date": {
+      "day": "31",
+      "month": "12"
+    },
+    "last_accounts": {
+      "made_up_to": "2025-12-31",
+      "period_end_on": "2025-12-31",
+      "period_start_on": "2025-01-01",
+      "type": "group"
+    },
+    "next_accounts": {
+      "due_on": "2027-06-30",
+      "overdue": false,
+      "period_end_on": "2026-12-31",
+      "period_start_on": "2026-01-01"
+    },
+    "next_due": "2027-06-30",
+    "next_made_up_to": "2026-12-31",
+    "overdue": false
+  },
+  "can_file": true,
+  "company_name": "ROLLS-ROYCE HOLDINGS PLC",
+  "company_number": "07524813",
+  "company_status": "active",
+  "confirmation_statement": {
+    "last_made_up_to": "2026-09-29",
+    "next_due": "2027-10-13",
+    "next_made_up_to": "2027-09-29",
+    "overdue": false
+  },
+  "date_of_creation": "2011-02-10",
+  "etag": "c5b45d0e7c0ac1aa83dd2228896ce5b5513aef16",
+  "has_been_liquidated": false,
+  "has_charges": false,
+  "has_insolvency_history": false,
+  "jurisdiction": "england-wales",
+  "last_full_members_list_date": "2013-02-10",
+  "links": {
+    "self": "/company/07524813",
+    "filing_history": "/company/07524813/filing-history",
+    "officers": "/company/07524813/officers",
+    "exemptions": "/company/07524813/exemptions"
+  },
+  "previous_company_names": [
+    {
+      "ceased_on": "2011-03-08",
+      "effective_from": "2011-02-10",
+      "name": "ROLLS-ROYCE HOLDINGS LIMITED"
+    }
+  ],
+  "registered_office_address": {
+    "address_line_1": "Kings Place",
+    "address_line_2": "90 York Way",
+    "country": "United Kingdom",
+    "locality": "London",
+    "postal_code": "N1 9FX"
+  },
+  "registered_office_is_in_dispute": false,
+  "sic_codes": [
+    "70100"
+  ],
+  "type": "plc",
+  "undeliverable_registered_office_address": false,
+  "has_super_secure_pscs": false
+}

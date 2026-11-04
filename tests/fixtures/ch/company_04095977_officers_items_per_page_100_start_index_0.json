@@ -1,0 +1,53 @@
+{
+  "active_count": 2,
+  "etag": "b18f10d7176d5a87663fbc60fed06616555a0317",
+  "items": [
+    {
+      "appointed_on": "2000-10-25",
+      "is_pre_1992_appointment": false,
+      "name": "SURNAME1, Forename1",
+      "nationality": "British",
+      "officer_role": "secretary"
+    },
+    {
+      "appointed_on": "2025-02-20",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "England",
+      "name": "SURNAME1, Forename1",
+      "nationality": "British",
+      "officer_role": "director"
+    },
+    {
+      "appointed_on": "2000-10-25",
+      "is_pre_1992_appointment": false,
+      "name": "SURNAME2, Forename2",
+      "officer_role": "corporate-nominee-secretary",
+      "resigned_on": "2000-10-25"
+    },
+    {
+      "appointed_on": "2000-10-25",
+      "is_pre_1992_appointment": false,
+      "country_of_residence": "England",
+      "name": "SURNAME3, Forename3",
+      "nationality": "British",
+      "officer_role": "director",
+      "resigned_on": "2025-02-20"
+    },
+    {
+      "appointed_on": "2000-10-25",
+      "is_pre_1992_appointment": false,
+      "name": "SURNAME4, Forename4",
+      "officer_role": "corporate-nominee-director",
+      "resigned_on": "2000-10-25"
+    }
+  ],
+  "items_per_page": 100,
+  "kind": "officer-list",
+  "links": {
+    "self": "/company/04095977/officers"
+  },
+  "resigned_count": 3,
+  "inactive_count": 0,
+  "start_index": 0,
+  "total_results": 5
+}
