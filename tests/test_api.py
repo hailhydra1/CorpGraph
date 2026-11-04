@@ -1,0 +1,180 @@
+import json
+from pathlib import Path
+
+import httpx
+import pytest
+from fastapi.testclient import TestClient
+from pydantic import SecretStr
+
+from corpgraph.api import main
+from corpgraph.api.main import app, get_ch_client
+from corpgraph.ch import CompaniesHouseClient
+from corpgraph.config import Settings
+
+FIXTURES = Path(__file__).parent / "fixtures" / "ch"
+
+SEARCH_FIXTURES = {
+    "tesco": "search_companies_items_per_page_3_q_tesco.json",
+    "zzzqqxxnonexistent9981": "search_companies_items_per_page_3_q_zzzqqxxnonexistent9981.json",
+}
+
+
+def fixture_ch(request: httpx.Request) -> httpx.Response:
+    """Serves recorded Companies House responses; anything with no recording is a 404."""
+    if request.url.path == "/search/companies":
+        name = SEARCH_FIXTURES.get(request.url.params["q"])
+    else:
+        name = request.url.path.strip("/").replace("/", "_")
+        if "items_per_page" in request.url.params:
+            name += f"_items_per_page_{request.url.params['items_per_page']}"
+            name += f"_start_index_{request.url.params['start_index']}"
+        name += ".json"
+    path = FIXTURES / name if name else None
+    if path is None or not path.exists():
+        return httpx.Response(404)
+    return httpx.Response(200, json=json.loads(path.read_text(encoding="utf-8")))
+
+
+def api(handler=fixture_ch) -> TestClient:
+    # max_retries=0 so an error status from the fake upstream surfaces at once.
+    client = CompaniesHouseClient(
+        "test-key", "https://ch.test", transport=httpx.MockTransport(handler), max_retries=0
+    )
+    app.dependency_overrides[get_ch_client] = lambda: client
+    return TestClient(app)
+
+
+@pytest.fixture(autouse=True)
+def _reset_overrides():
+    yield
+    app.dependency_overrides.clear()
+
+
+# --- GET /companies/search --------------------------------------------------------------------
+
+
+def test_search_returns_ranked_candidates_and_never_picks_one():
+    response = api().get("/companies/search", params={"q": "tesco"})
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["status"] == "candidates"
+    assert body["company"] is None
+    assert body["candidates"]
+    assert {"company_number", "name", "status"} <= set(body["candidates"][0])
+
+
+def test_search_with_no_matches_is_a_normal_answer_not_an_error():
+    response = api().get("/companies/search", params={"q": "zzzqqxxnonexistent9981"})
+
+    assert response.status_code == 200
+    assert response.json()["status"] == "not_found"
+    assert response.json()["candidates"] == []
+
+
+def test_search_requires_a_non_blank_query():
+    http = api()
+
+    assert http.get("/companies/search").status_code == 422
+    assert http.get("/companies/search", params={"q": "   "}).status_code == 422
+
+
+def test_search_rejects_a_non_uk_country():
+    response = api().get("/companies/search", params={"q": "tesco", "country": "France"})
+
+    assert response.status_code == 400
+    assert "not supported" in response.json()["detail"]
+
+
+def test_search_accepts_uk_country_aliases():
+    response = api().get("/companies/search", params={"q": "tesco", "country": "gb"})
+
+    assert response.status_code == 200
+
+
+# --- GET /companies/{number} ------------------------------------------------------------------
+
+
+def test_snapshot_by_number():
+    response = api().get("/companies/00445790")
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["profile"]["name"] == "TESCO PLC"
+    assert len(body["charges"]) == 9
+    assert body["officers_active_count"] == 11
+    assert len(body["officers"]) == 74
+
+
+def test_snapshot_pads_a_short_numeric_number():
+    response = api().get("/companies/445790")
+
+    assert response.status_code == 200
+    assert response.json()["profile"]["company_number"] == "00445790"
+
+
+def test_snapshot_of_a_company_in_liquidation_includes_the_insolvency_case():
+    body = api().get("/companies/SC241685").json()
+
+    assert body["insolvency_status"] == ["liquidation"]
+    assert body["insolvency_cases"][0]["type"] == "compulsory-liquidation"
+
+
+def test_snapshot_of_an_unknown_company_is_404():
+    response = api().get("/companies/00000001")
+
+    assert response.status_code == 404
+    assert "00000001" in response.json()["detail"]
+
+
+def test_snapshot_of_a_malformed_number_is_422_without_calling_the_api():
+    calls: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls.append(request.url.path)
+        return httpx.Response(404)
+
+    response = api(handler).get("/companies/12-AB")
+
+    assert response.status_code == 422
+    assert calls == []
+
+
+def test_search_route_is_not_swallowed_by_the_number_route():
+    # "search" is not a company number, so a mis-ordered route would answer 422 here, not 200.
+    assert api().get("/companies/search", params={"q": "tesco"}).status_code == 200
+
+
+# --- upstream failures and configuration -------------------------------------------------------
+
+
+def test_rate_limited_upstream_is_503():
+    response = api(lambda request: httpx.Response(429)).get("/companies/00445790")
+
+    assert response.status_code == 503
+
+
+def test_upstream_server_error_is_502():
+    response = api(lambda request: httpx.Response(500)).get("/companies/search?q=tesco")
+
+    assert response.status_code == 502
+
+
+def test_upstream_auth_failure_is_502_and_does_not_leak_details():
+    response = api(lambda request: httpx.Response(401)).get("/companies/00445790")
+
+    assert response.status_code == 502
+    assert "401" not in response.text
+    assert "key" not in response.text.lower()
+
+
+def test_missing_api_key_is_503_but_health_still_works(monkeypatch):
+    monkeypatch.setattr(main, "get_settings", lambda: Settings(ch_api_key=SecretStr("")))
+    http = TestClient(app)
+
+    response = http.get("/companies/00445790")
+
+    assert response.status_code == 503
+    assert "CORPGRAPH_CH_API_KEY" in response.json()["detail"]
+    assert http.get("/health").status_code == 200
+    assert not hasattr(app.state, "ch_client")

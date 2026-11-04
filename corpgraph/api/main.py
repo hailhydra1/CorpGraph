@@ -1,10 +1,89 @@
-from fastapi import FastAPI
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+from typing import Annotated
+
+from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.responses import JSONResponse
 
 from corpgraph import __version__
+from corpgraph.ch import (
+    CompaniesHouseClient,
+    CompaniesHouseError,
+    NotFoundError,
+    RateLimitedError,
+)
+from corpgraph.config import get_settings
+from corpgraph.lookup import lookup_company, normalise_company_number
+from corpgraph.models import CompanySnapshot, LookupResult
+from corpgraph.snapshot import build_snapshot
 
-app = FastAPI(title="CorpGraph", version=__version__)
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    yield
+    client = getattr(app.state, "ch_client", None)
+    if client is not None:
+        await client.aclose()
+
+
+app = FastAPI(title="CorpGraph", version=__version__, lifespan=lifespan)
+
+
+async def get_ch_client(request: Request) -> CompaniesHouseClient:
+    """One client for the whole app, so the response cache and rate limiter are shared.
+
+    Created on first use rather than at startup, so `/health` works without an API key.
+    """
+    client = getattr(request.app.state, "ch_client", None)
+    if client is None:
+        settings = get_settings()
+        if not settings.ch_api_key.get_secret_value():
+            raise HTTPException(503, "Server has no Companies House API key (CORPGRAPH_CH_API_KEY)")
+        client = request.app.state.ch_client = CompaniesHouseClient.from_settings(settings)
+    return client
+
+
+ChClient = Annotated[CompaniesHouseClient, Depends(get_ch_client)]
+
+
+@app.exception_handler(CompaniesHouseError)
+async def companies_house_error(_: Request, exc: CompaniesHouseError) -> JSONResponse:
+    # Anything not handled in a route is an upstream problem, not the caller's. The upstream
+    # message is not echoed: an AuthError there would reveal key problems.
+    if isinstance(exc, RateLimitedError):
+        return JSONResponse({"detail": "Companies House is rate limiting us; retry later."}, 503)
+    return JSONResponse({"detail": "Companies House request failed."}, 502)
 
 
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok", "version": __version__}
+
+
+@app.get("/companies/search")
+async def search_companies(q: str, client: ChClient, country: str | None = None) -> LookupResult:
+    """Search by name. Never picks for you: pick a candidate, then GET /companies/{number}.
+
+    No matches is a normal answer (200, status "not_found"), not an HTTP error.
+    """
+    result = await lookup_company(client, name=q, country=country)
+    if result.status == "invalid_input":
+        raise HTTPException(422, result.message)
+    if result.status == "unsupported_country":
+        raise HTTPException(400, result.message)
+    return result
+
+
+@app.get("/companies/{company_number}")
+async def get_company(company_number: str, client: ChClient) -> CompanySnapshot:
+    number = normalise_company_number(company_number)
+    if number is None:
+        raise HTTPException(
+            422,
+            f"'{company_number}' is not a valid company number "
+            "(expected 8 digits, or 2 letters then 6 digits, e.g. SC123456).",
+        )
+    try:
+        return await build_snapshot(client, number)
+    except NotFoundError:
+        raise HTTPException(404, f"No company with number {number}.") from None
