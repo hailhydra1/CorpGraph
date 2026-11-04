@@ -2,7 +2,7 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from typing import Annotated
 
-from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
 
 from corpgraph import __version__
@@ -14,7 +14,8 @@ from corpgraph.ch import (
 )
 from corpgraph.config import get_settings
 from corpgraph.lookup import lookup_company, normalise_company_number
-from corpgraph.models import CompanySnapshot, LookupResult
+from corpgraph.models import CompanySnapshot, LookupResult, OwnershipChain
+from corpgraph.ownership import DEFAULT_MAX_DEPTH, build_ownership_chain
 from corpgraph.snapshot import build_snapshot
 
 
@@ -74,8 +75,7 @@ async def search_companies(q: str, client: ChClient, country: str | None = None)
     return result
 
 
-@app.get("/companies/{company_number}")
-async def get_company(company_number: str, client: ChClient) -> CompanySnapshot:
+def valid_company_number(company_number: str) -> str:
     number = normalise_company_number(company_number)
     if number is None:
         raise HTTPException(
@@ -83,7 +83,32 @@ async def get_company(company_number: str, client: ChClient) -> CompanySnapshot:
             f"'{company_number}' is not a valid company number "
             "(expected 8 digits, or 2 letters then 6 digits, e.g. SC123456).",
         )
+    return number
+
+
+@app.get("/companies/{company_number}")
+async def get_company(company_number: str, client: ChClient) -> CompanySnapshot:
+    number = valid_company_number(company_number)
     try:
         return await build_snapshot(client, number)
+    except NotFoundError:
+        raise HTTPException(404, f"No company with number {number}.") from None
+
+
+@app.get("/companies/{company_number}/ownership")
+async def get_ownership(
+    company_number: str,
+    client: ChClient,
+    # Capped at the default: each company climbed costs about three Companies House calls, and
+    # they all come out of one shared rate limit.
+    max_depth: Annotated[int, Query(ge=0, le=DEFAULT_MAX_DEPTH)] = DEFAULT_MAX_DEPTH,
+) -> OwnershipChain:
+    """The active ownership graph above a company: nodes and edges, not a tree.
+
+    A company with several owners, or one reached by two routes, appears once with several edges.
+    """
+    number = valid_company_number(company_number)
+    try:
+        return await build_ownership_chain(client, number, max_depth)
     except NotFoundError:
         raise HTTPException(404, f"No company with number {number}.") from None

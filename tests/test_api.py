@@ -145,6 +145,86 @@ def test_search_route_is_not_swallowed_by_the_number_route():
     assert api().get("/companies/search", params={"q": "tesco"}).status_code == 200
 
 
+# --- GET /companies/{number}/ownership --------------------------------------------------------
+
+
+def test_ownership_returns_the_chain_as_a_graph():
+    response = api().get("/companies/00519500/ownership")
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["root_id"] == "company:00519500"
+    assert [n["name"] for n in body["nodes"]] == [
+        "TESCO STORES LIMITED",
+        "TESCO HOLDINGS LIMITED",
+        "TESCO PLC",
+    ]
+    assert [(e["owned_id"], e["owner_id"]) for e in body["edges"]] == [
+        ("company:00519500", "company:00243011"),
+        ("company:00243011", "company:00445790"),
+    ]
+    assert body["nodes"][2]["stop_reason"] == "no_active_psc"
+
+
+def test_ownership_shows_a_shared_owner_once_with_two_edges():
+    body = api().get("/companies/01900907/ownership").json()
+
+    tfl = [n for n in body["nodes"] if n["name"] == "Transport For London"]
+    assert len(tfl) == 1
+    assert tfl[0]["kind"] == "legal_person"
+    assert sum(e["owner_id"] == tfl[0]["id"] for e in body["edges"]) == 2
+
+
+def test_ownership_pads_a_short_numeric_number():
+    body = api().get("/companies/519500/ownership").json()
+
+    assert body["root_id"] == "company:00519500"
+
+
+def test_ownership_max_depth_limits_the_climb():
+    body = api().get("/companies/00519500/ownership", params={"max_depth": 1}).json()
+
+    assert body["max_depth"] == 1
+    top = next(n for n in body["nodes"] if n["company_number"] == "00243011")
+    assert top["stop_reason"] == "max_depth"
+    assert len(body["edges"]) == 1
+
+
+def test_ownership_rejects_a_max_depth_outside_the_allowed_range():
+    http = api()
+
+    assert http.get("/companies/00519500/ownership", params={"max_depth": -1}).status_code == 422
+    assert http.get("/companies/00519500/ownership", params={"max_depth": 11}).status_code == 422
+    assert http.get("/companies/00519500/ownership", params={"max_depth": "x"}).status_code == 422
+
+
+def test_ownership_of_an_unknown_company_is_404():
+    response = api().get("/companies/00000001/ownership")
+
+    assert response.status_code == 404
+    assert "00000001" in response.json()["detail"]
+
+
+def test_ownership_of_a_malformed_number_is_422_without_calling_the_api():
+    calls: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls.append(request.url.path)
+        return httpx.Response(404)
+
+    response = api(handler).get("/companies/12-AB/ownership")
+
+    assert response.status_code == 422
+    assert calls == []
+
+
+def test_ownership_upstream_failures_map_to_503_and_502():
+    url = "/companies/00519500/ownership"
+
+    assert api(lambda r: httpx.Response(429)).get(url).status_code == 503
+    assert api(lambda r: httpx.Response(500)).get(url).status_code == 502
+
+
 # --- upstream failures and configuration -------------------------------------------------------
 
 
