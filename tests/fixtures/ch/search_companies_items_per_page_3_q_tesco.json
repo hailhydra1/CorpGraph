@@ -1,0 +1,90 @@
+{
+  "items": [
+    {
+      "address": {
+        "address_line_1": "Kestrel Way",
+        "country": "United Kingdom",
+        "locality": "Welwyn Garden City",
+        "postal_code": "AL7 1GA",
+        "premises": "Tesco House, Shire Park"
+      },
+      "address_snippet": "Tesco House, Shire Park, Kestrel Way, Welwyn Garden City, United Kingdom, AL7 1GA",
+      "company_number": "00445790",
+      "company_status": "active",
+      "company_type": "plc",
+      "date_of_creation": "1947-11-27",
+      "description": "00445790 - Incorporated on 27 November 1947",
+      "description_identifier": [
+        "incorporated-on"
+      ],
+      "kind": "searchresults#company",
+      "links": {
+        "self": "/company/00445790"
+      },
+      "matches": {
+        "snippet": []
+      },
+      "snippet": "TESCO STORES (HOLDINGS) PUBLIC LIMITED COMPANY",
+      "title": "TESCO PLC"
+    },
+    {
+      "address": {
+        "address_line_1": "Dawley Brook Road",
+        "country": "England",
+        "locality": "Kingswinford",
+        "postal_code": "DY6 7BD",
+        "premises": "2"
+      },
+      "address_snippet": "2 Dawley Brook Road, Kingswinford, England, DY6 7BD",
+      "company_number": "09384423",
+      "company_status": "active",
+      "company_type": "ltd",
+      "date_of_creation": "2015-01-12",
+      "description": "09384423 - Incorporated on 12 January 2015",
+      "description_identifier": [
+        "incorporated-on"
+      ],
+      "kind": "searchresults#company",
+      "links": {
+        "self": "/company/09384423"
+      },
+      "matches": {
+        "snippet": []
+      },
+      "snippet": "TESCO TYRES LTD",
+      "title": "KFORD TYRES (GORNAL) LTD"
+    },
+    {
+      "address": {
+        "address_line_1": "More London Place",
+        "locality": "London",
+        "postal_code": "SE1 2AF",
+        "premises": "1"
+      },
+      "address_snippet": "1 More London Place, London, SE1 2AF",
+      "company_number": "05888957",
+      "company_status": "dissolved",
+      "company_type": "ltd",
+      "date_of_cessation": "2025-11-12",
+      "date_of_creation": "2006-07-27",
+      "description": "05888957 - Dissolved on 12 November 2025",
+      "description_identifier": [
+        "dissolved-on"
+      ],
+      "kind": "searchresults#company",
+      "links": {
+        "self": "/company/05888957"
+      },
+      "matches": {
+        "snippet": []
+      },
+      "snippet": "",
+      "title": "TESCO AQUA (FINCO2) LIMITED"
+    }
+  ],
+  "items_per_page": 3,
+  "kind": "search#companies",
+  "page_number": 1,
+  "start_index": 0,
+  "total_results": 356
+}
