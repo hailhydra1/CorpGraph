@@ -1,0 +1,18 @@
+{
+  "transaction_id": "MzUzNDMwNDQ5M2FkaXF6a2N4",
+  "barcode": "AF6FAFN7",
+  "type": "AA",
+  "date": "2026-07-25",
+  "category": "accounts",
+  "description": "accounts-with-accounts-type-group",
+  "description_values": {
+    "made_up_date": "2026-02-28"
+  },
+  "pages": 236,
+  "action_date": "2026-02-28",
+  "paper_filed": true,
+  "links": {
+    "self": "/company/00445790/filing-history/MzUzNDMwNDQ5M2FkaXF6a2N4",
+    "document_metadata": "https://document-api.company-information.service.gov.uk/document/-uIFIZvVQM2_WxuNYmjA10Fv96C0Yuxb-wNWhAqNezY"
+  }
+}

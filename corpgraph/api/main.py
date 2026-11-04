@@ -1,9 +1,10 @@
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
-from typing import Annotated
+from pathlib import Path
+from typing import Annotated, Literal
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 
 from corpgraph import __version__
 from corpgraph.ch import (
@@ -14,9 +15,22 @@ from corpgraph.ch import (
 )
 from corpgraph.ch.paging import PAGE_SIZE
 from corpgraph.config import get_settings
-from corpgraph.filings import fetch_filing_page
+from corpgraph.filings import (
+    FORMATS,
+    DocumentStore,
+    FormatUnavailableError,
+    NoDocumentError,
+    fetch_filing_document,
+    fetch_filing_page,
+)
 from corpgraph.lookup import lookup_company, normalise_company_number
-from corpgraph.models import CompanySnapshot, FilingHistory, LookupResult, OwnershipChain
+from corpgraph.models import (
+    CompanySnapshot,
+    FilingDocument,
+    FilingHistory,
+    LookupResult,
+    OwnershipChain,
+)
 from corpgraph.ownership import DEFAULT_MAX_DEPTH, build_ownership_chain
 from corpgraph.snapshot import build_snapshot
 
@@ -47,6 +61,18 @@ async def get_ch_client(request: Request) -> CompaniesHouseClient:
 
 
 ChClient = Annotated[CompaniesHouseClient, Depends(get_ch_client)]
+
+
+def get_document_store(request: Request) -> DocumentStore:
+    store = getattr(request.app.state, "document_store", None)
+    if store is None:
+        store = request.app.state.document_store = DocumentStore(
+            Path(get_settings().cache_dir) / "documents"
+        )
+    return store
+
+
+Documents = Annotated[DocumentStore, Depends(get_document_store)]
 
 
 @app.exception_handler(CompaniesHouseError)
@@ -141,3 +167,55 @@ async def get_filings(
         )
     except NotFoundError:
         raise HTTPException(404, f"No company with number {number}.") from None
+
+
+@app.get("/filings/{transaction_id}")
+async def get_filing(transaction_id: str, company_number: str, client: ChClient) -> FilingDocument:
+    """One filing and the formats of its document, including whether it exists as iXBRL.
+
+    A filing can only be looked up within its company, hence `company_number`.
+    """
+    return await _filing_document(client, company_number, transaction_id)
+
+
+@app.get("/filings/{transaction_id}/document")
+async def get_filing_document(
+    transaction_id: str,
+    company_number: str,
+    client: ChClient,
+    store: Documents,
+    format: Literal["pdf", "xhtml"] = "pdf",
+) -> FileResponse:
+    """The filing's document itself: the PDF, or with `format=xhtml` the iXBRL, where it exists.
+
+    Downloaded from Companies House on first request and served from disk after that.
+    """
+    found = await _filing_document(client, company_number, transaction_id)
+    try:
+        path = await store.get(client, found.document, format)
+    except FormatUnavailableError as exc:
+        raise HTTPException(406, str(exc)) from None
+    except NotFoundError:
+        raise HTTPException(404, "Companies House no longer has this document.") from None
+    return FileResponse(
+        path,
+        media_type=FORMATS[format],
+        filename=f"{found.filing.transaction_id}.{'pdf' if format == 'pdf' else 'xhtml'}",
+        content_disposition_type="inline",
+    )
+
+
+async def _filing_document(
+    client: CompaniesHouseClient, company_number: str, transaction_id: str
+) -> FilingDocument:
+    number = valid_company_number(company_number)
+    try:
+        return await fetch_filing_document(client, number, transaction_id)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from None
+    except NotFoundError:
+        raise HTTPException(
+            404, f"Company {number} has no filing {transaction_id} with a document."
+        ) from None
+    except NoDocumentError as exc:
+        raise HTTPException(404, str(exc)) from None

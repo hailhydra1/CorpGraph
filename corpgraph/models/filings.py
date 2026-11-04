@@ -59,3 +59,44 @@ class FilingHistory(BaseModel):
     def accounts(self) -> list[FilingItem]:
         """The filings that are accounts for a period (not changes of accounting date)."""
         return [i for i in self.items if i.made_up_date is not None]
+
+
+class DocumentFormat(BaseModel):
+    content_type: str
+    content_length: int | None = None
+
+
+class DocumentInfo(BaseModel):
+    """What the Document API says about one filing's document, before any of it is downloaded."""
+
+    document_id: str
+    company_number: str | None = None
+    # Companies House's own label for the document, e.g. "accounts".
+    category: str | None = None
+    pages: int | None = None
+    # The date the document is about; for accounts, the period end.
+    significant_date: str | None = None
+    created_at: str | None = None
+    # Every format Companies House holds for it, e.g. application/pdf, application/xhtml+xml.
+    formats: list[DocumentFormat] = []
+
+    def has_format(self, content_type: str) -> bool:
+        return any(f.content_type == content_type for f in self.formats)
+
+    @computed_field
+    @property
+    def has_pdf(self) -> bool:
+        return self.has_format("application/pdf")
+
+    @computed_field
+    @property
+    def has_ixbrl(self) -> bool:
+        """True if the accounts exist as machine-readable inline XBRL (served as XHTML)."""
+        return self.has_format("application/xhtml+xml")
+
+
+class FilingDocument(BaseModel):
+    """A filing together with what Companies House holds as its document."""
+
+    filing: FilingItem
+    document: DocumentInfo

@@ -1,0 +1,20 @@
+{
+  "company_number": "SC241685",
+  "barcode": "X416IBHS",
+  "significant_date": null,
+  "significant_date_type": "",
+  "category": "accounts",
+  "pages": 2,
+  "filename": "",
+  "created_at": "2015-05-29T22:47:19.105523281Z",
+  "etag": "",
+  "links": {
+    "self": "https://document-api.company-information.service.gov.uk/document/7BPqoiBq1mNJVwpxeX_oGZD86GSvINSJUpVKMwbZmgA",
+    "document": "https://document-api.company-information.service.gov.uk/document/7BPqoiBq1mNJVwpxeX_oGZD86GSvINSJUpVKMwbZmgA/content"
+  },
+  "resources": {
+    "application/pdf": {
+      "content_length": 20950
+    }
+  }
+}

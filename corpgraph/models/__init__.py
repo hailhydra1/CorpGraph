@@ -1,5 +1,12 @@
 from corpgraph.models.company import CompanyRef, LookupResult
-from corpgraph.models.filings import FilingAnnotation, FilingHistory, FilingItem
+from corpgraph.models.filings import (
+    DocumentFormat,
+    DocumentInfo,
+    FilingAnnotation,
+    FilingDocument,
+    FilingHistory,
+    FilingItem,
+)
 from corpgraph.models.ownership import (
     NodeKind,
     OwnershipChain,
@@ -29,7 +36,10 @@ __all__ = [
     "CompanyRef",
     "CompanySnapshot",
     "ConfirmationStatementInfo",
+    "DocumentFormat",
+    "DocumentInfo",
     "FilingAnnotation",
+    "FilingDocument",
     "FilingHistory",
     "FilingItem",
     "InsolvencyCase",

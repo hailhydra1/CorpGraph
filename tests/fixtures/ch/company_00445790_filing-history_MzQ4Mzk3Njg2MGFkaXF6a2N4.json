@@ -1,0 +1,14 @@
+{
+  "transaction_id": "MzQ4Mzk3Njg2MGFkaXF6a2N4",
+  "type": "ANNOTATION",
+  "date": "2025-10-07",
+  "category": "miscellaneous",
+  "description": "legacy",
+  "description_values": {
+    "description": "Information not on the register a Resolution of authority to purchase a number of shares was removed on 07/10/2025 as it is no longer considered to form part of the register."
+  },
+  "paper_filed": true,
+  "links": {
+    "self": "/company/00445790/filing-history/MzQ4Mzk3Njg2MGFkaXF6a2N4"
+  }
+}

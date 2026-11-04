@@ -1,0 +1,17 @@
+{
+  "transaction_id": "MzM0OTgxMTgwNWFkaXF6a2N4",
+  "barcode": "XBB4GF3M",
+  "type": "AA",
+  "date": "2022-08-25",
+  "category": "accounts",
+  "description": "accounts-with-accounts-type-dormant",
+  "description_values": {
+    "made_up_date": "2022-05-31"
+  },
+  "pages": 2,
+  "action_date": "2022-05-31",
+  "links": {
+    "self": "/company/13391258/filing-history/MzM0OTgxMTgwNWFkaXF6a2N4",
+    "document_metadata": "https://document-api.company-information.service.gov.uk/document/TXm3HjKHki5R_R7Pee5zLDxhIZM2MbQeHXFSGGMxhkU"
+  }
+}

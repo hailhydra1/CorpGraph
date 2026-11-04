@@ -1,0 +1,17 @@
+{
+  "transaction_id": "MzExNzIzNjcyOGFkaXF6a2N4",
+  "barcode": "X416IBHS",
+  "type": "AA",
+  "date": "2015-02-13",
+  "category": "accounts",
+  "description": "accounts-with-accounts-type-dormant",
+  "description_values": {
+    "made_up_date": "2014-04-30"
+  },
+  "pages": 2,
+  "action_date": "2014-04-30",
+  "links": {
+    "self": "/company/SC241685/filing-history/MzExNzIzNjcyOGFkaXF6a2N4",
+    "document_metadata": "https://document-api.company-information.service.gov.uk/document/7BPqoiBq1mNJVwpxeX_oGZD86GSvINSJUpVKMwbZmgA"
+  }
+}

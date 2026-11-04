@@ -3,6 +3,7 @@ from corpgraph.ch.client import (
     AuthError,
     CompaniesHouseClient,
     CompaniesHouseError,
+    NotAcceptableError,
     NotFoundError,
     RateLimitedError,
 )
@@ -12,6 +13,7 @@ __all__ = [
     "AuthError",
     "CompaniesHouseClient",
     "CompaniesHouseError",
+    "NotAcceptableError",
     "NotFoundError",
     "RateLimitedError",
     "RateLimiter",

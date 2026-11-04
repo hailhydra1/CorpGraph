@@ -1,3 +1,4 @@
+import re
 from collections.abc import Sequence
 from typing import Any
 
@@ -5,6 +6,9 @@ from corpgraph.ch import CompaniesHouseClient
 from corpgraph.ch.paging import PAGE_SIZE, fetch_all, get_or_none
 from corpgraph.lookup import normalise_company_number
 from corpgraph.models import FilingAnnotation, FilingHistory, FilingItem
+
+# Transaction ids are URL-safe base64; this keeps anything else out of the request path.
+_TRANSACTION_ID = re.compile(r"[A-Za-z0-9_-]{1,64}")
 
 # The list changes whenever the company files something, unlike the filings themselves.
 LIST_TTL = 3600.0
@@ -76,6 +80,20 @@ async def fetch_filing_history(
         items_per_page=len(items),
         items=[_item(i) for i in items],
     )
+
+
+async def fetch_filing(
+    client: CompaniesHouseClient, company_number: str, transaction_id: str
+) -> FilingItem:
+    """One filing by its transaction id. A filing is only addressable within its company.
+
+    Raises ValueError for a malformed number or id and NotFoundError if there is no such filing.
+    """
+    number = _valid_number(company_number)
+    if not _TRANSACTION_ID.fullmatch(transaction_id):
+        raise ValueError(f"'{transaction_id}' is not a valid transaction id")
+    raw = await client.get_json(f"/company/{number}/filing-history/{transaction_id}")
+    return _item(raw)
 
 
 def _valid_number(company_number: str) -> str:

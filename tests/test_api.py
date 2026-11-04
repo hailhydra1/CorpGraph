@@ -5,11 +5,21 @@ import httpx
 import pytest
 from fastapi.testclient import TestClient
 from pydantic import SecretStr
+from test_documents import (
+    BOTH_DOC,
+    BOTH_TX,
+    NO_DOC_TX,
+    PDF_BYTES,
+    PDF_ONLY_TX,
+    XHTML_BYTES,
+    DocumentsCH,
+)
 
 from corpgraph.api import main
-from corpgraph.api.main import app, get_ch_client
+from corpgraph.api.main import app, get_ch_client, get_document_store
 from corpgraph.ch import CompaniesHouseClient
 from corpgraph.config import Settings
+from corpgraph.filings import DocumentStore
 
 FIXTURES = Path(__file__).parent / "fixtures" / "ch"
 
@@ -310,6 +320,130 @@ def test_filings_upstream_failures_map_to_503_and_502():
 
     assert api(lambda r: httpx.Response(429)).get(url).status_code == 503
     assert api(lambda r: httpx.Response(500)).get(url).status_code == 502
+
+
+# --- GET /filings/{transaction_id} and /filings/{transaction_id}/document ----------------------
+
+
+def docs_api(tmp_path, ch: DocumentsCH | None = None) -> tuple[TestClient, DocumentsCH]:
+    ch = ch or DocumentsCH()
+    http = api(ch)
+    app.dependency_overrides[get_document_store] = lambda: DocumentStore(tmp_path)
+    return http, ch
+
+
+def test_filing_metadata_says_which_formats_exist_including_ixbrl(tmp_path):
+    http, ch = docs_api(tmp_path)
+
+    both = http.get(f"/filings/{BOTH_TX}", params={"company_number": "13391258"})
+    pdf_only = http.get(f"/filings/{PDF_ONLY_TX}", params={"company_number": "SC241685"})
+
+    assert both.status_code == 200
+    body = both.json()
+    assert body["filing"]["made_up_date"] == "2022-05-31"
+    assert body["document"]["document_id"] == BOTH_DOC
+    assert (body["document"]["has_pdf"], body["document"]["has_ixbrl"]) == (True, True)
+    assert pdf_only.json()["document"]["has_ixbrl"] is False
+    # Looking is free: nothing was downloaded.
+    assert ch.content_requests == []
+
+
+def test_document_streams_the_pdf_inline_and_keeps_it_for_next_time(tmp_path):
+    http, ch = docs_api(tmp_path)
+    url = f"/filings/{BOTH_TX}/document"
+
+    first = http.get(url, params={"company_number": "13391258"})
+    second = http.get(url, params={"company_number": "13391258"})
+
+    assert first.status_code == 200
+    assert first.content == PDF_BYTES
+    assert first.headers["content-type"] == "application/pdf"
+    assert first.headers["content-disposition"].startswith("inline")
+    assert second.content == PDF_BYTES
+    assert len(ch.content_requests) == 1
+
+
+def test_document_supports_range_requests_for_a_pdf_viewer(tmp_path):
+    http, _ = docs_api(tmp_path)
+
+    response = http.get(
+        f"/filings/{BOTH_TX}/document",
+        params={"company_number": "13391258"},
+        headers={"Range": "bytes=0-7"},
+    )
+
+    assert response.status_code == 206
+    assert response.content == PDF_BYTES[:8]
+
+
+def test_document_can_be_fetched_as_ixbrl(tmp_path):
+    http, _ = docs_api(tmp_path)
+
+    response = http.get(
+        f"/filings/{BOTH_TX}/document", params={"company_number": "13391258", "format": "xhtml"}
+    )
+
+    assert response.status_code == 200
+    assert response.content == XHTML_BYTES
+    assert response.headers["content-type"].startswith("application/xhtml+xml")
+
+
+def test_a_format_the_filing_lacks_is_406_and_names_what_is_there(tmp_path):
+    http, ch = docs_api(tmp_path)
+
+    response = http.get(
+        f"/filings/{PDF_ONLY_TX}/document", params={"company_number": "SC241685", "format": "xhtml"}
+    )
+
+    assert response.status_code == 406
+    assert "available: pdf" in response.json()["detail"]
+    assert ch.content_requests == []
+
+
+def test_an_unknown_format_name_is_422(tmp_path):
+    http, _ = docs_api(tmp_path)
+
+    response = http.get(
+        f"/filings/{BOTH_TX}/document", params={"company_number": "13391258", "format": "docx"}
+    )
+
+    assert response.status_code == 422
+
+
+def test_a_filing_without_a_document_is_404_with_a_clear_message(tmp_path):
+    http, _ = docs_api(tmp_path)
+
+    for suffix in ("", "/document"):
+        response = http.get(f"/filings/{NO_DOC_TX}{suffix}", params={"company_number": "00445790"})
+
+        assert response.status_code == 404
+        assert "no document" in response.json()["detail"]
+
+
+def test_a_filing_is_only_found_under_its_own_company(tmp_path):
+    http, _ = docs_api(tmp_path)
+
+    response = http.get(f"/filings/{BOTH_TX}/document", params={"company_number": "00445790"})
+
+    assert response.status_code == 404
+
+
+def test_company_number_is_required_and_checked_before_any_call(tmp_path):
+    http, ch = docs_api(tmp_path)
+
+    assert http.get(f"/filings/{BOTH_TX}/document").status_code == 422
+    assert http.get(f"/filings/{BOTH_TX}", params={"company_number": "12-AB"}).status_code == 422
+    assert http.get("/filings/a%20b", params={"company_number": "13391258"}).status_code == 422
+    assert ch.public.requests == []
+
+
+def test_document_upstream_failures_map_to_503_and_502(tmp_path):
+    for status, expected in ((429, 503), (500, 502)):
+        http, _ = docs_api(tmp_path, ch=lambda r, s=status: httpx.Response(s))
+
+        response = http.get(f"/filings/{BOTH_TX}/document", params={"company_number": "13391258"})
+
+        assert response.status_code == expected
 
 
 # --- upstream failures and configuration -------------------------------------------------------
