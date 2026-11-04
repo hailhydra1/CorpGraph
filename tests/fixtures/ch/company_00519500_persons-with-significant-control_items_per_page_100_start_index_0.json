@@ -1,0 +1,45 @@
+{
+  "items_per_page": 100,
+  "items": [
+    {
+      "etag": "2682fdde084a588171400f218b27e946627db817",
+      "notified_on": "2016-04-06",
+      "name": "Tesco Holdings Limited",
+      "links": {
+        "self": "/company/00519500/persons-with-significant-control/corporate-entity/-EuPbdLdZfeAoYUR4ZhrfOgCV9k",
+        "persons_with_significant_control": {
+          "notifications": "/persons-with-significant-control/pGVKG7-K0QhY0J5nPk7-phunkc0/notifications"
+        }
+      },
+      "identification": {
+        "legal_form": "Limited By Shares",
+        "legal_authority": "United Kingdom (England)",
+        "country_registered": "England",
+        "place_registered": "Companies House",
+        "registration_number": "00243011"
+      },
+      "ceased": false,
+      "kind": "corporate-entity-person-with-significant-control",
+      "address": {
+        "address_line_1": "Shire Park",
+        "address_line_2": "Kestrel Way",
+        "country": "United Kingdom",
+        "locality": "Welwyn Garden City",
+        "postal_code": "AL7 1GA",
+        "premises": "Tesco House"
+      },
+      "natures_of_control": [
+        "ownership-of-shares-75-to-100-percent",
+        "voting-rights-75-to-100-percent",
+        "right-to-appoint-and-remove-directors"
+      ]
+    }
+  ],
+  "start_index": 0,
+  "total_results": 1,
+  "active_count": 1,
+  "ceased_count": 0,
+  "links": {
+    "self": "/company/00519500/persons-with-significant-control"
+  }
+}

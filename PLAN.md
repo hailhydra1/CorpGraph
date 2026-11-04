@@ -17,7 +17,7 @@
 ## Status
 
 - **Current phase:** 3
-- **Last completed feature:** 2.3 Snapshot API (next: 3.1 PSC retrieval)
+- **Last completed feature:** 3.1 PSC retrieval (next: 3.2 Recursive chain)
 - **Notes / decisions:** Python 3.11 only (local and Docker). Docker image build not yet verified. Commits are made by the user; Claude only supplies the message in chat.
 
 ---
@@ -118,7 +118,7 @@ corpgraph/
 
 ## Phase 3 — Ownership chain
 
-- [ ] **3.1 PSC retrieval.** Individual, corporate-entity, legal-person and other PSC kinds, active and ceased, with natures of control and dates. Statements ("no registrable PSC" etc.) are surfaced too.
+- [x] **3.1 PSC retrieval.** Individual, corporate-entity, legal-person and other PSC kinds, active and ceased, with natures of control and dates. Statements ("no registrable PSC" etc.) are surfaced too.
   - *Done when:* tests cover each PSC kind.
 - [ ] **3.2 Recursive chain.** Follow corporate PSCs registered in the UK (using their registration number) upward. Stop at an individual, a non-UK entity (returned as an `external` node with name and country, with no guessing), a cycle, or the max depth. Returns a graph of nodes and edges (nature of control, source). Show multiple parents (e.g. a 50/50 joint venture) correctly.
   - *Done when:* there's a CLI, and its chains match hand-verified ones for 5 companies (saved as test cases).

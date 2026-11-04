@@ -1,4 +1,5 @@
 from corpgraph.models.company import CompanyRef, LookupResult
+from corpgraph.models.psc import Psc, PscIdentification, PscKind, PscRegister, PscStatement
 from corpgraph.models.snapshot import (
     AccountsInfo,
     Address,
@@ -27,4 +28,9 @@ __all__ = [
     "Officer",
     "PreviousName",
     "Profile",
+    "Psc",
+    "PscIdentification",
+    "PscKind",
+    "PscRegister",
+    "PscStatement",
 ]

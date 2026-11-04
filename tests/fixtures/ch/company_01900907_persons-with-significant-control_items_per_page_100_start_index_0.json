@@ -1,0 +1,71 @@
+{
+  "items_per_page": 100,
+  "items": [
+    {
+      "etag": "7b0642e7b71f023236d84e975657451ae1b11a92",
+      "notified_on": "2016-04-06",
+      "name": "Transport Trading Limited",
+      "links": {
+        "self": "/company/01900907/persons-with-significant-control/corporate-entity/tFWHoDkliMGu3p3N8Be7WCSG5Ro",
+        "persons_with_significant_control": {
+          "notifications": "/persons-with-significant-control/l6c5pKdi0JWcvwC6EJwZJWMkwO0/notifications"
+        }
+      },
+      "identification": {
+        "legal_form": "Limited By Shares",
+        "legal_authority": "United Kingdom (England And Wales)",
+        "country_registered": "United Kingdom (England And Wales)",
+        "place_registered": "Companies House",
+        "registration_number": "03914810"
+      },
+      "ceased": false,
+      "kind": "corporate-entity-person-with-significant-control",
+      "address": {
+        "address_line_1": "Endeavour Square",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "E20 1JN",
+        "premises": "5"
+      },
+      "natures_of_control": [
+        "ownership-of-shares-75-to-100-percent",
+        "voting-rights-75-to-100-percent",
+        "right-to-appoint-and-remove-directors"
+      ]
+    },
+    {
+      "etag": "29509e8cee7fb3f2df0e5955a7f645adf5906278",
+      "notified_on": "2016-04-06",
+      "name": "Transport For London",
+      "links": {
+        "self": "/company/01900907/persons-with-significant-control/legal-person/U6fadFlLgPDyxshIAbZUT4aumAY",
+        "persons_with_significant_control": {
+          "notifications": "/persons-with-significant-control/DuRmiTfOoaOYKX8u9f1JASrzaiU/notifications"
+        }
+      },
+      "identification": {
+        "legal_form": "Statutory Corporation Established Under The Greater London Act 1999",
+        "legal_authority": "England And Wales"
+      },
+      "ceased": false,
+      "kind": "legal-person-person-with-significant-control",
+      "address": {
+        "address_line_1": "Endeavour Square",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "E20 1JN",
+        "premises": "5"
+      },
+      "natures_of_control": [
+        "significant-influence-or-control"
+      ]
+    }
+  ],
+  "start_index": 0,
+  "total_results": 2,
+  "active_count": 2,
+  "ceased_count": 0,
+  "links": {
+    "self": "/company/01900907/persons-with-significant-control"
+  }
+}

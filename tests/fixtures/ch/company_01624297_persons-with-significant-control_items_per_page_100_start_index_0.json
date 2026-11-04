@@ -1,0 +1,44 @@
+{
+  "items_per_page": 100,
+  "items": [
+    {
+      "etag": "edad4c7039eddb668afa052a676572b043519b0b",
+      "notified_on": "2017-07-19",
+      "name": "Microsoft Corporation",
+      "links": {
+        "self": "/company/01624297/persons-with-significant-control/corporate-entity/y8NLhWrQ2uDvV8abNjSHclPXm9U",
+        "persons_with_significant_control": {
+          "notifications": "/persons-with-significant-control/11UmHtJTBMrm-aroEmJ5ZOryNcQ/notifications"
+        }
+      },
+      "identification": {
+        "legal_form": "Corporate",
+        "legal_authority": "United States (Washington)",
+        "country_registered": "Usa",
+        "place_registered": "Washington",
+        "registration_number": "600413485"
+      },
+      "ceased": false,
+      "kind": "corporate-entity-person-with-significant-control",
+      "address": {
+        "address_line_1": "Microsoft Way",
+        "country": "United States",
+        "locality": "Redmond",
+        "premises": "One",
+        "region": "Washington 98052-6399"
+      },
+      "natures_of_control": [
+        "ownership-of-shares-50-to-75-percent",
+        "voting-rights-50-to-75-percent",
+        "right-to-appoint-and-remove-directors"
+      ]
+    }
+  ],
+  "start_index": 0,
+  "total_results": 1,
+  "active_count": 1,
+  "ceased_count": 0,
+  "links": {
+    "self": "/company/01624297/persons-with-significant-control"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "items_per_page": 100,
+  "items": [
+    {
+      "notified_on": "2025-02-20",
+      "country_of_residence": "England",
+      "name": "Mrs Forename1 Surname1",
+      "name_elements": {
+        "title": "Mrs",
+        "forename": "Forename1",
+        "surname": "Surname1"
+      },
+      "links": {
+        "self": "/company/04095977/persons-with-significant-control/individual/pseudo-notification-1"
+      },
+      "nationality": "British",
+      "ceased": false,
+      "kind": "individual-person-with-significant-control",
+      "natures_of_control": [
+        "ownership-of-shares-75-to-100-percent"
+      ]
+    },
+    {
+      "notified_on": "2016-04-30",
+      "ceased_on": "2025-02-20",
+      "country_of_residence": "England",
+      "name": "Mr Forename2 Surname2",
+      "name_elements": {
+        "title": "Mr",
+        "forename": "Forename2",
+        "surname": "Surname2"
+      },
+      "links": {
+        "self": "/company/04095977/persons-with-significant-control/individual/pseudo-notification-2"
+      },
+      "nationality": "British",
+      "ceased": true,
+      "kind": "individual-person-with-significant-control",
+      "natures_of_control": [
+        "ownership-of-shares-50-to-75-percent"
+      ]
+    }
+  ],
+  "start_index": 0,
+  "total_results": 2,
+  "active_count": 1,
+  "ceased_count": 1,
+  "links": {
+    "self": "/company/04095977/persons-with-significant-control"
+  }
+}

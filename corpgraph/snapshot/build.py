@@ -1,7 +1,7 @@
 import asyncio
-from typing import Any
 
-from corpgraph.ch import CompaniesHouseClient, NotFoundError
+from corpgraph.ch import CompaniesHouseClient
+from corpgraph.ch.paging import fetch_all, get_or_none
 from corpgraph.lookup import normalise_company_number
 from corpgraph.models import (
     AccountsInfo,
@@ -16,8 +16,6 @@ from corpgraph.models import (
     PreviousName,
     Profile,
 )
-
-PAGE_SIZE = 100
 
 
 async def build_snapshot(client: CompaniesHouseClient, company_number: str) -> CompanySnapshot:
@@ -37,9 +35,9 @@ async def build_snapshot(client: CompaniesHouseClient, company_number: str) -> C
         (_, charges_raw),
         insolvency_raw,
     ) = await asyncio.gather(
-        _fetch_all(client, f"/company/{number}/officers", "total_results"),
-        _fetch_all(client, f"/company/{number}/charges", "total_count"),
-        _get_or_none(client, f"/company/{number}/insolvency"),
+        fetch_all(client, f"/company/{number}/officers", "total_results"),
+        fetch_all(client, f"/company/{number}/charges", "total_count"),
+        get_or_none(client, f"/company/{number}/insolvency"),
     )
     insolvency_raw = insolvency_raw or {}
 
@@ -57,36 +55,6 @@ async def build_snapshot(client: CompaniesHouseClient, company_number: str) -> C
         insolvency_status=insolvency_raw.get("status", []),
         insolvency_cases=[_insolvency_case(c) for c in insolvency_raw.get("cases", [])],
     )
-
-
-async def _get_or_none(
-    client: CompaniesHouseClient, path: str, params: dict[str, Any] | None = None
-) -> Any | None:
-    """Sub-resources answer 404 when there is nothing to list; treat that as empty."""
-    try:
-        return await client.get_json(path, params)
-    except NotFoundError:
-        return None
-
-
-async def _fetch_all(
-    client: CompaniesHouseClient, path: str, total_key: str
-) -> tuple[dict, list[dict]]:
-    """Walk a paged list. Returns the first page (for its counts) and every item."""
-    first: dict = {}
-    items: list[dict] = []
-    while True:
-        page = await _get_or_none(
-            client, path, {"items_per_page": PAGE_SIZE, "start_index": len(items)}
-        )
-        if page is None:
-            break
-        first = first or page
-        batch = page.get("items", [])
-        items.extend(batch)
-        if not batch or len(items) >= page.get(total_key, 0):
-            break
-    return first, items
 
 
 def _profile(raw: dict) -> Profile:

@@ -1,0 +1,32 @@
+{
+  "active_count": 0,
+  "ceased_count": 2,
+  "items": [
+    {
+      "ceased_on": "2017-07-19",
+      "etag": "a3eae0beba583126ca859aca3850d67cba48ef94",
+      "kind": "persons-with-significant-control-statement",
+      "links": {
+        "self": "/company/01624297/persons-with-significant-control-statements/nZlkNRn5IkA6kNhMfoukuJ7M7TA"
+      },
+      "notified_on": "2017-06-23",
+      "statement": "no-individual-or-entity-with-signficant-control"
+    },
+    {
+      "ceased_on": "2016-07-13",
+      "etag": "743c04dc5746f18719fe75c81e6d5fe26513bde4",
+      "kind": "persons-with-significant-control-statement",
+      "links": {
+        "self": "/company/01624297/persons-with-significant-control-statements/63EsuHVjszHE89La0VEkDKsRM5o"
+      },
+      "notified_on": "2017-06-23",
+      "statement": "steps-to-find-psc-not-yet-completed"
+    }
+  ],
+  "items_per_page": 100,
+  "links": {
+    "self": "/company/01624297/persons-with-significant-control-statements"
+  },
+  "start_index": 0,
+  "total_results": 2
+}
