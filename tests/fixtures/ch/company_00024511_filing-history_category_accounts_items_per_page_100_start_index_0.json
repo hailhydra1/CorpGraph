@@ -1,0 +1,811 @@
+{
+  "filing_history_status": "filing-history-available",
+  "items": [
+    {
+      "transaction_id": "MzUyNTIxODMwNmFkaXF6a2N4",
+      "barcode": "AF36JB62",
+      "type": "AA",
+      "date": "2026-06-06",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-group",
+      "description_values": {
+        "made_up_date": "2026-01-04"
+      },
+      "pages": 71,
+      "action_date": "2026-01-04",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00024511/filing-history/MzUyNTIxODMwNmFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/wJtmHWgQ2UF2UDGR0al6pyBiOBCxo3fV-c_mI6J8Mb0"
+      }
+    },
+    {
+      "transaction_id": "MzQ2NjY5NDkxMWFkaXF6a2N4",
+      "barcode": "AE2M6CE0",
+      "type": "AA",
+      "date": "2025-05-16",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-group",
+      "description_values": {
+        "made_up_date": "2024-12-29"
+      },
+      "pages": 108,
+      "action_date": "2024-12-29",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00024511/filing-history/MzQ2NjY5NDkxMWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/HBwVVtOM61lCfEXcI6zoVPWvP71DCUhX6hwIj7YtD-M"
+      }
+    },
+    {
+      "transaction_id": "MzQyNDM1NTU2NmFkaXF6a2N4",
+      "barcode": "AD4D4E6Z",
+      "type": "AA",
+      "date": "2024-06-10",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-group",
+      "description_values": {
+        "made_up_date": "2023-12-31"
+      },
+      "pages": 110,
+      "action_date": "2023-12-31",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00024511/filing-history/MzQyNDM1NTU2NmFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/8dg0RUlbvef0FeX1qaTGV6GYRnUwIZ4OtQeTycKsZ4s"
+      }
+    },
+    {
+      "transaction_id": "MzM4MTE2MTcxOGFkaXF6a2N4",
+      "barcode": "AC3XDR36",
+      "type": "AA",
+      "date": "2023-05-30",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-group",
+      "description_values": {
+        "made_up_date": "2023-01-01"
+      },
+      "pages": 103,
+      "action_date": "2023-01-01",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00024511/filing-history/MzM4MTE2MTcxOGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/x-N2KVvy6pSwMn8llZ_Cd6X8qX6W02Xz3t-OO7KO3c0"
+      }
+    },
+    {
+      "transaction_id": "MzMzODcyMDQxOWFkaXF6a2N4",
+      "barcode": "AB3COWD5",
+      "type": "AAMD",
+      "date": "2022-05-09",
+      "category": "accounts",
+      "description": "accounts-amended-with-accounts-type-group",
+      "description_values": {
+        "made_up_date": "2022-01-02"
+      },
+      "pages": 99,
+      "action_date": "2022-01-02",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00024511/filing-history/MzMzODcyMDQxOWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/O2sAMDdmNMgBYUnsdvgsQ0lTet2yo_buBFwqYpMLI4c"
+      }
+    },
+    {
+      "transaction_id": "MzMzODQ1NDEyNmFkaXF6a2N4",
+      "barcode": "AB3CNZDU",
+      "type": "AA",
+      "date": "2022-05-06",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-group",
+      "description_values": {
+        "made_up_date": "2022-01-02"
+      },
+      "pages": 99,
+      "action_date": "2022-01-02",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00024511/filing-history/MzMzODQ1NDEyNmFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/eia_BvQynIkz5DJI9P5J-zl6od2zjuVBO5cp4D0YKf0"
+      }
+    },
+    {
+      "transaction_id": "MzMwMTIxNjkyM2FkaXF6a2N4",
+      "barcode": "AA43M657",
+      "type": "AA",
+      "date": "2021-05-20",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-group",
+      "description_values": {
+        "made_up_date": "2021-01-03"
+      },
+      "pages": 100,
+      "action_date": "2021-01-03",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00024511/filing-history/MzMwMTIxNjkyM2FkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/AGrT_zLyAhfk8jG1XfgrJV15fldhhZWwuM8rYaD2I_I"
+      }
+    },
+    {
+      "transaction_id": "MzI5MTI3NDgzM2FkaXF6a2N4",
+      "barcode": "X9Y5TN76",
+      "type": "AA01",
+      "date": "2021-02-12",
+      "category": "accounts",
+      "description": "change-account-reference-date-company-previous-shortened",
+      "description_values": {
+        "made_up_date": "2021-04-30",
+        "new_date": "2020-12-31"
+      },
+      "pages": 1,
+      "action_date": "2020-12-31",
+      "links": {
+        "self": "/company/00024511/filing-history/MzI5MTI3NDgzM2FkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/Z_vV7xpr_OeffFdLj_iWa70bc1SKzJL-aEza-RvGxIA"
+      }
+    },
+    {
+      "transaction_id": "MzI3NjEwMDUwOWFkaXF6a2N4",
+      "barcode": "A9BTMYZ5",
+      "type": "AA",
+      "date": "2020-08-26",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-group",
+      "description_values": {
+        "made_up_date": "2020-04-30"
+      },
+      "pages": 112,
+      "action_date": "2020-04-30",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00024511/filing-history/MzI3NjEwMDUwOWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/gfhO7ldtuGt7e0fygrm69_tl8NXfMGDZvcBOjHnJubI"
+      }
+    },
+    {
+      "transaction_id": "MzI0NDIxMjk1OGFkaXF6a2N4",
+      "barcode": "A8DOOVQQ",
+      "type": "AA",
+      "date": "2019-09-13",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-group",
+      "description_values": {
+        "made_up_date": "2019-04-28"
+      },
+      "pages": 184,
+      "action_date": "2019-04-28",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00024511/filing-history/MzI0NDIxMjk1OGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/w7HB_zM0qJbppcNv9_PtM4_u4CW3kACqeadDqQIrJ18"
+      }
+    },
+    {
+      "transaction_id": "MzIxNjc1ODM5M2FkaXF6a2N4",
+      "barcode": "A7G7FOIZ",
+      "type": "AA",
+      "date": "2018-10-12",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-group",
+      "description_values": {
+        "made_up_date": "2018-04-29"
+      },
+      "pages": 136,
+      "action_date": "2018-04-29",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00024511/filing-history/MzIxNjc1ODM5M2FkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/VLTbca3UzhYQ5N9JEaxfZg__sPAYkaxkf3HTlYxNBNo"
+      }
+    },
+    {
+      "transaction_id": "MzIxNDQ2MDMwMmFkaXF6a2N4",
+      "barcode": "X7EE890P",
+      "type": "AA01",
+      "date": "2018-09-14",
+      "category": "accounts",
+      "description": "change-account-reference-date-company-previous-extended",
+      "description_values": {
+        "made_up_date": "2018-04-29",
+        "new_date": "2018-04-30"
+      },
+      "pages": 1,
+      "action_date": "2018-04-30",
+      "links": {
+        "self": "/company/00024511/filing-history/MzIxNDQ2MDMwMmFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/mPk3RiPdWhs5MOqBp1IvcoqEVQ84de1VLjmXqnjCQ2s"
+      }
+    },
+    {
+      "transaction_id": "MzIxNDQ1OTM2MmFkaXF6a2N4",
+      "barcode": "X7EE78SB",
+      "type": "AA01",
+      "date": "2018-09-13",
+      "category": "accounts",
+      "description": "change-account-reference-date-company-previous-shortened",
+      "description_values": {
+        "made_up_date": "2018-04-30",
+        "new_date": "2018-04-29"
+      },
+      "pages": 1,
+      "action_date": "2018-04-29",
+      "links": {
+        "self": "/company/00024511/filing-history/MzIxNDQ1OTM2MmFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/PNq4DL6qN7vnAU-uF6w3FKBWFeeV0q5NQCIrvEx3EME"
+      }
+    },
+    {
+      "transaction_id": "MzE4NTgwMDczNWFkaXF6a2N4",
+      "barcode": "A6F0ICVT",
+      "type": "AA",
+      "date": "2017-09-22",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-group",
+      "description_values": {
+        "made_up_date": "2017-04-30"
+      },
+      "pages": 135,
+      "action_date": "2017-04-30",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00024511/filing-history/MzE4NTgwMDczNWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/jxImCM7fElVbSgtd9MKdhSVOz426f3EFVSbhxNWOiIg"
+      }
+    },
+    {
+      "transaction_id": "MzE1ODM0MjY1OWFkaXF6a2N4",
+      "barcode": "A5G1VBE9",
+      "type": "AA",
+      "date": "2016-09-29",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-group",
+      "description_values": {
+        "made_up_date": "2016-05-01"
+      },
+      "pages": 143,
+      "action_date": "2016-05-01",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00024511/filing-history/MzE1ODM0MjY1OWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/J0ScX8X2m-Tg671LDJ_5ioF4NUGyleaJFmE6jyhv36A"
+      }
+    },
+    {
+      "transaction_id": "MzEzNDU2Nzc1M2FkaXF6a2N4",
+      "barcode": "A4J3FQVF",
+      "type": "AA",
+      "date": "2015-11-12",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-group",
+      "description_values": {
+        "made_up_date": "2015-05-03"
+      },
+      "pages": 113,
+      "action_date": "2015-05-03",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00024511/filing-history/MzEzNDU2Nzc1M2FkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/FRGhU7XqCwtGt50Qup96jRaMu5I36goNzQ-MqDKrf_0"
+      }
+    },
+    {
+      "transaction_id": "MzEwOTYxMDkwMGFkaXF6a2N4",
+      "barcode": "A3HYLSE0",
+      "type": "AA",
+      "date": "2014-10-17",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-group",
+      "description_values": {
+        "made_up_date": "2014-05-04"
+      },
+      "pages": 109,
+      "action_date": "2014-05-04",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00024511/filing-history/MzEwOTYxMDkwMGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/2K3MgPNpX8wZzV0UODrwYjcwMw07OlVwaW94a88HCeI"
+      }
+    },
+    {
+      "transaction_id": "MzA4ODE4MzY5MGFkaXF6a2N4",
+      "barcode": "A2K5BAOX",
+      "type": "AA",
+      "date": "2013-11-05",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-group",
+      "description_values": {
+        "made_up_date": "2013-04-28"
+      },
+      "pages": 108,
+      "action_date": "2013-04-28",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00024511/filing-history/MzA4ODE4MzY5MGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/tfMpOnsBtFXOJXdK0lTz6SOupoAn4Weu6pvsa2F4cJs"
+      }
+    },
+    {
+      "transaction_id": "MzA2NTk0NjkwNGFkaXF6a2N4",
+      "barcode": "A1JKE19U",
+      "type": "AA",
+      "date": "2012-10-17",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-group",
+      "description_values": {
+        "made_up_date": "2012-04-29"
+      },
+      "pages": 98,
+      "action_date": "2012-04-29",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00024511/filing-history/MzA2NTk0NjkwNGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/8HKXBazdZw82HpcyhXb7JkZbteNgGAa4nTdutp4X3pQ"
+      }
+    },
+    {
+      "transaction_id": "MzA0NjU1NzIxMmFkaXF6a2N4",
+      "barcode": "ATEQ4YS1",
+      "type": "AA",
+      "date": "2011-11-03",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-group",
+      "description_values": {
+        "made_up_date": "2011-05-01"
+      },
+      "pages": 96,
+      "action_date": "2011-05-01",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00024511/filing-history/MzA0NjU1NzIxMmFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/KWo9r2Q_0iGm5ZkKC2QkCbsnLNMfAncEF3Xu_ZiiX6A"
+      }
+    },
+    {
+      "transaction_id": "MzAyNTEwNDk3OGFkaXF6a2N4",
+      "barcode": "AW4N5O6W",
+      "type": "AA",
+      "date": "2010-10-12",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-group",
+      "description_values": {
+        "made_up_date": "2010-05-02"
+      },
+      "pages": 92,
+      "action_date": "2010-05-02",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00024511/filing-history/MzAyNTEwNDk3OGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/WY_KnPhNJ9a0it-z2EaqUQsJuAjbQK9bkXATeidLzLs"
+      }
+    },
+    {
+      "transaction_id": "MzAwMDg4MTUyNWFkaXF6a2N4",
+      "barcode": "AOUXFE2K",
+      "type": "AA",
+      "date": "2009-10-16",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-group",
+      "description_values": {
+        "made_up_date": "2009-05-03"
+      },
+      "pages": 91,
+      "action_date": "2009-05-03",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00024511/filing-history/MzAwMDg4MTUyNWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/h1d86IV1baCIETGMXC9bX7_jJudqKza_3_FMR0xD5B8"
+      }
+    },
+    {
+      "transaction_id": "MjAxNjE5NjY2MmFkaXF6a2N4",
+      "barcode": "AVUIH479",
+      "type": "AA",
+      "date": "2008-10-23",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-group",
+      "description_values": {
+        "made_up_date": "2008-05-04"
+      },
+      "pages": 92,
+      "action_date": "2008-05-04",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00024511/filing-history/MjAxNjE5NjY2MmFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/eGVA5CRiV3MbWAc6_35IdXzsAQF0xi2T9rsG76rFra0"
+      }
+    },
+    {
+      "transaction_id": "MTg2NjE5NzQ3YWRpcXprY3g",
+      "type": "AA",
+      "date": "2007-10-15",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-group",
+      "description_values": {
+        "made_up_date": "2007-04-29"
+      },
+      "pages": 75,
+      "action_date": "2007-04-29",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00024511/filing-history/MTg2NjE5NzQ3YWRpcXprY3g",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/XjDp62UfFJ1dDRKQApW_CJ7EbrAqu23Ao9G1FmjSB5A"
+      }
+    },
+    {
+      "transaction_id": "MTY1NjkwODM4YWRpcXprY3g",
+      "type": "AA",
+      "date": "2006-09-12",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-full",
+      "description_values": {
+        "made_up_date": "2006-04-30"
+      },
+      "pages": 79,
+      "action_date": "2006-04-30",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00024511/filing-history/MTY1NjkwODM4YWRpcXprY3g",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/aNhrGIXpIC7bVCuh_0BirgcyqaIJnzByXWLygvAvbIA"
+      }
+    },
+    {
+      "transaction_id": "MTU5NTQzNTVhZGlxemtjeA",
+      "type": "AA",
+      "date": "2005-09-14",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-group",
+      "description_values": {
+        "made_up_date": "2005-05-01"
+      },
+      "pages": 57,
+      "action_date": "2005-05-01",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00024511/filing-history/MTU5NTQzNTVhZGlxemtjeA",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/CQC-OkjLghLHSExke3PqJuJhFxQhBrXcMKzjrZ-Q5aU"
+      }
+    },
+    {
+      "transaction_id": "ODQ3NDczMTdhZGlxemtjeA",
+      "type": "AA",
+      "date": "2004-10-01",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-group",
+      "description_values": {
+        "made_up_date": "2004-05-02"
+      },
+      "pages": 54,
+      "action_date": "2004-05-02",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00024511/filing-history/ODQ3NDczMTdhZGlxemtjeA",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/cIfUD4xjuywQLQGdcf6nP4rU75bPprHMZGq3ghZtJmk"
+      }
+    },
+    {
+      "transaction_id": "MTI3NzgyNzU0YWRpcXprY3g",
+      "type": "AA",
+      "date": "2003-10-23",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-group",
+      "description_values": {
+        "made_up_date": "2003-05-04"
+      },
+      "pages": 35,
+      "action_date": "2003-05-04",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00024511/filing-history/MTI3NzgyNzU0YWRpcXprY3g",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/HbqyvhVZt1T7gC_kNd0lmiLhKurNcYu9xhXLkWSCeNc"
+      }
+    },
+    {
+      "transaction_id": "NDM3MDYxMTRhZGlxemtjeA",
+      "type": "AA",
+      "date": "2002-10-02",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-group",
+      "description_values": {
+        "made_up_date": "2002-05-04"
+      },
+      "pages": 35,
+      "action_date": "2002-05-04",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00024511/filing-history/NDM3MDYxMTRhZGlxemtjeA",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/X_m9Otj_3YMey_r6qw_WuGaO2R6xeopAS6ThI60w6XY"
+      }
+    },
+    {
+      "transaction_id": "MTAyMzA4NDkwYWRpcXprY3g",
+      "type": "AA",
+      "date": "2001-10-16",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-group",
+      "description_values": {
+        "made_up_date": "2001-04-28"
+      },
+      "pages": 55,
+      "action_date": "2001-04-28",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00024511/filing-history/MTAyMzA4NDkwYWRpcXprY3g",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/QOpHQup8rGA3IAAHVHfhGAbWDDNhoIe05Pf8N4DDms8"
+      }
+    },
+    {
+      "transaction_id": "MTU0MzU0OTQ4YWRpcXprY3g",
+      "type": "AA",
+      "date": "2000-09-08",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-full-group",
+      "description_values": {
+        "made_up_date": "2000-04-29"
+      },
+      "pages": 51,
+      "action_date": "2000-04-29",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00024511/filing-history/MTU0MzU0OTQ4YWRpcXprY3g",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/tOzAoWAXlTZN7KYCWNYWsHWck317wSJuoWS6bbwDDTU"
+      }
+    },
+    {
+      "transaction_id": "ODI2NzY1MDFhZGlxemtjeA",
+      "type": "AA",
+      "date": "1999-09-07",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-full-group",
+      "description_values": {
+        "made_up_date": "1999-05-01"
+      },
+      "pages": 62,
+      "action_date": "1999-05-01",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00024511/filing-history/ODI2NzY1MDFhZGlxemtjeA",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/wMDLVledQvRgb2F5P3uCFudWc7krppIm5bbCeEr0eW4"
+      }
+    },
+    {
+      "transaction_id": "MTQ0ODc0MTNhZGlxemtjeA",
+      "type": "AA",
+      "date": "1998-09-03",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-full-group",
+      "description_values": {
+        "made_up_date": "1998-05-02"
+      },
+      "pages": 56,
+      "action_date": "1998-05-02",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00024511/filing-history/MTQ0ODc0MTNhZGlxemtjeA",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/i_JKz5hQo3s19N0vCjOUyTc5OCNSPuQwQ98HlYRiHDQ"
+      }
+    },
+    {
+      "transaction_id": "OTA5MjAyMTJhZGlxemtjeA",
+      "type": "AA",
+      "date": "1997-09-10",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-full-group",
+      "description_values": {
+        "made_up_date": "1997-05-03"
+      },
+      "pages": 32,
+      "action_date": "1997-05-03",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00024511/filing-history/OTA5MjAyMTJhZGlxemtjeA",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/RZY1jqp4cU_o6dFaqg93_PqWuptWVBgGxHhbYgOI7B0"
+      }
+    },
+    {
+      "transaction_id": "MTEwMjQ3ODU4YWRpcXprY3g",
+      "type": "AA",
+      "date": "1996-10-10",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-full-group",
+      "description_values": {
+        "made_up_date": "1996-05-05"
+      },
+      "pages": 52,
+      "action_date": "1996-05-05",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00024511/filing-history/MTEwMjQ3ODU4YWRpcXprY3g",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/kWCtTYJTNy7QAMqCEwwn42pyyj6AqATUehpFvWw2jBA"
+      }
+    },
+    {
+      "transaction_id": "NDMxOTg5MDBhZGlxemtjeA",
+      "type": "AA",
+      "date": "1995-09-13",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-full-group",
+      "description_values": {
+        "made_up_date": "1995-04-30"
+      },
+      "pages": 23,
+      "action_date": "1995-04-30",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00024511/filing-history/NDMxOTg5MDBhZGlxemtjeA",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/fWY8MoWQHQcCTEOvWgADnl_UfqBjHTtP9Lr_CuKEn9Y"
+      }
+    },
+    {
+      "transaction_id": "MTI5NzA5MDk0YWRpcXprY3g",
+      "type": "AA",
+      "date": "1994-10-28",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-full-group",
+      "description_values": {
+        "made_up_date": "1994-05-01"
+      },
+      "pages": 40,
+      "action_date": "1994-05-01",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00024511/filing-history/MTI5NzA5MDk0YWRpcXprY3g",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/ruq1_uAPzLG_T7oqArXkQOolCnZnOrQecpzyzL9J9iE"
+      }
+    },
+    {
+      "transaction_id": "MzE4NDAwMzFhZGlxemtjeA",
+      "type": "AA",
+      "date": "1993-09-13",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-full",
+      "description_values": {
+        "made_up_date": "1993-05-02"
+      },
+      "pages": 28,
+      "action_date": "1993-05-02",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00024511/filing-history/MzE4NDAwMzFhZGlxemtjeA",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/K0z5w9_gTCbJhpRPKAJCUvzQr7JQk5sY3VchD8-pa6E"
+      }
+    },
+    {
+      "transaction_id": "OTI5MDIwMTNhZGlxemtjeA",
+      "type": "AA",
+      "date": "1992-10-05",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-full-group",
+      "description_values": {
+        "made_up_date": "1992-05-03"
+      },
+      "pages": 32,
+      "action_date": "1992-05-03",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00024511/filing-history/OTI5MDIwMTNhZGlxemtjeA",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/qWF_VBy5tgLp4EVKZspKQ_sFilvs10X-M-cV0fTAygo"
+      }
+    },
+    {
+      "transaction_id": "MTIzNzExNzRhZGlxemtjeA",
+      "type": "AA",
+      "date": "1991-07-31",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-full",
+      "description_values": {
+        "made_up_date": "1991-05-05"
+      },
+      "pages": 25,
+      "action_date": "1991-05-05",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00024511/filing-history/MTIzNzExNzRhZGlxemtjeA",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/SRzlu6EilwPR2-rgFkhilnd1Aug35R97ldYLGTmawEI"
+      }
+    },
+    {
+      "transaction_id": "NjMwMzU4ODJhZGlxemtjeA",
+      "type": "AA",
+      "date": "1990-09-28",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-full-group",
+      "description_values": {
+        "made_up_date": "1990-04-30"
+      },
+      "pages": 52,
+      "action_date": "1990-04-30",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00024511/filing-history/NjMwMzU4ODJhZGlxemtjeA",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/zKQAhWNhNap-cdCHEm-bNvjTzjAbuqA15JmqoIX2h7k"
+      }
+    },
+    {
+      "transaction_id": "OTQzMjk5MTFhZGlxemtjeA",
+      "type": "AA",
+      "date": "1989-10-13",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-full-group",
+      "description_values": {
+        "made_up_date": "1989-04-30"
+      },
+      "pages": 48,
+      "action_date": "1989-04-30",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00024511/filing-history/OTQzMjk5MTFhZGlxemtjeA",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/aUcf-divSpdTXQnIdsArkNbYc-MAMNcI0xMXrZsAtxc"
+      }
+    },
+    {
+      "transaction_id": "MTUyODUzNjBhZGlxemtjeA",
+      "type": "AA",
+      "date": "1988-10-05",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-full-group",
+      "description_values": {
+        "made_up_date": "1988-05-01"
+      },
+      "pages": 41,
+      "action_date": "1988-05-01",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00024511/filing-history/MTUyODUzNjBhZGlxemtjeA",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/r1ntZrRLm2D9q0A8p2bh27qNxmPf-dkJz2o4VNUzs00"
+      }
+    },
+    {
+      "transaction_id": "MTcwNDQzNDJhZGlxemtjeA",
+      "type": "AA",
+      "date": "1987-10-13",
+      "category": "accounts",
+      "description": "accounts-with-made-up-date",
+      "description_values": {
+        "made_up_date": "1987-05-03"
+      },
+      "pages": 38,
+      "action_date": "1987-05-03",
+      "links": {
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/1foriPwxoYKosbYiwc_OpaXit1pKBP5YECPbgqS_Nmo"
+      }
+    },
+    {
+      "transaction_id": "MjkyMTExNzNhZGlxemtjeA",
+      "type": "AA",
+      "date": "1986-09-24",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-full",
+      "description_values": {
+        "made_up_date": "1986-05-04"
+      },
+      "pages": 36,
+      "action_date": "1986-05-04",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00024511/filing-history/MjkyMTExNzNhZGlxemtjeA",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/jlw4ci2ZVnWUbETXyoiINtsjlCX1rh3vQZ8PuMR8jX4"
+      }
+    },
+    {
+      "transaction_id": "MjMyNDE3MjVhZGlxemtjeA",
+      "type": "AA",
+      "date": "1982-12-04",
+      "category": "accounts",
+      "description": "accounts-with-made-up-date",
+      "description_values": {
+        "made_up_date": "1982-12-04"
+      },
+      "pages": 30,
+      "action_date": "1982-12-04",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00024511/filing-history/MjMyNDE3MjVhZGlxemtjeA",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/B2hmVeri6UeS8CqiKnh91N-VbJInCNL5oZHMZUk6nHE"
+      }
+    }
+  ],
+  "items_per_page": 100,
+  "start_index": 0,
+  "total_count": 46
+}

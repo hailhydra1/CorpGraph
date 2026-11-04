@@ -25,9 +25,9 @@ def fixture_ch(request: httpx.Request) -> httpx.Response:
         name = SEARCH_FIXTURES.get(request.url.params["q"])
     else:
         name = request.url.path.strip("/").replace("/", "_")
-        if "items_per_page" in request.url.params:
-            name += f"_items_per_page_{request.url.params['items_per_page']}"
-            name += f"_start_index_{request.url.params['start_index']}"
+        # Same naming as the client's record mode: the query parameters, sorted by name.
+        for key, value in sorted(request.url.params.items()):
+            name += f"_{key}_{value}"
         name += ".json"
     path = FIXTURES / name if name else None
     if path is None or not path.exists():
@@ -220,6 +220,93 @@ def test_ownership_of_a_malformed_number_is_422_without_calling_the_api():
 
 def test_ownership_upstream_failures_map_to_503_and_502():
     url = "/companies/00519500/ownership"
+
+    assert api(lambda r: httpx.Response(429)).get(url).status_code == 503
+    assert api(lambda r: httpx.Response(500)).get(url).status_code == 502
+
+
+# --- GET /companies/{number}/filings ----------------------------------------------------------
+
+
+def test_filings_returns_a_page_with_its_position_in_the_whole_list():
+    response = api().get("/companies/00445790/filings", params={"items_per_page": 100})
+
+    assert response.status_code == 200
+    body = response.json()
+    assert (body["total_count"], body["start_index"], body["items_per_page"]) == (8372, 0, 100)
+    assert len(body["items"]) == 100
+    first = body["items"][0]
+    assert {"transaction_id", "type", "category", "date", "has_document"} <= set(first)
+
+
+def test_filings_pages_with_start_index():
+    http = api()
+
+    second = http.get(
+        "/companies/07086916/filings", params={"items_per_page": 100, "start_index": 100}
+    )
+
+    assert second.status_code == 200
+    assert second.json()["start_index"] == 100
+    assert len(second.json()["items"]) == 14
+
+
+def test_filings_category_filter_gives_accounts_with_made_up_dates():
+    response = api().get(
+        "/companies/00024511/filings", params={"category": "accounts", "items_per_page": 100}
+    )
+
+    body = response.json()
+    assert body["total_count"] == 46
+    assert {i["category"] for i in body["items"]} == {"accounts"}
+    assert body["items"][0]["made_up_date"] == "2026-01-04"
+    assert body["items"][0]["accounts_type"] == "group"
+
+
+def test_filings_forwards_a_comma_separated_category_filter_cleaned_up():
+    seen: list[dict] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path.endswith("/filing-history"):
+            seen.append(dict(request.url.params))
+        return fixture_ch(request)
+
+    api(handler).get("/companies/00445790/filings", params={"category": " accounts, ,officers "})
+
+    assert seen[0]["category"] == "accounts,officers"
+
+
+def test_filings_rejects_page_sizes_and_offsets_outside_the_allowed_range():
+    http = api()
+    url = "/companies/00445790/filings"
+
+    assert http.get(url, params={"items_per_page": 0}).status_code == 422
+    assert http.get(url, params={"items_per_page": 101}).status_code == 422
+    assert http.get(url, params={"start_index": -1}).status_code == 422
+
+
+def test_filings_of_an_unknown_company_is_404():
+    response = api().get("/companies/00000001/filings")
+
+    assert response.status_code == 404
+    assert "00000001" in response.json()["detail"]
+
+
+def test_filings_of_a_malformed_number_is_422_without_calling_the_api():
+    calls: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls.append(request.url.path)
+        return httpx.Response(404)
+
+    response = api(handler).get("/companies/12-AB/filings")
+
+    assert response.status_code == 422
+    assert calls == []
+
+
+def test_filings_upstream_failures_map_to_503_and_502():
+    url = "/companies/00445790/filings"
 
     assert api(lambda r: httpx.Response(429)).get(url).status_code == 503
     assert api(lambda r: httpx.Response(500)).get(url).status_code == 502

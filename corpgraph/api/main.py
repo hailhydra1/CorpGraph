@@ -12,9 +12,11 @@ from corpgraph.ch import (
     NotFoundError,
     RateLimitedError,
 )
+from corpgraph.ch.paging import PAGE_SIZE
 from corpgraph.config import get_settings
+from corpgraph.filings import fetch_filing_page
 from corpgraph.lookup import lookup_company, normalise_company_number
-from corpgraph.models import CompanySnapshot, LookupResult, OwnershipChain
+from corpgraph.models import CompanySnapshot, FilingHistory, LookupResult, OwnershipChain
 from corpgraph.ownership import DEFAULT_MAX_DEPTH, build_ownership_chain
 from corpgraph.snapshot import build_snapshot
 
@@ -110,5 +112,32 @@ async def get_ownership(
     number = valid_company_number(company_number)
     try:
         return await build_ownership_chain(client, number, max_depth)
+    except NotFoundError:
+        raise HTTPException(404, f"No company with number {number}.") from None
+
+
+@app.get("/companies/{company_number}/filings")
+async def get_filings(
+    company_number: str,
+    client: ChClient,
+    category: str | None = None,
+    items_per_page: Annotated[int, Query(ge=1, le=PAGE_SIZE)] = 25,
+    start_index: Annotated[int, Query(ge=0)] = 0,
+) -> FilingHistory:
+    """One page of the filing history, newest first.
+
+    `category` is a comma-separated filter (e.g. `accounts,officers`); an unknown category gives an
+    empty list. Page with `start_index` until it reaches `total_count`.
+    """
+    number = valid_company_number(company_number)
+    categories = [c.strip() for c in (category or "").split(",") if c.strip()]
+    try:
+        return await fetch_filing_page(
+            client,
+            number,
+            categories=categories,
+            start_index=start_index,
+            items_per_page=items_per_page,
+        )
     except NotFoundError:
         raise HTTPException(404, f"No company with number {number}.") from None

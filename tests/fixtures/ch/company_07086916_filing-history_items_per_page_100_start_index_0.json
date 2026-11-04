@@ -1,0 +1,1914 @@
+{
+  "filing_history_status": "filing-history-available",
+  "items": [
+    {
+      "transaction_id": "MzU0ODk2NDc5OGFkaXF6a2N4",
+      "barcode": "AFBN2GG3",
+      "type": "AA",
+      "date": "2026-10-05",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-full",
+      "description_values": {
+        "made_up_date": "2025-12-31"
+      },
+      "pages": 34,
+      "action_date": "2025-12-31",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/07086916/filing-history/MzU0ODk2NDc5OGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/6U_nzLAsJLKNf9WzR3tuoXyoOrQBlf5YgZCL0gG5h_Q"
+      }
+    },
+    {
+      "transaction_id": "MzUwMzc1ODgzMmFkaXF6a2N4",
+      "barcode": "XEVJDY7D",
+      "type": "TM01",
+      "date": "2026-02-09",
+      "category": "officers",
+      "subcategory": "termination",
+      "description": "termination-director-company-with-name-termination-date",
+      "description_values": {
+        "officer_name": "REDACTED",
+        "termination_date": "2026-02-05"
+      },
+      "pages": 1,
+      "action_date": "2026-02-05",
+      "links": {
+        "self": "/company/07086916/filing-history/MzUwMzc1ODgzMmFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/bKLHYEj6pCIsK7WBTITWBugfyrB04BqcBEMQ0pSvQC0"
+      }
+    },
+    {
+      "transaction_id": "MzUwMzc1ODgyMWFkaXF6a2N4",
+      "barcode": "XEVJDY6H",
+      "type": "AP01",
+      "date": "2026-02-09",
+      "category": "officers",
+      "subcategory": "appointments",
+      "description": "appoint-person-director-company-with-name-date",
+      "description_values": {
+        "officer_name": "REDACTED",
+        "appointment_date": "2026-02-05"
+      },
+      "pages": 2,
+      "action_date": "2026-02-05",
+      "links": {
+        "self": "/company/07086916/filing-history/MzUwMzc1ODgyMWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/2RWrV7gn0jz6EwFyjUgD31qpFRWUc6yc62AQleiKe68"
+      }
+    },
+    {
+      "transaction_id": "MzQ5MzQyMjU1MGFkaXF6a2N4",
+      "barcode": "XEH46JIZ",
+      "type": "CS01",
+      "date": "2025-12-11",
+      "category": "confirmation-statement",
+      "description": "confirmation-statement-with-no-updates",
+      "description_values": {
+        "made_up_date": "2025-12-07"
+      },
+      "pages": 3,
+      "action_date": "2025-12-07",
+      "links": {
+        "self": "/company/07086916/filing-history/MzQ5MzQyMjU1MGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/BuBR1HWBwb_6AO5NzrJKCNQ2HCcEABVshJ218u6Q82A"
+      }
+    },
+    {
+      "transaction_id": "MzQ4MzU0MTMzM2FkaXF6a2N4",
+      "barcode": "AEC4BLSH",
+      "type": "AA",
+      "date": "2025-10-03",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-full",
+      "description_values": {
+        "made_up_date": "2024-12-31"
+      },
+      "pages": 39,
+      "action_date": "2024-12-31",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/07086916/filing-history/MzQ4MzU0MTMzM2FkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/Q7Pz1a_YV0tZSB3ywGl4xG2v937dvjt-pHm-JRXhQpk"
+      }
+    },
+    {
+      "transaction_id": "MzQ1NTI4MzI0NmFkaXF6a2N4",
+      "barcode": "XDWNKYE1",
+      "type": "AP01",
+      "date": "2025-02-18",
+      "category": "officers",
+      "subcategory": "appointments",
+      "description": "appoint-person-director-company-with-name-date",
+      "description_values": {
+        "officer_name": "REDACTED",
+        "appointment_date": "2025-02-17"
+      },
+      "pages": 2,
+      "action_date": "2025-02-17",
+      "links": {
+        "self": "/company/07086916/filing-history/MzQ1NTI4MzI0NmFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/klkgxDYuTpbooBKaemCod2TtdEoFYjjFHClkjEGEres"
+      }
+    },
+    {
+      "transaction_id": "MzQ1NTI4MzI0MmFkaXF6a2N4",
+      "barcode": "XDWNKYHT",
+      "type": "TM01",
+      "date": "2025-02-18",
+      "category": "officers",
+      "subcategory": "termination",
+      "description": "termination-director-company-with-name-termination-date",
+      "description_values": {
+        "officer_name": "REDACTED",
+        "termination_date": "2025-02-17"
+      },
+      "pages": 1,
+      "action_date": "2025-02-17",
+      "links": {
+        "self": "/company/07086916/filing-history/MzQ1NTI4MzI0MmFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/pV6E5tAX3hjIXiC4_o7uURejPevgxakl3l15u17ox1k"
+      }
+    },
+    {
+      "transaction_id": "MzQ1NDcyMDk3MmFkaXF6a2N4",
+      "barcode": "XDW7K8BD",
+      "type": "AP01",
+      "date": "2025-02-12",
+      "category": "officers",
+      "subcategory": "appointments",
+      "description": "appoint-person-director-company-with-name-date",
+      "description_values": {
+        "officer_name": "REDACTED",
+        "appointment_date": "2025-02-12"
+      },
+      "pages": 2,
+      "action_date": "2025-02-12",
+      "links": {
+        "self": "/company/07086916/filing-history/MzQ1NDcyMDk3MmFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/CbUmb35rrFIlw8jJXsbHxwQF9j__jowoAr49xo-NT5Q"
+      }
+    },
+    {
+      "transaction_id": "MzQ1NDM1MjExNGFkaXF6a2N4",
+      "barcode": "XDW4SU6X",
+      "type": "TM01",
+      "date": "2025-02-11",
+      "category": "officers",
+      "subcategory": "termination",
+      "description": "termination-director-company-with-name-termination-date",
+      "description_values": {
+        "officer_name": "REDACTED",
+        "termination_date": "2025-01-17"
+      },
+      "pages": 1,
+      "action_date": "2025-01-17",
+      "links": {
+        "self": "/company/07086916/filing-history/MzQ1NDM1MjExNGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/KpQ8Tv_u6iH9JiBIcrO1VmRdynhKAt7D01LUMHCowdg"
+      }
+    },
+    {
+      "transaction_id": "MzQ0ODUyMTk0NGFkaXF6a2N4",
+      "barcode": "XDICIS2K",
+      "type": "CS01",
+      "date": "2024-12-20",
+      "category": "confirmation-statement",
+      "description": "confirmation-statement-with-no-updates",
+      "description_values": {
+        "made_up_date": "2024-12-07"
+      },
+      "pages": 3,
+      "action_date": "2024-12-07",
+      "links": {
+        "self": "/company/07086916/filing-history/MzQ0ODUyMTk0NGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/nTGaveyMbNtZxQ1FOwp0yRHBNzKso5UTFuLhmSrhgF0"
+      }
+    },
+    {
+      "transaction_id": "MzQ0ODQwNTYzN2FkaXF6a2N4",
+      "barcode": "XDICGDTD",
+      "type": "CH01",
+      "date": "2024-12-20",
+      "category": "officers",
+      "subcategory": "change",
+      "description": "change-person-director-company-with-change-date",
+      "description_values": {
+        "change_date": "2024-12-11",
+        "officer_name": "REDACTED"
+      },
+      "pages": 2,
+      "action_date": "2024-12-11",
+      "links": {
+        "self": "/company/07086916/filing-history/MzQ0ODQwNTYzN2FkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/cu_aLQkTU_pBTu_QYif8kOVSqdY-y85Nw5-cy3yjA8g"
+      }
+    },
+    {
+      "transaction_id": "MzQ0ODQwNDM4NGFkaXF6a2N4",
+      "barcode": "XDICGDTU",
+      "type": "CH01",
+      "date": "2024-12-20",
+      "category": "officers",
+      "subcategory": "change",
+      "description": "change-person-director-company-with-change-date",
+      "description_values": {
+        "change_date": "2024-11-22",
+        "officer_name": "REDACTED"
+      },
+      "pages": 2,
+      "action_date": "2024-11-22",
+      "links": {
+        "self": "/company/07086916/filing-history/MzQ0ODQwNDM4NGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/y7mStFNYnhBXzpPIXeLMNilL20A0Cz2wgMKagWGEDGI"
+      }
+    },
+    {
+      "transaction_id": "MzQzODUxMTY0NWFkaXF6a2N4",
+      "barcode": "ADCR0VCB",
+      "type": "AA",
+      "date": "2024-10-11",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-full",
+      "description_values": {
+        "made_up_date": "2023-12-31"
+      },
+      "pages": 32,
+      "action_date": "2023-12-31",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/07086916/filing-history/MzQzODUxMTY0NWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/1nL5AoBnw7RaFIv1WcF1AagVEEBWHtyTOZASyLApY54"
+      }
+    },
+    {
+      "transaction_id": "MzQwNDYxNTE4N2FkaXF6a2N4",
+      "barcode": "XCIMK9YX",
+      "type": "AP01",
+      "date": "2023-12-18",
+      "category": "officers",
+      "subcategory": "appointments",
+      "description": "appoint-person-director-company-with-name-date",
+      "description_values": {
+        "officer_name": "REDACTED",
+        "appointment_date": "2023-12-12"
+      },
+      "pages": 2,
+      "action_date": "2023-12-12",
+      "links": {
+        "self": "/company/07086916/filing-history/MzQwNDYxNTE4N2FkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/ZutliGgoyKqq-3qZU_oDbTq2rzy_-_rhG7-1EYgALWA"
+      }
+    },
+    {
+      "transaction_id": "MzQwNDYxMzE3M2FkaXF6a2N4",
+      "barcode": "XCIMK1Y0",
+      "type": "TM01",
+      "date": "2023-12-18",
+      "category": "officers",
+      "subcategory": "termination",
+      "description": "termination-director-company-with-name-termination-date",
+      "description_values": {
+        "officer_name": "REDACTED",
+        "termination_date": "2023-12-12"
+      },
+      "pages": 1,
+      "action_date": "2023-12-12",
+      "links": {
+        "self": "/company/07086916/filing-history/MzQwNDYxMzE3M2FkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/KHAgIYmAWQuPmk1WH3TJxh3jLUVgbIWJA6dLLcciHn8"
+      }
+    },
+    {
+      "transaction_id": "MzQwMzQzMzQ2OGFkaXF6a2N4",
+      "barcode": "XCI6CPQS",
+      "type": "CS01",
+      "date": "2023-12-11",
+      "category": "confirmation-statement",
+      "description": "confirmation-statement-with-no-updates",
+      "description_values": {
+        "made_up_date": "2023-12-07"
+      },
+      "pages": 3,
+      "action_date": "2023-12-07",
+      "links": {
+        "self": "/company/07086916/filing-history/MzQwMzQzMzQ2OGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/u_C5qTYD5XCX5JZNzq0J-uSHHzo51P_16jjC3u8sXr0"
+      }
+    },
+    {
+      "transaction_id": "MzM5NTQzNTEyNmFkaXF6a2N4",
+      "barcode": "ACD06M02",
+      "type": "AA",
+      "date": "2023-10-06",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-full",
+      "description_values": {
+        "made_up_date": "2022-12-31"
+      },
+      "pages": 23,
+      "action_date": "2022-12-31",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/07086916/filing-history/MzM5NTQzNTEyNmFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/Au3uZ_oFEeasb4Y_XhOW4RtdCBb1dBuso_k3K-GsdNM"
+      }
+    },
+    {
+      "transaction_id": "MzM4NTY0MjExN2FkaXF6a2N4",
+      "barcode": "XC79N3N4",
+      "type": "CERTNM",
+      "date": "2023-07-07",
+      "category": "change-of-name",
+      "resolutions": [
+        {
+          "category": "change-of-name",
+          "description": "resolution-change-of-name",
+          "type": "RES15",
+          "subcategory": "resolution",
+          "description_values": {
+            "resolution_date": "2023-07-03"
+          }
+        }
+      ],
+      "associated_filings": [
+        {
+          "category": "change-of-name",
+          "date": "2023-07-07",
+          "description": "change-of-name-by-resolution",
+          "type": "NM01"
+        }
+      ],
+      "subcategory": "certificate",
+      "description": "certificate-change-of-name-company",
+      "description_values": {
+        "description": "Company name changed dyson james group LIMITED\\certificate issued on 07/07/23"
+      },
+      "pages": 3,
+      "links": {
+        "self": "/company/07086916/filing-history/MzM4NTY0MjExN2FkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/jkjVsg3cQndV_y3Q5CLRzg43sLJOcLMJVFPheqt5EsM"
+      }
+    },
+    {
+      "transaction_id": "MzM2MTc0MTE4NGFkaXF6a2N4",
+      "barcode": "XBIPVVS0",
+      "type": "CS01",
+      "date": "2022-12-12",
+      "category": "confirmation-statement",
+      "description": "confirmation-statement-with-no-updates",
+      "description_values": {
+        "made_up_date": "2022-12-07"
+      },
+      "pages": 3,
+      "action_date": "2022-12-07",
+      "links": {
+        "self": "/company/07086916/filing-history/MzM2MTc0MTE4NGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/aKRdt23tmkljcPZogNKpQCoZ51w02MlzA_AdAq9-Gm4"
+      }
+    },
+    {
+      "transaction_id": "MzM1MzMyNDQ3M2FkaXF6a2N4",
+      "barcode": "ABDFNFOX",
+      "type": "AA",
+      "date": "2022-09-29",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-full",
+      "description_values": {
+        "made_up_date": "2021-12-31"
+      },
+      "pages": 23,
+      "action_date": "2021-12-31",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/07086916/filing-history/MzM1MzMyNDQ3M2FkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/Hi1gIZUrxgpXqZ6bSi5NVEsEnbUhSPqQzX7cTzto-bE"
+      }
+    },
+    {
+      "transaction_id": "MzMyMzY5NDExMGFkaXF6a2N4",
+      "barcode": "XAJEQCXD",
+      "type": "CS01",
+      "date": "2021-12-15",
+      "category": "confirmation-statement",
+      "description": "confirmation-statement-with-no-updates",
+      "description_values": {
+        "made_up_date": "2021-12-07"
+      },
+      "pages": 3,
+      "action_date": "2021-12-07",
+      "links": {
+        "self": "/company/07086916/filing-history/MzMyMzY5NDExMGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/OpMhi-PYK7JAViJbVKoyt8nWlTpdYFPuvccTy3NyC0E"
+      }
+    },
+    {
+      "transaction_id": "MzMxNTgwNzI4MWFkaXF6a2N4",
+      "barcode": "AAE1PWBE",
+      "type": "AA",
+      "date": "2021-10-03",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-full",
+      "description_values": {
+        "made_up_date": "2020-12-31"
+      },
+      "pages": 22,
+      "action_date": "2020-12-31",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/07086916/filing-history/MzMxNTgwNzI4MWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/cyyrfxXflbxwZT1fR5xC2ygzXbbopMRHRwwvRBD3vWc"
+      }
+    },
+    {
+      "transaction_id": "MzMxNDA1MTI1NmFkaXF6a2N4",
+      "barcode": "XAD5BX2H",
+      "type": "CH01",
+      "date": "2021-09-16",
+      "category": "officers",
+      "subcategory": "change",
+      "description": "change-person-director-company-with-change-date",
+      "description_values": {
+        "change_date": "2021-08-01",
+        "officer_name": "REDACTED"
+      },
+      "pages": 2,
+      "action_date": "2021-08-01",
+      "links": {
+        "self": "/company/07086916/filing-history/MzMxNDA1MTI1NmFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/N5An5QMrW4tn7O5lIcnqZeDWxM-FIWLw1smSgRBe5q0"
+      }
+    },
+    {
+      "transaction_id": "MzMwMDk3NDczM2FkaXF6a2N4",
+      "barcode": "XA4DP5F0",
+      "type": "TM01",
+      "date": "2021-05-17",
+      "category": "officers",
+      "subcategory": "termination",
+      "description": "termination-director-company-with-name-termination-date",
+      "description_values": {
+        "officer_name": "REDACTED",
+        "termination_date": "2021-05-05"
+      },
+      "pages": 1,
+      "action_date": "2021-05-05",
+      "links": {
+        "self": "/company/07086916/filing-history/MzMwMDk3NDczM2FkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/cGKM0X-ZoKJHx1eyqLoLbbgVGvzic1KjDSaxRmBlAnc"
+      }
+    },
+    {
+      "transaction_id": "MzMwMDk3NDczNWFkaXF6a2N4",
+      "barcode": "XA4DP5GW",
+      "type": "TM02",
+      "date": "2021-05-13",
+      "category": "officers",
+      "subcategory": "termination",
+      "description": "termination-secretary-company-with-name-termination-date",
+      "description_values": {
+        "officer_name": "REDACTED",
+        "termination_date": "2021-05-05"
+      },
+      "pages": 1,
+      "action_date": "2021-05-05",
+      "links": {
+        "self": "/company/07086916/filing-history/MzMwMDk3NDczNWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/jKDJGUKHr3Z-SpClnLLGYkpOc9QlgZwuu_IzdSESyXI"
+      }
+    },
+    {
+      "transaction_id": "MzI5OTI4MTI4NGFkaXF6a2N4",
+      "barcode": "XA3E5VLK",
+      "type": "PSC04",
+      "date": "2021-04-29",
+      "category": "persons-with-significant-control",
+      "subcategory": "change",
+      "description": "change-to-a-person-with-significant-control",
+      "description_values": {
+        "change_date": "2021-04-06",
+        "psc_name": "REDACTED"
+      },
+      "pages": 2,
+      "action_date": "2021-04-06",
+      "links": {
+        "self": "/company/07086916/filing-history/MzI5OTI4MTI4NGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/TrZJqAmrDLKMuEhVbULbu9tXTNkd11l1mehhdaefytA"
+      }
+    },
+    {
+      "transaction_id": "MzI5OTI3MTY5M2FkaXF6a2N4",
+      "barcode": "XA3E4OXH",
+      "type": "PSC04",
+      "date": "2021-04-28",
+      "category": "persons-with-significant-control",
+      "subcategory": "change",
+      "description": "change-to-a-person-with-significant-control",
+      "description_values": {
+        "change_date": "2021-04-06",
+        "psc_name": "REDACTED"
+      },
+      "pages": 2,
+      "action_date": "2021-04-06",
+      "links": {
+        "self": "/company/07086916/filing-history/MzI5OTI3MTY5M2FkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/qrwmFKECP3ZrI1Y4g9uSSekO45yJJmY3V3NyrsWNYRs"
+      }
+    },
+    {
+      "transaction_id": "MzI5MTEwNDQyMWFkaXF6a2N4",
+      "barcode": "X9Y0K2PE",
+      "type": "TM01",
+      "date": "2021-02-12",
+      "category": "officers",
+      "subcategory": "termination",
+      "description": "termination-director-company-with-name-termination-date",
+      "description_values": {
+        "officer_name": "REDACTED",
+        "termination_date": "2021-02-05"
+      },
+      "pages": 1,
+      "action_date": "2021-02-05",
+      "links": {
+        "self": "/company/07086916/filing-history/MzI5MTEwNDQyMWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/yKY69091bPFavX-VuS5wTc4aXlpDYVBMR01djwS24As"
+      }
+    },
+    {
+      "transaction_id": "MzI5MTEwNDQxMmFkaXF6a2N4",
+      "barcode": "X9Y0K2P6",
+      "type": "AP01",
+      "date": "2021-02-10",
+      "category": "officers",
+      "subcategory": "appointments",
+      "description": "appoint-person-director-company-with-name-date",
+      "description_values": {
+        "officer_name": "REDACTED",
+        "appointment_date": "2021-02-01"
+      },
+      "pages": 2,
+      "action_date": "2021-02-01",
+      "links": {
+        "self": "/company/07086916/filing-history/MzI5MTEwNDQxMmFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/ARc80oAveindH-6V7c0rkwfN2eWsoMCt4FjBTRo8jIY"
+      }
+    },
+    {
+      "transaction_id": "MzI4Nzg2MjA5OWFkaXF6a2N4",
+      "barcode": "X9VPDU0P",
+      "type": "CS01",
+      "date": "2021-01-07",
+      "category": "confirmation-statement",
+      "description": "confirmation-statement-with-no-updates",
+      "description_values": {
+        "made_up_date": "2020-12-07"
+      },
+      "pages": 3,
+      "action_date": "2020-12-07",
+      "links": {
+        "self": "/company/07086916/filing-history/MzI4Nzg2MjA5OWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/w2BPMzyfvVHKZxDr_3QtIhv-fn-rsWq3EOXzgQFvWp8"
+      }
+    },
+    {
+      "transaction_id": "MzI4NjQ3MjIxNGFkaXF6a2N4",
+      "barcode": "A9JDGD3S",
+      "type": "AA",
+      "date": "2020-12-20",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-full",
+      "description_values": {
+        "made_up_date": "2019-12-31"
+      },
+      "pages": 24,
+      "action_date": "2019-12-31",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/07086916/filing-history/MzI4NjQ3MjIxNGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/-7oi9m8lK_NO7khcwZjoOnlFjugOsKM4zE8kV4rcB3U"
+      }
+    },
+    {
+      "transaction_id": "MzI3NDQwNTI5NGFkaXF6a2N4",
+      "barcode": "X9ANC1P4",
+      "type": "AP01",
+      "date": "2020-08-03",
+      "category": "officers",
+      "subcategory": "appointments",
+      "description": "appoint-person-director-company-with-name-date",
+      "description_values": {
+        "officer_name": "REDACTED",
+        "appointment_date": "2020-08-01"
+      },
+      "pages": 2,
+      "action_date": "2020-08-01",
+      "links": {
+        "self": "/company/07086916/filing-history/MzI3NDQwNTI5NGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/cIFNhamFzjPJjFe33y1uT4YwkaCDVyFx8iQGy-Oc8-4"
+      }
+    },
+    {
+      "transaction_id": "MzI3NDI1MTA2MWFkaXF6a2N4",
+      "barcode": "X9AD169C",
+      "type": "TM01",
+      "date": "2020-07-31",
+      "category": "officers",
+      "subcategory": "termination",
+      "description": "termination-director-company-with-name-termination-date",
+      "description_values": {
+        "officer_name": "REDACTED",
+        "termination_date": "2020-07-20"
+      },
+      "pages": 1,
+      "action_date": "2020-07-20",
+      "links": {
+        "self": "/company/07086916/filing-history/MzI3NDI1MTA2MWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/ac8RrPMaR_Y659e05woOvcbbKXwLI6eM2P7JZaq2VoQ"
+      }
+    },
+    {
+      "transaction_id": "MzI1MjQ2MzcwOGFkaXF6a2N4",
+      "barcode": "X8KJVANS",
+      "type": "CS01",
+      "date": "2019-12-18",
+      "category": "confirmation-statement",
+      "description": "confirmation-statement-with-updates",
+      "description_values": {
+        "made_up_date": "2019-12-07"
+      },
+      "pages": 4,
+      "action_date": "2019-12-07",
+      "links": {
+        "self": "/company/07086916/filing-history/MzI1MjQ2MzcwOGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/PagCLNhYdHUw4Xlx3_gkx75FdZc4zsZm2zQNyRSgFYo"
+      }
+    },
+    {
+      "transaction_id": "MzI0NTI5OTE0OWFkaXF6a2N4",
+      "barcode": "A8EOEVGJ",
+      "type": "AA",
+      "date": "2019-09-30",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-group",
+      "description_values": {
+        "made_up_date": "2018-12-31"
+      },
+      "pages": 52,
+      "action_date": "2018-12-31",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/07086916/filing-history/MzI0NTI5OTE0OWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/BhGxhsdwD6XcNgtIFT08y7OsHtUo-6N1ZiihJGG_cWE"
+      }
+    },
+    {
+      "transaction_id": "MzIzNDQ1NDM5MmFkaXF6a2N4",
+      "barcode": "X85J7BI0",
+      "type": "PSC01",
+      "date": "2019-05-15",
+      "category": "persons-with-significant-control",
+      "subcategory": "notifications",
+      "description": "notification-of-a-person-with-significant-control",
+      "description_values": {
+        "psc_name": "REDACTED",
+        "notification_date": "2019-05-09"
+      },
+      "pages": 2,
+      "action_date": "2019-05-09",
+      "links": {
+        "self": "/company/07086916/filing-history/MzIzNDQ1NDM5MmFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/nc_g6AFnToc7eEh8b7xAJZQawKoDrPkC45HA5kUWSjo"
+      }
+    },
+    {
+      "transaction_id": "MzIzNDM0Mzg1NGFkaXF6a2N4",
+      "barcode": "X85GKL7F",
+      "type": "PSC07",
+      "date": "2019-05-14",
+      "category": "persons-with-significant-control",
+      "subcategory": "termination",
+      "description": "cessation-of-a-person-with-significant-control",
+      "description_values": {
+        "psc_name": "REDACTED",
+        "cessation_date": "2019-05-09"
+      },
+      "pages": 1,
+      "action_date": "2019-05-09",
+      "links": {
+        "self": "/company/07086916/filing-history/MzIzNDM0Mzg1NGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/PoQMnpp4CCTITW4duS2Jg37r5wiwm5Q3fadKHRLSKpU"
+      }
+    },
+    {
+      "transaction_id": "MzIzNDMyODIxN2FkaXF6a2N4",
+      "barcode": "X85GIYYX",
+      "type": "PSC05",
+      "date": "2019-05-14",
+      "category": "persons-with-significant-control",
+      "subcategory": "change",
+      "description": "change-to-a-person-with-significant-control",
+      "description_values": {
+        "change_date": "2017-01-13",
+        "psc_name": "REDACTED"
+      },
+      "pages": 2,
+      "action_date": "2017-01-13",
+      "links": {
+        "self": "/company/07086916/filing-history/MzIzNDMyODIxN2FkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/YD9HP0Wgy1KkCGYlbNYB5DjcuNz-tR9lIb36tow5cNQ"
+      }
+    },
+    {
+      "transaction_id": "MzIzNDIzOTMzOWFkaXF6a2N4",
+      "barcode": "X85DUWAI",
+      "type": "TM01",
+      "date": "2019-05-13",
+      "category": "officers",
+      "subcategory": "termination",
+      "description": "termination-director-company-with-name-termination-date",
+      "description_values": {
+        "officer_name": "REDACTED",
+        "termination_date": "2019-05-08"
+      },
+      "pages": 1,
+      "action_date": "2019-05-08",
+      "links": {
+        "self": "/company/07086916/filing-history/MzIzNDIzOTMzOWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/Zcb7WPzp8GHqQgbj4YxnAah1xdj4GtLqeLD7SWVl1PI"
+      }
+    },
+    {
+      "transaction_id": "MzIzNDIzOTM0OWFkaXF6a2N4",
+      "barcode": "X85DUWOG",
+      "type": "TM01",
+      "date": "2019-05-13",
+      "category": "officers",
+      "subcategory": "termination",
+      "description": "termination-director-company-with-name-termination-date",
+      "description_values": {
+        "officer_name": "REDACTED",
+        "termination_date": "2019-05-08"
+      },
+      "pages": 1,
+      "action_date": "2019-05-08",
+      "links": {
+        "self": "/company/07086916/filing-history/MzIzNDIzOTM0OWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/K6A9GOH3Euflcp4kF8RXuGxbwYCfN_jl6Rg-1XKepZY"
+      }
+    },
+    {
+      "transaction_id": "MzIzNDIzOTIyMGFkaXF6a2N4",
+      "barcode": "X85DUV3S",
+      "type": "TM01",
+      "date": "2019-05-13",
+      "category": "officers",
+      "subcategory": "termination",
+      "description": "termination-director-company-with-name-termination-date",
+      "description_values": {
+        "officer_name": "REDACTED",
+        "termination_date": "2019-05-08"
+      },
+      "pages": 1,
+      "action_date": "2019-05-08",
+      "links": {
+        "self": "/company/07086916/filing-history/MzIzNDIzOTIyMGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/kosuOyLrW07uM9MhAXZeDIKcqbUMCaWsnWj4K6VBnaE"
+      }
+    },
+    {
+      "transaction_id": "MzIzNDIxMDYwM2FkaXF6a2N4",
+      "barcode": "X85DS0WF",
+      "type": "AP01",
+      "date": "2019-05-13",
+      "category": "officers",
+      "subcategory": "appointments",
+      "description": "appoint-person-director-company-with-name-date",
+      "description_values": {
+        "officer_name": "REDACTED",
+        "appointment_date": "2019-05-09"
+      },
+      "pages": 2,
+      "action_date": "2019-05-09",
+      "links": {
+        "self": "/company/07086916/filing-history/MzIzNDIxMDYwM2FkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/gRqTHWHLSiUAQ6Z860KeYLThYXBt8TRMCnsi_7xLJyA"
+      }
+    },
+    {
+      "transaction_id": "MzIzNDIwODU4NWFkaXF6a2N4",
+      "barcode": "X85DRT6A",
+      "type": "TM01",
+      "date": "2019-05-13",
+      "category": "officers",
+      "subcategory": "termination",
+      "description": "termination-director-company-with-name-termination-date",
+      "description_values": {
+        "officer_name": "REDACTED",
+        "termination_date": "2019-05-09"
+      },
+      "pages": 1,
+      "action_date": "2019-05-09",
+      "links": {
+        "self": "/company/07086916/filing-history/MzIzNDIwODU4NWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/493821LPiX9Iu2v9Fsm2fp3aqE2vHJGi5NnmWnpu4HU"
+      }
+    },
+    {
+      "transaction_id": "MzIzNDIwODIzOWFkaXF6a2N4",
+      "barcode": "X85DRRX4",
+      "type": "TM01",
+      "date": "2019-05-13",
+      "category": "officers",
+      "subcategory": "termination",
+      "description": "termination-director-company-with-name-termination-date",
+      "description_values": {
+        "officer_name": "REDACTED",
+        "termination_date": "2019-05-09"
+      },
+      "pages": 1,
+      "action_date": "2019-05-09",
+      "links": {
+        "self": "/company/07086916/filing-history/MzIzNDIwODIzOWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/L2l_pEFHhNgz4ozpyZLt3Ld4tstavNGc7X_RGMQ6uVU"
+      }
+    },
+    {
+      "transaction_id": "MzIzNDExODkwN2FkaXF6a2N4",
+      "barcode": "X8564TVC",
+      "type": "TM01",
+      "date": "2019-05-10",
+      "category": "officers",
+      "subcategory": "termination",
+      "description": "termination-director-company-with-name-termination-date",
+      "description_values": {
+        "officer_name": "REDACTED",
+        "termination_date": "2019-05-09"
+      },
+      "pages": 1,
+      "action_date": "2019-05-09",
+      "links": {
+        "self": "/company/07086916/filing-history/MzIzNDExODkwN2FkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/yzS_muQb_2LuduNIhyRjRwOl0k-tcwaRFuriEUdkLQo"
+      }
+    },
+    {
+      "transaction_id": "MzIzNDExODg0MmFkaXF6a2N4",
+      "barcode": "X8564TG2",
+      "type": "TM02",
+      "date": "2019-05-10",
+      "category": "officers",
+      "subcategory": "termination",
+      "description": "termination-secretary-company-with-name-termination-date",
+      "description_values": {
+        "officer_name": "REDACTED",
+        "termination_date": "2019-05-09"
+      },
+      "pages": 1,
+      "action_date": "2019-05-09",
+      "links": {
+        "self": "/company/07086916/filing-history/MzIzNDExODg0MmFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/k5P0cger2UUprJQukP4p_cO02lAm9KkgSJcQyi1l3d8"
+      }
+    },
+    {
+      "transaction_id": "MzIzNDExODcyN2FkaXF6a2N4",
+      "barcode": "X8564T20",
+      "type": "TM01",
+      "date": "2019-05-10",
+      "category": "officers",
+      "subcategory": "termination",
+      "description": "termination-director-company-with-name-termination-date",
+      "description_values": {
+        "officer_name": "REDACTED",
+        "termination_date": "2019-05-09"
+      },
+      "pages": 1,
+      "action_date": "2019-05-09",
+      "links": {
+        "self": "/company/07086916/filing-history/MzIzNDExODcyN2FkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/9h5ZBmqbAbIPprT_pLKUQtKjZPuuPJFeGm0VpgDLN1M"
+      }
+    },
+    {
+      "transaction_id": "MzIzNDExODY0N2FkaXF6a2N4",
+      "barcode": "X8564SSQ",
+      "type": "AP01",
+      "date": "2019-05-10",
+      "category": "officers",
+      "subcategory": "appointments",
+      "description": "appoint-person-director-company-with-name-date",
+      "description_values": {
+        "officer_name": "REDACTED",
+        "appointment_date": "2019-05-09"
+      },
+      "pages": 2,
+      "action_date": "2019-05-09",
+      "links": {
+        "self": "/company/07086916/filing-history/MzIzNDExODY0N2FkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/5hGi-Wew_msD1wVjS14IWAmONrH97dxABGR5DLPHMt8"
+      }
+    },
+    {
+      "transaction_id": "MzIzNDExODM4NGFkaXF6a2N4",
+      "barcode": "X8564RU9",
+      "type": "AP03",
+      "date": "2019-05-10",
+      "category": "officers",
+      "subcategory": "appointments",
+      "description": "appoint-person-secretary-company-with-name-date",
+      "description_values": {
+        "officer_name": "REDACTED",
+        "appointment_date": "2019-05-09"
+      },
+      "pages": 2,
+      "action_date": "2019-05-09",
+      "links": {
+        "self": "/company/07086916/filing-history/MzIzNDExODM4NGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/HyqkxGocmhlrEltes1sL1t6oyIi1Pp--aM2pxqxLdAc"
+      }
+    },
+    {
+      "transaction_id": "MzIzNDExODI4NGFkaXF6a2N4",
+      "barcode": "X8564RM8",
+      "type": "AP01",
+      "date": "2019-05-10",
+      "category": "officers",
+      "subcategory": "appointments",
+      "description": "appoint-person-director-company-with-name-date",
+      "description_values": {
+        "officer_name": "REDACTED",
+        "appointment_date": "2019-05-09"
+      },
+      "pages": 2,
+      "action_date": "2019-05-09",
+      "links": {
+        "self": "/company/07086916/filing-history/MzIzNDExODI4NGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/sojUaf4lJc5RqJphI0U175WxksIhMXAhG53WChX3MV8"
+      }
+    },
+    {
+      "transaction_id": "MzIzMTY0MTgwMmFkaXF6a2N4",
+      "barcode": "X831F8MQ",
+      "type": "TM01",
+      "date": "2019-04-09",
+      "category": "officers",
+      "subcategory": "termination",
+      "description": "termination-director-company-with-name-termination-date",
+      "description_values": {
+        "officer_name": "REDACTED",
+        "termination_date": "2019-03-20"
+      },
+      "pages": 1,
+      "action_date": "2019-03-20",
+      "links": {
+        "self": "/company/07086916/filing-history/MzIzMTY0MTgwMmFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/Io6WnvD9b7bgSaM6hRNmqWQ_oM0KdqVjYvnzk9tJX1A"
+      }
+    },
+    {
+      "transaction_id": "MzIzMTY0MDQwM2FkaXF6a2N4",
+      "barcode": "X831F2VP",
+      "type": "TM01",
+      "date": "2019-04-09",
+      "category": "officers",
+      "subcategory": "termination",
+      "description": "termination-director-company-with-name-termination-date",
+      "description_values": {
+        "officer_name": "REDACTED",
+        "termination_date": "2019-03-20"
+      },
+      "pages": 1,
+      "action_date": "2019-03-20",
+      "links": {
+        "self": "/company/07086916/filing-history/MzIzMTY0MDQwM2FkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/1LMELJVbZIJnxTporP1Pfk6aAsPizRStD_TW4iz69rk"
+      }
+    },
+    {
+      "transaction_id": "MzIzMDIxOTY1MWFkaXF6a2N4",
+      "barcode": "X81ZRUPT",
+      "type": "AD02",
+      "date": "2019-03-26",
+      "category": "address",
+      "description": "change-sail-address-company-with-new-address",
+      "description_values": {
+        "new_address": "Kpmg Llp One St. Peter's Square Manchester M2 3AE"
+      },
+      "pages": 1,
+      "links": {
+        "self": "/company/07086916/filing-history/MzIzMDIxOTY1MWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/IdLDW8foDUL6W-BVCCrxBdj4tZboBVLi1jcEJx-Wr0c"
+      }
+    },
+    {
+      "transaction_id": "MzIyOTQ0Mjg4MWFkaXF6a2N4",
+      "barcode": "L808WA6X",
+      "type": "RP04SH01",
+      "date": "2019-03-15",
+      "category": "capital",
+      "description": "second-filing-capital-allotment-shares",
+      "description_values": {
+        "date": "2010-01-08",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "1,002.00"
+          }
+        ]
+      },
+      "pages": 11,
+      "action_date": "2010-01-08",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/07086916/filing-history/MzIyOTQ0Mjg4MWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/895yTd36DPwujwfb7xpnlqhdl9j0x9QBSUyyuSJwmm4"
+      }
+    },
+    {
+      "transaction_id": "MzIyODQ3MzgzM2FkaXF6a2N4",
+      "barcode": "L80IW3C1",
+      "type": "SH20",
+      "date": "2019-03-04",
+      "category": "capital",
+      "description": "legacy",
+      "description_values": {
+        "description": "Statement by Directors"
+      },
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/07086916/filing-history/MzIyODQ3MzgzM2FkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/tB_lor5aePVlKaDUa6weqZNQHkz1F27umnK8yqPONPQ"
+      }
+    },
+    {
+      "transaction_id": "MzIyODQ3MzY0OGFkaXF6a2N4",
+      "barcode": "L80IW3C9",
+      "type": "SH19",
+      "date": "2019-03-04",
+      "category": "capital",
+      "description": "capital-statement-capital-company-with-date-currency-figure",
+      "description_values": {
+        "date": "2019-03-04",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "1,002"
+          }
+        ]
+      },
+      "pages": 5,
+      "action_date": "2019-03-04",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/07086916/filing-history/MzIyODQ3MzY0OGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/84mHCAR3dpZpY-KSrVYZoivyj_I0CGaWoRhEQDiTU-4"
+      }
+    },
+    {
+      "transaction_id": "MzIyODQ3MzU5OWFkaXF6a2N4",
+      "barcode": "L80IW3CH",
+      "type": "CAP-SS",
+      "date": "2019-03-04",
+      "category": "insolvency",
+      "description": "legacy",
+      "description_values": {
+        "description": "Solvency Statement dated 28/02/19"
+      },
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/07086916/filing-history/MzIyODQ3MzU5OWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/kuooEV6NZyENRxnx1j_MU10nxJlq7Z43sA6r7kypFEE"
+      }
+    },
+    {
+      "transaction_id": "TDgwSVczQ1BhZGlxemtjeA",
+      "type": "RESOLUTIONS",
+      "date": "2019-03-04",
+      "category": "resolution",
+      "resolutions": [
+        {
+          "category": "capital",
+          "description": "resolution",
+          "type": "RES13",
+          "subcategory": "resolution",
+          "description_values": {
+            "description": "Cancellation of share premium 28/02/2019"
+          }
+        }
+      ],
+      "description": "resolution",
+      "description_values": {
+        "description": "Resolutions"
+      },
+      "pages": 3,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/07086916/filing-history/TDgwSVczQ1BhZGlxemtjeA",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/aWov00D6y7aiuj7844XsnnY5fvw4RFfV7ZtQTCLbXY8"
+      }
+    },
+    {
+      "transaction_id": "MzIyMzQ4Mjk0MmFkaXF6a2N4",
+      "barcode": "X7WBOVVF",
+      "type": "CS01",
+      "date": "2019-01-02",
+      "category": "confirmation-statement",
+      "description": "confirmation-statement-with-no-updates",
+      "description_values": {
+        "made_up_date": "2018-12-07"
+      },
+      "pages": 3,
+      "action_date": "2018-12-07",
+      "links": {
+        "self": "/company/07086916/filing-history/MzIyMzQ4Mjk0MmFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/xdUAsD1G4et9_ffoRzsf10byR8Se4uC5Camv8ovCUtg"
+      }
+    },
+    {
+      "transaction_id": "MzIxNDk2MTQyMmFkaXF6a2N4",
+      "barcode": "A7ERUK82",
+      "type": "AA",
+      "date": "2018-09-20",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-group",
+      "description_values": {
+        "made_up_date": "2017-12-31"
+      },
+      "pages": 52,
+      "action_date": "2017-12-31",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/07086916/filing-history/MzIxNDk2MTQyMmFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/grCx-1sPnwS_x6ZvROJUU0w4_D3tviS0bZ5p88-yrqY"
+      }
+    },
+    {
+      "transaction_id": "MzIwMTE1NDQ5NGFkaXF6a2N4",
+      "barcode": "X72L358B",
+      "type": "AP01",
+      "date": "2018-03-27",
+      "category": "officers",
+      "subcategory": "appointments",
+      "description": "appoint-person-director-company-with-name-date",
+      "description_values": {
+        "officer_name": "REDACTED",
+        "appointment_date": "2018-03-22"
+      },
+      "pages": 2,
+      "action_date": "2018-03-22",
+      "links": {
+        "self": "/company/07086916/filing-history/MzIwMTE1NDQ5NGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/Ht6v_aaOj-unR-vbAqu8MbEZN72_6PLHCaHdyKO4h2o"
+      }
+    },
+    {
+      "transaction_id": "MzE5MjIyMTY5NWFkaXF6a2N4",
+      "barcode": "X6KRAJ6I",
+      "type": "CS01",
+      "date": "2017-12-07",
+      "category": "confirmation-statement",
+      "description": "confirmation-statement-with-no-updates",
+      "description_values": {
+        "made_up_date": "2017-12-07"
+      },
+      "pages": 3,
+      "action_date": "2017-12-07",
+      "links": {
+        "self": "/company/07086916/filing-history/MzE5MjIyMTY5NWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/1eVfdqyOhD1cIKa3VRF2MVUL51g18r4FwrBZqyXShkc"
+      }
+    },
+    {
+      "transaction_id": "MzE5MjEyNTM4N2FkaXF6a2N4",
+      "barcode": "X6KQLVEJ",
+      "type": "CS01",
+      "date": "2017-12-06",
+      "category": "confirmation-statement",
+      "description": "confirmation-statement-with-no-updates",
+      "description_values": {
+        "made_up_date": "2017-11-25"
+      },
+      "pages": 3,
+      "action_date": "2017-11-25",
+      "links": {
+        "self": "/company/07086916/filing-history/MzE5MjEyNTM4N2FkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/zhKA4Csh_-DBZZVC22mIGdNYyLaCrfSHxvSb3nJC6Ck"
+      }
+    },
+    {
+      "transaction_id": "MzE4OTU0MTA0NWFkaXF6a2N4",
+      "barcode": "X6INIEBD",
+      "type": "TM01",
+      "date": "2017-11-06",
+      "category": "officers",
+      "subcategory": "termination",
+      "description": "termination-director-company-with-name-termination-date",
+      "description_values": {
+        "officer_name": "REDACTED",
+        "termination_date": "2017-11-06"
+      },
+      "pages": 1,
+      "action_date": "2017-11-06",
+      "links": {
+        "self": "/company/07086916/filing-history/MzE4OTU0MTA0NWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/QMvdsWpW8cnRA-e74K7lT7RemfEOQAlyFtNXs3h9ddE"
+      }
+    },
+    {
+      "transaction_id": "MzE4NzgzOTk5MGFkaXF6a2N4",
+      "barcode": "X6H6R3QI",
+      "type": "AP01",
+      "date": "2017-10-16",
+      "category": "officers",
+      "subcategory": "appointments",
+      "description": "appoint-person-director-company-with-name-date",
+      "description_values": {
+        "officer_name": "REDACTED",
+        "appointment_date": "2017-09-13"
+      },
+      "pages": 2,
+      "action_date": "2017-09-13",
+      "links": {
+        "self": "/company/07086916/filing-history/MzE4NzgzOTk5MGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/0D57W4viUox3QVrsIkf2eN4rQ8W1udo70ELBaHM3V8A"
+      }
+    },
+    {
+      "transaction_id": "MzE4NTc1MDU1NGFkaXF6a2N4",
+      "barcode": "A6F0GX6A",
+      "type": "AA",
+      "date": "2017-09-20",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-full",
+      "description_values": {
+        "made_up_date": "2016-12-31"
+      },
+      "pages": 25,
+      "action_date": "2016-12-31",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/07086916/filing-history/MzE4NTc1MDU1NGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/6s5NTDSfBn8mrI1t-YELDEwBlM3dpC9IR1BJK8r4BOU"
+      }
+    },
+    {
+      "transaction_id": "MzE3MjUzNTM4NGFkaXF6a2N4",
+      "barcode": "X63CSM49",
+      "type": "TM01",
+      "date": "2017-03-31",
+      "category": "officers",
+      "subcategory": "termination",
+      "description": "termination-director-company-with-name-termination-date",
+      "description_values": {
+        "officer_name": "REDACTED",
+        "termination_date": "2017-03-31"
+      },
+      "pages": 1,
+      "action_date": "2017-03-31",
+      "links": {
+        "self": "/company/07086916/filing-history/MzE3MjUzNTM4NGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/cc4ZrXWCaBjQ6g7z_xgUzUWN98cPe_Sdu2iUBzKR1Fw"
+      }
+    },
+    {
+      "transaction_id": "MzE2MjgwMDEwNGFkaXF6a2N4",
+      "barcode": "X5KGWOEA",
+      "type": "CS01",
+      "date": "2016-11-25",
+      "category": "confirmation-statement",
+      "description": "confirmation-statement-with-updates",
+      "description_values": {
+        "made_up_date": "2016-11-25"
+      },
+      "pages": 5,
+      "action_date": "2016-11-25",
+      "links": {
+        "self": "/company/07086916/filing-history/MzE2MjgwMDEwNGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/jb2nf-UsvvGMBLAnfEWS6226OoVVI5BMQthXkL-LuhY"
+      }
+    },
+    {
+      "transaction_id": "MzE1OTAxMDQyNWFkaXF6a2N4",
+      "barcode": "A5GHAK0Y",
+      "type": "AA",
+      "date": "2016-10-06",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-full",
+      "description_values": {
+        "made_up_date": "2015-12-31"
+      },
+      "pages": 26,
+      "action_date": "2015-12-31",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/07086916/filing-history/MzE1OTAxMDQyNWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/8c5iG9cCfuClooiLcVTykucOIYjH7a4NVxXlOqU3iKE"
+      }
+    },
+    {
+      "transaction_id": "MzE0ODcwNDkxMWFkaXF6a2N4",
+      "barcode": "X575JV7L",
+      "type": "AP01",
+      "date": "2016-05-18",
+      "category": "officers",
+      "subcategory": "appointments",
+      "description": "appoint-person-director-company-with-name-date",
+      "description_values": {
+        "officer_name": "REDACTED",
+        "appointment_date": "2016-05-09"
+      },
+      "pages": 2,
+      "action_date": "2016-05-09",
+      "links": {
+        "self": "/company/07086916/filing-history/MzE0ODcwNDkxMWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/s8WYHQLCkium2NdXuCmiZmrj3vbUnJDSz9-rqX7P92w"
+      }
+    },
+    {
+      "transaction_id": "MzEzODg3MzIxNWFkaXF6a2N4",
+      "barcode": "X4XWOSG0",
+      "type": "TM01",
+      "date": "2016-01-04",
+      "category": "officers",
+      "subcategory": "termination",
+      "description": "termination-director-company-with-name-termination-date",
+      "description_values": {
+        "officer_name": "REDACTED",
+        "termination_date": "2015-12-31"
+      },
+      "pages": 1,
+      "action_date": "2015-12-31",
+      "links": {
+        "self": "/company/07086916/filing-history/MzEzODg3MzIxNWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/KNC75_U6A9FOxa2DXGMiMMO2EZgC8qArPEhP_500y7c"
+      }
+    },
+    {
+      "transaction_id": "MzEzODEyMjMzNmFkaXF6a2N4",
+      "barcode": "X4MRZ2TS",
+      "type": "AR01",
+      "date": "2015-12-23",
+      "category": "annual-return",
+      "associated_filings": [
+        {
+          "category": "capital",
+          "date": "2015-12-23",
+          "description": "statement-of-capital",
+          "type": "SH01",
+          "description_values": {
+            "date": "2015-12-23",
+            "capital": [
+              {
+                "currency": "GBP",
+                "figure": "1,002"
+              }
+            ]
+          },
+          "action_date": "2015-12-23"
+        }
+      ],
+      "description": "annual-return-company-with-made-up-date-full-list-shareholders",
+      "description_values": {
+        "made_up_date": "2015-11-25"
+      },
+      "pages": 9,
+      "action_date": "2015-11-25",
+      "links": {
+        "self": "/company/07086916/filing-history/MzEzODEyMjMzNmFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/tSpCgX5qz03FESocLod1Gsxh4Dn46zOS6gtg1NWJCfA"
+      }
+    },
+    {
+      "transaction_id": "MzEzMTg1OTk3MWFkaXF6a2N4",
+      "barcode": "A4GKTRZM",
+      "type": "AA",
+      "date": "2015-10-03",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-full",
+      "description_values": {
+        "made_up_date": "2014-12-31"
+      },
+      "pages": 19,
+      "action_date": "2014-12-31",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/07086916/filing-history/MzEzMTg1OTk3MWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/nSBYspUU5wGg_QT2wzKrofths_F1ysQG5BPCG4UWMQM"
+      }
+    },
+    {
+      "transaction_id": "MzExNjIyMTk2N2FkaXF6a2N4",
+      "barcode": "X400STBE",
+      "type": "AR01",
+      "date": "2015-01-29",
+      "category": "annual-return",
+      "associated_filings": [
+        {
+          "category": "capital",
+          "date": "2015-01-29",
+          "description": "statement-of-capital",
+          "type": "SH01",
+          "description_values": {
+            "date": "2015-01-29",
+            "capital": [
+              {
+                "currency": "GBP",
+                "figure": "1,002"
+              }
+            ]
+          },
+          "action_date": "2015-01-29"
+        }
+      ],
+      "description": "annual-return-company-with-made-up-date-full-list-shareholders",
+      "description_values": {
+        "made_up_date": "2014-11-25"
+      },
+      "pages": 9,
+      "action_date": "2014-11-25",
+      "links": {
+        "self": "/company/07086916/filing-history/MzExNjIyMTk2N2FkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/dur07pxp9U2XwyDpigJxa5QjHsNbgFJAAWrwPgg4zeU"
+      }
+    },
+    {
+      "transaction_id": "MzEwODgyNzgwNWFkaXF6a2N4",
+      "barcode": "A3HHWP17",
+      "type": "AA",
+      "date": "2014-10-07",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-full",
+      "description_values": {
+        "made_up_date": "2013-12-31"
+      },
+      "pages": 19,
+      "action_date": "2013-12-31",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/07086916/filing-history/MzEwODgyNzgwNWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/ZOJDYiGC8Vde323f7pfK5y1fRdcZShtp5QkzPUPTHMA"
+      }
+    },
+    {
+      "transaction_id": "MzA4OTQ5Njk4NGFkaXF6a2N4",
+      "barcode": "X2LZ0ICA",
+      "type": "AR01",
+      "date": "2013-11-27",
+      "category": "annual-return",
+      "associated_filings": [
+        {
+          "category": "capital",
+          "date": "2013-11-27",
+          "description": "statement-of-capital",
+          "type": "SH01",
+          "description_values": {
+            "date": "2013-11-27",
+            "capital": [
+              {
+                "currency": "GBP",
+                "figure": "1,002"
+              }
+            ]
+          },
+          "action_date": "2013-11-27"
+        }
+      ],
+      "description": "annual-return-company-with-made-up-date-full-list-shareholders",
+      "description_values": {
+        "made_up_date": "2013-11-25"
+      },
+      "pages": 9,
+      "action_date": "2013-11-25",
+      "links": {
+        "self": "/company/07086916/filing-history/MzA4OTQ5Njk4NGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/3xeMlhPH08Z9tXJs_oezizQNgSoZx_W0HumqsJaiij0"
+      }
+    },
+    {
+      "transaction_id": "MzA4NTg2MDMwMmFkaXF6a2N4",
+      "barcode": "A2HKGO2P",
+      "type": "AA",
+      "date": "2013-09-26",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-full",
+      "description_values": {
+        "made_up_date": "2012-12-31"
+      },
+      "pages": 18,
+      "action_date": "2012-12-31",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/07086916/filing-history/MzA4NTg2MDMwMmFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/SIUbS6-1HLJz7W1uf6afqwGhuFNBVTEIo5dlcaudV1E"
+      }
+    },
+    {
+      "transaction_id": "MzA4NTg1ODczN2FkaXF6a2N4",
+      "barcode": "X2HQ5O7K",
+      "type": "AP01",
+      "date": "2013-09-26",
+      "category": "officers",
+      "subcategory": "appointments",
+      "description": "appoint-person-director-company-with-name",
+      "description_values": {
+        "officer_name": "REDACTED"
+      },
+      "pages": 2,
+      "links": {
+        "self": "/company/07086916/filing-history/MzA4NTg1ODczN2FkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/lpjt7rf7ue5IU9Gw-lNQldSD3iYjLzAHzKeEukc0Gp8"
+      }
+    },
+    {
+      "transaction_id": "MzA3NTM0OTEwNWFkaXF6a2N4",
+      "barcode": "X252ZUOO",
+      "type": "AP01",
+      "date": "2013-03-28",
+      "category": "officers",
+      "subcategory": "appointments",
+      "description": "appoint-person-director-company-with-name",
+      "description_values": {
+        "officer_name": "REDACTED"
+      },
+      "pages": 2,
+      "links": {
+        "self": "/company/07086916/filing-history/MzA3NTM0OTEwNWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/9QVXJ7a1DngoAkp5gNDkW2d-O24EJzjZ_rQkgR-UWSc"
+      }
+    },
+    {
+      "transaction_id": "MzA3NDczNDEwOGFkaXF6a2N4",
+      "barcode": "X24I5V63",
+      "type": "AP01",
+      "date": "2013-03-19",
+      "category": "officers",
+      "subcategory": "appointments",
+      "description": "appoint-person-director-company-with-name",
+      "description_values": {
+        "officer_name": "REDACTED"
+      },
+      "pages": 2,
+      "links": {
+        "self": "/company/07086916/filing-history/MzA3NDczNDEwOGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/U_q09RtDJmOZeE-xRAXJoHzFL6dD0UKWuf5UXl32N4I"
+      }
+    },
+    {
+      "transaction_id": "MzA2OTkxNTcxNmFkaXF6a2N4",
+      "barcode": "X1O7QZI9",
+      "type": "AR01",
+      "date": "2012-12-24",
+      "category": "annual-return",
+      "description": "annual-return-company-with-made-up-date-full-list-shareholders",
+      "description_values": {
+        "made_up_date": "2012-11-25"
+      },
+      "pages": 7,
+      "action_date": "2012-11-25",
+      "links": {
+        "self": "/company/07086916/filing-history/MzA2OTkxNTcxNmFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/FiU1rVaODFZGLM02p8HJvfvAtt8rfZyD-KAiq2ZL7Gk"
+      }
+    },
+    {
+      "transaction_id": "MzA2NzU4NTczN2FkaXF6a2N4",
+      "barcode": "X1LRIDGG",
+      "type": "AP01",
+      "date": "2012-11-15",
+      "category": "officers",
+      "subcategory": "appointments",
+      "description": "appoint-person-director-company-with-name",
+      "description_values": {
+        "officer_name": "REDACTED"
+      },
+      "pages": 2,
+      "links": {
+        "self": "/company/07086916/filing-history/MzA2NzU4NTczN2FkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/oZy-mImcXCHUAr70NIAJl-FkDgf20r8_quxO733Y-0o"
+      }
+    },
+    {
+      "transaction_id": "MzA2NDYxNzM2NGFkaXF6a2N4",
+      "barcode": "A1HUJ9TU",
+      "type": "AA",
+      "date": "2012-09-24",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-full",
+      "description_values": {
+        "made_up_date": "2011-12-31"
+      },
+      "pages": 19,
+      "action_date": "2011-12-31",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/07086916/filing-history/MzA2NDYxNzM2NGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/M4vTFXAgztwWqrr6OY-3NL_NwMiPbatUNIzkiP2MaYU"
+      }
+    },
+    {
+      "transaction_id": "MzA2Mjk1OTgwOWFkaXF6a2N4",
+      "barcode": "X1FYQ5R6",
+      "type": "AP01",
+      "date": "2012-08-24",
+      "category": "officers",
+      "subcategory": "appointments",
+      "description": "appoint-person-director-company-with-name",
+      "description_values": {
+        "officer_name": "REDACTED"
+      },
+      "pages": 2,
+      "links": {
+        "self": "/company/07086916/filing-history/MzA2Mjk1OTgwOWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/17UGlN2dTsmtLTqcU4gjSzuqlTalvTRwnamHZiqGDcA"
+      }
+    },
+    {
+      "transaction_id": "MzA2MTQ3ODIwNmFkaXF6a2N4",
+      "barcode": "X1DYNWMB",
+      "type": "TM01",
+      "date": "2012-07-26",
+      "category": "officers",
+      "subcategory": "termination",
+      "description": "termination-director-company-with-name",
+      "description_values": {
+        "officer_name": "REDACTED"
+      },
+      "pages": 1,
+      "links": {
+        "self": "/company/07086916/filing-history/MzA2MTQ3ODIwNmFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/43fX6538Ht8uqJLAbUmr15Dse-VnUzuTBIbD7Rl6SF0"
+      }
+    },
+    {
+      "transaction_id": "MzA2MTQ3ODE5MWFkaXF6a2N4",
+      "barcode": "X1DYNWK3",
+      "type": "TM01",
+      "date": "2012-07-26",
+      "category": "officers",
+      "subcategory": "termination",
+      "description": "termination-director-company-with-name",
+      "description_values": {
+        "officer_name": "REDACTED"
+      },
+      "pages": 1,
+      "links": {
+        "self": "/company/07086916/filing-history/MzA2MTQ3ODE5MWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/TP6IUdX0HsEhElu2Ip6L-YedVOX6DrNkfDDrF0b8w68"
+      }
+    },
+    {
+      "transaction_id": "MzA2MTQ3ODE4NGFkaXF6a2N4",
+      "barcode": "X1DYNWIB",
+      "type": "TM01",
+      "date": "2012-07-26",
+      "category": "officers",
+      "subcategory": "termination",
+      "description": "termination-director-company-with-name",
+      "description_values": {
+        "officer_name": "REDACTED"
+      },
+      "pages": 1,
+      "links": {
+        "self": "/company/07086916/filing-history/MzA2MTQ3ODE4NGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/W9oOW043gSk7Xi0ULhtyapYb7BM7585ZkfYb2GTd7c0"
+      }
+    },
+    {
+      "transaction_id": "MzA1MjUzMDQ5OGFkaXF6a2N4",
+      "barcode": "X12POZFF",
+      "type": "AP01",
+      "date": "2012-02-15",
+      "category": "officers",
+      "subcategory": "appointments",
+      "description": "appoint-person-director-company-with-name",
+      "description_values": {
+        "officer_name": "REDACTED"
+      },
+      "pages": 2,
+      "links": {
+        "self": "/company/07086916/filing-history/MzA1MjUzMDQ5OGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/sa5cQ4sJlFDNY97X9JsoNnZyumo9jd2_rOjWP-ALbOg"
+      }
+    },
+    {
+      "transaction_id": "MzA1MjUzMDIwN2FkaXF6a2N4",
+      "barcode": "X12POYLN",
+      "type": "TM01",
+      "date": "2012-02-15",
+      "category": "officers",
+      "subcategory": "termination",
+      "description": "termination-director-company-with-name",
+      "description_values": {
+        "officer_name": "REDACTED"
+      },
+      "pages": 1,
+      "links": {
+        "self": "/company/07086916/filing-history/MzA1MjUzMDIwN2FkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/B6RqTAplssQNTPo_qjO4HoPXax2pR8TDkZ2ly-RnhZo"
+      }
+    },
+    {
+      "transaction_id": "MzA1MjUzMDEzMWFkaXF6a2N4",
+      "barcode": "X12POY95",
+      "type": "TM01",
+      "date": "2012-02-15",
+      "category": "officers",
+      "subcategory": "termination",
+      "description": "termination-director-company-with-name",
+      "description_values": {
+        "officer_name": "REDACTED"
+      },
+      "pages": 1,
+      "links": {
+        "self": "/company/07086916/filing-history/MzA1MjUzMDEzMWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/S9nPo5qUJMusugWygztkDn3TPoNHCYjK-cZdlZ1U9Io"
+      }
+    },
+    {
+      "transaction_id": "MzA0OTUzMzk2NmFkaXF6a2N4",
+      "barcode": "X0OQ6ZFD",
+      "type": "AP01",
+      "date": "2011-12-23",
+      "category": "officers",
+      "subcategory": "appointments",
+      "description": "appoint-person-director-company-with-name",
+      "description_values": {
+        "officer_name": "REDACTED"
+      },
+      "pages": 2,
+      "links": {
+        "self": "/company/07086916/filing-history/MzA0OTUzMzk2NmFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/bv3mrnuLLF6IrDiTp-RQVXQwloU2nvKhMJzaIPokdIc"
+      }
+    },
+    {
+      "transaction_id": "MzA0OTUzMjIwMGFkaXF6a2N4",
+      "barcode": "X0OQ6TQ2",
+      "type": "AR01",
+      "date": "2011-12-22",
+      "category": "annual-return",
+      "description": "annual-return-company-with-made-up-date-full-list-shareholders",
+      "description_values": {
+        "made_up_date": "2011-11-25"
+      },
+      "pages": 8,
+      "action_date": "2011-11-25",
+      "links": {
+        "self": "/company/07086916/filing-history/MzA0OTUzMjIwMGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/jqRS556iMqW9jhY_NrOMK66wIYby1jzp2IJiJc-pWZM"
+      }
+    },
+    {
+      "transaction_id": "MzA0OTIzMzIzMGFkaXF6a2N4",
+      "barcode": "X0OIB0GP",
+      "type": "AP01",
+      "date": "2011-12-20",
+      "category": "officers",
+      "subcategory": "appointments",
+      "description": "appoint-person-director-company-with-name",
+      "description_values": {
+        "officer_name": "REDACTED"
+      },
+      "pages": 2,
+      "links": {
+        "self": "/company/07086916/filing-history/MzA0OTIzMzIzMGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/Jfk_WYZ62M1ymJj1Yd2h_O9dUkxdF-YkybI7X4g01E0"
+      }
+    },
+    {
+      "transaction_id": "MzA0ODg3ODk0MmFkaXF6a2N4",
+      "barcode": "X0O084UP",
+      "type": "TM01",
+      "date": "2011-12-12",
+      "category": "officers",
+      "subcategory": "termination",
+      "description": "termination-director-company-with-name",
+      "description_values": {
+        "officer_name": "REDACTED"
+      },
+      "pages": 1,
+      "links": {
+        "self": "/company/07086916/filing-history/MzA0ODg3ODk0MmFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/rb502Gknplllgwhyl8cehrXPQjjSJYzSHZl2p4DzkLQ"
+      }
+    },
+    {
+      "transaction_id": "MzA0MjkxMTQxNmFkaXF6a2N4",
+      "barcode": "AG82RWZM",
+      "type": "AA",
+      "date": "2011-08-30",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-group",
+      "description_values": {
+        "made_up_date": "2010-12-31"
+      },
+      "pages": 37,
+      "action_date": "2010-12-31",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/07086916/filing-history/MzA0MjkxMTQxNmFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/GNUTm55-iF07mBoc3dIxyQMfX07k5XZ9pqX3wpqWeLs"
+      }
+    },
+    {
+      "transaction_id": "MzAyOTMzMDMzNWFkaXF6a2N4",
+      "barcode": "XBU4VQ7Y",
+      "type": "AR01",
+      "date": "2010-12-29",
+      "category": "annual-return",
+      "description": "annual-return-company-with-made-up-date-full-list-shareholders",
+      "description_values": {
+        "made_up_date": "2010-11-25"
+      },
+      "pages": 8,
+      "action_date": "2010-11-25",
+      "links": {
+        "self": "/company/07086916/filing-history/MzAyOTMzMDMzNWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/YnbXDNOJE737xCrTj-UGNkELlxNQhN8Yh7YQooAhChQ"
+      }
+    },
+    {
+      "transaction_id": "MzAyMzIwMTg5NGFkaXF6a2N4",
+      "type": "RESOLUTIONS",
+      "date": "2010-09-13",
+      "category": "resolution",
+      "resolutions": [
+        {
+          "category": "capital",
+          "description": "resolution",
+          "type": "RES13",
+          "subcategory": "resolution",
+          "description_values": {
+            "description": "Re: agreements 23/08/2010"
+          }
+        }
+      ],
+      "description": "resolution",
+      "description_values": {
+        "description": "Resolutions"
+      },
+      "pages": 3,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/07086916/filing-history/MzAyMzIwMTg5NGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/-jLSrsfVLNCT8C5rBGC_mnpYb-FMgOcor4EIX6o3nn0"
+      }
+    },
+    {
+      "transaction_id": "MzAxNTMxNjg4OWFkaXF6a2N4",
+      "barcode": "XUEQ5JWF",
+      "type": "AP03",
+      "date": "2010-05-11",
+      "category": "officers",
+      "subcategory": "appointments",
+      "description": "appoint-person-secretary-company-with-name",
+      "description_values": {
+        "officer_name": "REDACTED"
+      },
+      "pages": 1,
+      "links": {
+        "self": "/company/07086916/filing-history/MzAxNTMxNjg4OWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/5y9kRXgZtq_jQcJpvO_Tcf_wMn6V5LWkyHYP3tMnXYc"
+      }
+    },
+    {
+      "transaction_id": "MzAxNTMxNjkwNGFkaXF6a2N4",
+      "barcode": "XUEQOJWY",
+      "type": "TM02",
+      "date": "2010-05-11",
+      "category": "officers",
+      "subcategory": "termination",
+      "description": "termination-secretary-company-with-name",
+      "description_values": {
+        "officer_name": "REDACTED"
+      },
+      "pages": 1,
+      "links": {
+        "self": "/company/07086916/filing-history/MzAxNTMxNjkwNGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/IYheNMjTVnJwxoiUIGkbCrB3-jkCnggPhZ8kAa42xis"
+      }
+    },
+    {
+      "transaction_id": "MzAxNTI5ODUyOGFkaXF6a2N4",
+      "barcode": "XU6QIJWK",
+      "type": "AP01",
+      "date": "2010-05-11",
+      "category": "officers",
+      "subcategory": "appointments",
+      "description": "appoint-person-director-company-with-name",
+      "description_values": {
+        "officer_name": "REDACTED"
+      },
+      "pages": 2,
+      "links": {
+        "self": "/company/07086916/filing-history/MzAxNTI5ODUyOGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/wcQZhvizW--rHpg4RiuF-LaxQsAxIQ2jYKzYIc5h5LA"
+      }
+    }
+  ],
+  "items_per_page": 100,
+  "start_index": 0,
+  "total_count": 114
+}

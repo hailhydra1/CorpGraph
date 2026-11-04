@@ -1,0 +1,2399 @@
+{
+  "filing_history_status": "filing-history-available",
+  "items": [
+    {
+      "transaction_id": "MzU0MzY3ODg5MGFkaXF6a2N4",
+      "barcode": "AF9XVTV6",
+      "type": "SH03",
+      "date": "2026-09-16",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification HMRC confirmation received that appropriate duty has been paid on this repurchase",
+          "date": "2026-09-16",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification hmrc confirmation received that appropriate duty has been paid on this repurchase"
+          }
+        }
+      ],
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzU0MzY3ODg5MGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/lx92NAUbP8U9sEAogATdwVUtCGI1IIM6S86NENedd1A"
+      }
+    },
+    {
+      "transaction_id": "MzUzOTMzNzQ1OWFkaXF6a2N4",
+      "barcode": "YF8R3DGI",
+      "type": "SH06",
+      "date": "2026-08-26",
+      "category": "capital",
+      "description": "capital-cancellation-shares",
+      "description_values": {
+        "date": "2026-07-07",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "397,007,409.26"
+          }
+        ]
+      },
+      "pages": 4,
+      "action_date": "2026-07-07",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzUzOTMzNzQ1OWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/hSRySSiDDwOxswzyFngzgNfv1XcOZl3J25cacnI0UtY"
+      }
+    },
+    {
+      "transaction_id": "MzUzOTMzNzMyN2FkaXF6a2N4",
+      "barcode": "YF8R3CZC",
+      "type": "SH06",
+      "date": "2026-08-26",
+      "category": "capital",
+      "description": "capital-cancellation-shares",
+      "description_values": {
+        "date": "2026-06-30",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "398,210,742.59"
+          }
+        ]
+      },
+      "pages": 4,
+      "action_date": "2026-06-30",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzUzOTMzNzMyN2FkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/IU91WlsG-EVEL9cd1KQ1Az7VsbbKG8MzsKIk25kjQc8"
+      }
+    },
+    {
+      "transaction_id": "MzUzOTMzNzQ1OGFkaXF6a2N4",
+      "barcode": "YF8R3DGA",
+      "type": "SH06",
+      "date": "2026-08-26",
+      "category": "capital",
+      "description": "capital-cancellation-shares",
+      "description_values": {
+        "date": "2026-08-04",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "396,791,247.15"
+          }
+        ]
+      },
+      "pages": 4,
+      "action_date": "2026-08-04",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzUzOTMzNzQ1OGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/85ma1QuWioHmRx8fZrb0wrifYs5J7VF9QSS7Dn3w4mQ"
+      }
+    },
+    {
+      "transaction_id": "MzUzOTMzNzIwOGFkaXF6a2N4",
+      "barcode": "YF8R3CHN",
+      "type": "SH06",
+      "date": "2026-08-26",
+      "category": "capital",
+      "description": "capital-cancellation-shares",
+      "description_values": {
+        "date": "2026-06-22",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "399,540,742.59"
+          }
+        ]
+      },
+      "pages": 4,
+      "action_date": "2026-06-22",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzUzOTMzNzIwOGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/1wVxfM2eriPE3MCvXe305mzfgSD_Bk5WjlVUvFdFRTk"
+      }
+    },
+    {
+      "transaction_id": "MzUzNjI5NTk1OGFkaXF6a2N4",
+      "barcode": "AF79NI03",
+      "type": "SH03",
+      "date": "2026-08-06",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification HMRC confirmation received that appropriate Stamp Duty has been paid for this transaction.",
+          "date": "2026-08-06",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification hmrc confirmation received that appropriate Stamp Duty has been paid for this transaction."
+          }
+        }
+      ],
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzUzNjI5NTk1OGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/cj0wLsCvTl9PdTdCQyG0IjbxKnF95DHlenlferU9iX0"
+      }
+    },
+    {
+      "transaction_id": "MzUzNjI5NTk0OWFkaXF6a2N4",
+      "barcode": "AF79NHZN",
+      "type": "SH03",
+      "date": "2026-08-06",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification HMRC confirmation received that appropriate Stamp Duty has been paid for this transaction.",
+          "date": "2026-08-06",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification hmrc confirmation received that appropriate Stamp Duty has been paid for this transaction."
+          }
+        }
+      ],
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzUzNjI5NTk0OWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/RE8OnjE2Yz86X2Uij-_Go7WScU58mIG4MIRdiSPjSHs"
+      }
+    },
+    {
+      "transaction_id": "MzUzNjI5NTk1OWFkaXF6a2N4",
+      "barcode": "AF79NI0B",
+      "type": "SH03",
+      "date": "2026-08-06",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification HMRC confirmation received that appropriate Stamp Duty has been paid for this transaction.",
+          "date": "2026-08-06",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification hmrc confirmation received that appropriate Stamp Duty has been paid for this transaction."
+          }
+        }
+      ],
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzUzNjI5NTk1OWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/HT2WIAlvQS5RoKwqOTMBtMuz1k0p4ZxCxrU6-d79Z6k"
+      }
+    },
+    {
+      "transaction_id": "MzUzNjI5NTk2OWFkaXF6a2N4",
+      "barcode": "AF79NI14",
+      "type": "SH03",
+      "date": "2026-08-06",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification HMRC confirmation received that appropriate Stamp Duty has been paid for this transaction.",
+          "date": "2026-08-06",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification hmrc confirmation received that appropriate Stamp Duty has been paid for this transaction."
+          }
+        }
+      ],
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzUzNjI5NTk2OWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/MnrFQBNWLrVY6wlJ7tvAiE21ieOhmFfXxrz-Yw6Wcdg"
+      }
+    },
+    {
+      "transaction_id": "MzUzNjI5NTk3MGFkaXF6a2N4",
+      "barcode": "AF79NI1K",
+      "type": "SH03",
+      "date": "2026-08-06",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification HMRC confirmation received that appropriate Stamp Duty has been paid for this transaction.",
+          "date": "2026-08-06",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification hmrc confirmation received that appropriate Stamp Duty has been paid for this transaction."
+          }
+        }
+      ],
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzUzNjI5NTk3MGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/Gt_66cmoxmowq6IpTeKZ6a8obQ4XaKkorGhcyyKK0Nw"
+      }
+    },
+    {
+      "transaction_id": "MzUzNjI5NTk1MGFkaXF6a2N4",
+      "barcode": "AF79NHZV",
+      "type": "SH03",
+      "date": "2026-08-06",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification HMRC confirmation received that appropriate Stamp Duty has been paid for this transaction.",
+          "date": "2026-08-06",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification hmrc confirmation received that appropriate Stamp Duty has been paid for this transaction."
+          }
+        }
+      ],
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzUzNjI5NTk1MGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/iWLsWSFjya-ixnscQzKm2bCkhf2Nel5istzzJXZwCiA"
+      }
+    },
+    {
+      "transaction_id": "MzUzNjI5NTk2MWFkaXF6a2N4",
+      "barcode": "AF79NI0R",
+      "type": "SH03",
+      "date": "2026-08-06",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification HMRC confirmation received that appropriate Stamp Duty has been paid for this transaction.",
+          "date": "2026-08-06",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification hmrc confirmation received that appropriate Stamp Duty has been paid for this transaction."
+          }
+        }
+      ],
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzUzNjI5NTk2MWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/f-2xhwxh4SQtDkzvH1EfNQPKJkNh2PeL7vO0z_8_mSc"
+      }
+    },
+    {
+      "transaction_id": "MzUzNjI5NTk2MGFkaXF6a2N4",
+      "barcode": "AF79NI0J",
+      "type": "SH03",
+      "date": "2026-08-06",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification HMRC confirmation received that appropriate Stamp Duty has been paid for this transaction.",
+          "date": "2026-08-06",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification hmrc confirmation received that appropriate Stamp Duty has been paid for this transaction."
+          }
+        }
+      ],
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzUzNjI5NTk2MGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/XDxIlNRAERfbyC4xqzUOS3m9EVui-f_4BALdgHqRd7U"
+      }
+    },
+    {
+      "transaction_id": "MzUzNjI5NTk2OGFkaXF6a2N4",
+      "barcode": "AF79NI1C",
+      "type": "SH03",
+      "date": "2026-08-06",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification HMRC confirmation received that appropriate Stamp Duty has been paid for this transaction.",
+          "date": "2026-08-06",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification hmrc confirmation received that appropriate Stamp Duty has been paid for this transaction."
+          }
+        }
+      ],
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzUzNjI5NTk2OGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/iteon0uyOj_jUA5oPbGKYF7-VjFGnYhJqDIcdDv2mZg"
+      }
+    },
+    {
+      "transaction_id": "MzUzNjI5NTk2N2FkaXF6a2N4",
+      "barcode": "AF79NI0W",
+      "type": "SH03",
+      "date": "2026-08-06",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification HMRC confirmation received that appropriate Stamp Duty has been paid for this transaction.",
+          "date": "2026-08-06",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification hmrc confirmation received that appropriate Stamp Duty has been paid for this transaction."
+          }
+        }
+      ],
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzUzNjI5NTk2N2FkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/LyGOHRNg-l1BwYjxcI6fVyPe1WkLsQ_4M5utDD_MqMo"
+      }
+    },
+    {
+      "transaction_id": "MzUzNjI5NTk3MWFkaXF6a2N4",
+      "barcode": "AF79NI1S",
+      "type": "SH03",
+      "date": "2026-08-06",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification HMRC confirmation received that appropriate Stamp Duty has been paid for this transaction.",
+          "date": "2026-08-06",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification hmrc confirmation received that appropriate Stamp Duty has been paid for this transaction."
+          }
+        }
+      ],
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzUzNjI5NTk3MWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/CbmLhR5Blw8_f5PLpzDIoPTQsy34Ys6fLeeWeYpaSA4"
+      }
+    },
+    {
+      "transaction_id": "QUY3MDNHQUJhZGlxemtjeA",
+      "barcode": "AF703GAB",
+      "type": "RESOLUTIONS",
+      "date": "2026-08-05",
+      "category": "resolution",
+      "resolutions": [
+        {
+          "category": "capital",
+          "description": "resolution-purchase-number-shares",
+          "type": "RES09",
+          "subcategory": "resolution"
+        },
+        {
+          "category": "capital",
+          "description": "resolution-removal-pre-emption",
+          "type": "RES11",
+          "subcategory": "resolution"
+        },
+        {
+          "category": "capital",
+          "description": "resolution-securities",
+          "type": "RES10",
+          "subcategory": "resolution"
+        },
+        {
+          "category": "capital",
+          "description": "resolution",
+          "type": "RES13",
+          "subcategory": "resolution",
+          "description_values": {
+            "description": "General meeting may be called no less than 14 days 18/06/2026"
+          }
+        }
+      ],
+      "description": "resolution",
+      "description_values": {
+        "description": "Resolutions"
+      },
+      "pages": 3,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/QUY3MDNHQUJhZGlxemtjeA",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/alQsc2qEsiPS0Khue1KY9PzMdFc5de02pdMRmpcJ07g"
+      }
+    },
+    {
+      "transaction_id": "MzUzNDMwNDQ5M2FkaXF6a2N4",
+      "barcode": "AF6FAFN7",
+      "type": "AA",
+      "date": "2026-07-25",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-group",
+      "description_values": {
+        "made_up_date": "2026-02-28"
+      },
+      "pages": 236,
+      "action_date": "2026-02-28",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzUzNDMwNDQ5M2FkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/-uIFIZvVQM2_WxuNYmjA10Fv96C0Yuxb-wNWhAqNezY"
+      }
+    },
+    {
+      "transaction_id": "MzUyNzc4NzUwOWFkaXF6a2N4",
+      "barcode": "YF4S7Y4R",
+      "type": "SH06",
+      "date": "2026-07-03",
+      "category": "capital",
+      "description": "capital-cancellation-shares",
+      "description_values": {
+        "date": "2026-06-16",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "400,046,210.30"
+          }
+        ]
+      },
+      "pages": 4,
+      "action_date": "2026-06-16",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzUyNzc4NzUwOWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/qkGHxaJXU_gekRfRlYm3NXf2lwUUQPorw-2aCg-XseQ"
+      }
+    },
+    {
+      "transaction_id": "MzUyNzc4NzUwN2FkaXF6a2N4",
+      "barcode": "YF4S7Y3F",
+      "type": "SH06",
+      "date": "2026-07-03",
+      "category": "capital",
+      "description": "capital-cancellation-shares",
+      "description_values": {
+        "date": "2026-06-09",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "400,671,081.92"
+          }
+        ]
+      },
+      "pages": 4,
+      "action_date": "2026-06-09",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzUyNzc4NzUwN2FkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/3SN_5i_0N--uRRA0jvCZQKT-HF2NAONphh-7XCYZEiM"
+      }
+    },
+    {
+      "transaction_id": "MzUyNzc1NTk0MGFkaXF6a2N4",
+      "barcode": "YF4S3Q8B",
+      "type": "SH06",
+      "date": "2026-07-03",
+      "category": "capital",
+      "description": "capital-cancellation-shares",
+      "description_values": {
+        "date": "2026-06-02",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "401,325,776.63"
+          }
+        ]
+      },
+      "pages": 4,
+      "action_date": "2026-06-02",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzUyNzc1NTk0MGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/yRN72YqWTHbjewCYgrh4Iw-rh0-SRbnyVSo5iF-TJ5o"
+      }
+    },
+    {
+      "transaction_id": "MzUyOTc5MTk2NGFkaXF6a2N4",
+      "barcode": "XF5EZFHE",
+      "type": "CS01",
+      "date": "2026-07-01",
+      "category": "confirmation-statement",
+      "description": "confirmation-statement-with-no-updates",
+      "description_values": {
+        "made_up_date": "2026-06-18"
+      },
+      "pages": 3,
+      "action_date": "2026-06-18",
+      "links": {
+        "self": "/company/00445790/filing-history/MzUyOTc5MTk2NGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/IHFGB_pcm7rSIRefsfuXK1MDkLFxrSoHbKKAgY7OTxk"
+      }
+    },
+    {
+      "transaction_id": "MzUyNDY1MTExNmFkaXF6a2N4",
+      "barcode": "YF3BU58P",
+      "type": "SH06",
+      "date": "2026-06-10",
+      "category": "capital",
+      "description": "capital-cancellation-shares",
+      "description_values": {
+        "date": "2026-05-06",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "404,185,504.25"
+          }
+        ]
+      },
+      "pages": 4,
+      "action_date": "2026-05-06",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzUyNDY1MTExNmFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/BnBmm1cuAajP_uJ2RfQBO9-KQWh0ggxXe-f0UDQt6U4"
+      }
+    },
+    {
+      "transaction_id": "MzUyNDY1MDkyNWFkaXF6a2N4",
+      "barcode": "YF3BU494",
+      "type": "SH06",
+      "date": "2026-06-10",
+      "category": "capital",
+      "description": "capital-cancellation-shares",
+      "description_values": {
+        "date": "2026-04-28",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "404,317,063.74"
+          }
+        ]
+      },
+      "pages": 4,
+      "action_date": "2026-04-28",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzUyNDY1MDkyNWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/NOxEU_DpbNP9ZhizXzCmqrxUcuP_R1N9Adv471OSrkU"
+      }
+    },
+    {
+      "transaction_id": "MzUyNDY1MTQ1MGFkaXF6a2N4",
+      "barcode": "YF3BU6ZD",
+      "type": "SH06",
+      "date": "2026-06-10",
+      "category": "capital",
+      "description": "capital-cancellation-shares",
+      "description_values": {
+        "date": "2026-05-27",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "401,968,993.64"
+          }
+        ]
+      },
+      "pages": 4,
+      "action_date": "2026-05-27",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzUyNDY1MTQ1MGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/yTzfTOIeegAulEeH6f0PCaFwoSSkuatVUyJB0xfN3nU"
+      }
+    },
+    {
+      "transaction_id": "MzUyNDY1MTI4NWFkaXF6a2N4",
+      "barcode": "YF3BU63T",
+      "type": "SH06",
+      "date": "2026-06-10",
+      "category": "capital",
+      "description": "capital-cancellation-shares",
+      "description_values": {
+        "date": "2026-05-19",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "403,323,340.87"
+          }
+        ]
+      },
+      "pages": 4,
+      "action_date": "2026-05-19",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzUyNDY1MTI4NWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/u4KTBqnFSLswUPQOzjDDZPGnwA58goElyuLyOOE-E-4"
+      }
+    },
+    {
+      "transaction_id": "MzUyNDY1MTI3MGFkaXF6a2N4",
+      "barcode": "YF3BU63D",
+      "type": "SH06",
+      "date": "2026-06-10",
+      "category": "capital",
+      "description": "capital-cancellation-shares",
+      "description_values": {
+        "date": "2026-05-12",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "404,078,137.79"
+          }
+        ]
+      },
+      "pages": 4,
+      "action_date": "2026-05-12",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzUyNDY1MTI3MGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/xGb37wf3KBUZkQuNPD8ImKpObcpFMRKkLpgFGjfKUmY"
+      }
+    },
+    {
+      "transaction_id": "MzUyMDA2NTczNGFkaXF6a2N4",
+      "barcode": "XF1HBBJ4",
+      "type": "TM01",
+      "date": "2026-05-07",
+      "category": "officers",
+      "subcategory": "termination",
+      "description": "termination-director-company-with-name-termination-date",
+      "description_values": {
+        "officer_name": "REDACTED",
+        "termination_date": "2026-05-06"
+      },
+      "pages": 1,
+      "action_date": "2026-05-06",
+      "links": {
+        "self": "/company/00445790/filing-history/MzUyMDA2NTczNGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/oHqXqQ4JnpDhIucgdRNREpnRTtMy4r3kpWVV1jNkR0Y"
+      }
+    },
+    {
+      "transaction_id": "MzUwODQxNDgxMmFkaXF6a2N4",
+      "barcode": "AEWTRM0U",
+      "type": "SH03",
+      "date": "2026-03-09",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification HMRC confirmation received that appropriate Stamp Duty has been paid for this transaction.",
+          "date": "2026-03-09",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification hmrc confirmation received that appropriate Stamp Duty has been paid for this transaction."
+          }
+        }
+      ],
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzUwODQxNDgxMmFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/vLmBIbJzFGECRdDdE4e3Jraqu2quxQ47j7CRSSmYOXM"
+      }
+    },
+    {
+      "transaction_id": "MzUwODQxNDgxMWFkaXF6a2N4",
+      "barcode": "AEWTRM0I",
+      "type": "SH03",
+      "date": "2026-03-09",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification HMRC confirmation received that appropriate Stamp Duty has been paid for this transaction.",
+          "date": "2026-03-09",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification hmrc confirmation received that appropriate Stamp Duty has been paid for this transaction."
+          }
+        }
+      ],
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzUwODQxNDgxMWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/4SIfm7deO4BfA6RGvMqwMZjmt33fKbsP8X0rUIgIENo"
+      }
+    },
+    {
+      "transaction_id": "MzUwMzYwMDQzOWFkaXF6a2N4",
+      "barcode": "AEVA29M3",
+      "type": "SH03",
+      "date": "2026-02-11",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification HMRC confirmation received that appropriate Stamp Duty has been paid on this transaction.",
+          "date": "2026-02-11",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification hmrc confirmation received that appropriate Stamp Duty has been paid on this transaction."
+          }
+        }
+      ],
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzUwMzYwMDQzOWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/91t8DnJe51VbNE2cUw27MJDhjQiokt1gUC4xZ9Uvwp0"
+      }
+    },
+    {
+      "transaction_id": "MzUwMzYwMDQzN2FkaXF6a2N4",
+      "barcode": "AEVA29LV",
+      "type": "SH03",
+      "date": "2026-02-11",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification HMRC confirmation received that appropriate Stamp Duty has been paid on this transaction.",
+          "date": "2026-02-11",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification hmrc confirmation received that appropriate Stamp Duty has been paid on this transaction."
+          }
+        }
+      ],
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzUwMzYwMDQzN2FkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/EoJf2sAbR55AACt5ly4CoaI32rvhR769LLsUeGlQTwk"
+      }
+    },
+    {
+      "transaction_id": "MzUwMzYwMDQzOGFkaXF6a2N4",
+      "barcode": "AEVA29MB",
+      "type": "SH03",
+      "date": "2026-02-11",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification HMRC confirmation received that appropriate Stamp Duty has been paid on this transaction.",
+          "date": "2026-02-11",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification hmrc confirmation received that appropriate Stamp Duty has been paid on this transaction."
+          }
+        }
+      ],
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzUwMzYwMDQzOGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/8lPpfrLU4pBs3jy5IiUw9R7pzpX053nfQRCi8jRL45w"
+      }
+    },
+    {
+      "transaction_id": "MzUwMjM1Mjc2NGFkaXF6a2N4",
+      "barcode": "YEUUPLY0",
+      "type": "SH06",
+      "date": "2026-02-05",
+      "category": "capital",
+      "description": "capital-cancellation-shares",
+      "description_values": {
+        "date": "2026-01-21",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "404,394,910.41"
+          }
+        ]
+      },
+      "pages": 4,
+      "action_date": "2026-01-21",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzUwMjM1Mjc2NGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/3m7KnJrP9Ef7v5ClC8gDivm6Xh11AMJku6iheuFYiNU"
+      }
+    },
+    {
+      "transaction_id": "MzUwMjM2NzY5MWFkaXF6a2N4",
+      "barcode": "AEUS8SPU",
+      "type": "SH03",
+      "date": "2026-02-05",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification HMRC confirmation received that appropriate duty has been paid on this repurchase.",
+          "date": "2026-02-05",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification hmrc confirmation received that appropriate duty has been paid on this repurchase."
+          }
+        }
+      ],
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzUwMjM2NzY5MWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/dlYE18MR98EVntNjGQYYw53lQA-aFJkEZHMh9Iooqd8"
+      }
+    },
+    {
+      "transaction_id": "MzUwMjM2NzY4NWFkaXF6a2N4",
+      "barcode": "AEUS8SR6",
+      "type": "SH03",
+      "date": "2026-02-05",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification HMRC confirmation received that appropriate duty has been paid on this transaction.",
+          "date": "2026-02-05",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification hmrc confirmation received that appropriate duty has been paid on this transaction."
+          }
+        }
+      ],
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzUwMjM2NzY4NWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/wjq3ZqnRu1UDAiNuN2MXIxDZTToKIenO1szbjdnM4EE"
+      }
+    },
+    {
+      "transaction_id": "MzQ5OTk4NzY0NmFkaXF6a2N4",
+      "barcode": "YEU28COO",
+      "type": "SH06",
+      "date": "2026-01-22",
+      "category": "capital",
+      "description": "capital-cancellation-shares",
+      "description_values": {
+        "date": "2026-01-13",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "404,572,278.32"
+          }
+        ]
+      },
+      "pages": 4,
+      "action_date": "2026-01-13",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ5OTk4NzY0NmFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/oh_8fU_P5nsqrJsBp_R9BCSZgmUurYANsiE_KL4ad7U"
+      }
+    },
+    {
+      "transaction_id": "MzQ5Nzg1MDgzN2FkaXF6a2N4",
+      "barcode": "YET5EC75",
+      "type": "SH06",
+      "date": "2026-01-08",
+      "category": "capital",
+      "description": "capital-cancellation-shares",
+      "description_values": {
+        "date": "2026-01-06",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "404,717,544.22"
+          }
+        ]
+      },
+      "pages": 4,
+      "action_date": "2026-01-06",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ5Nzg1MDgzN2FkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/qmIkaN1Vt8MT9S4NcHoISvN8suPzZcDOjTwJK9KzuyI"
+      }
+    },
+    {
+      "transaction_id": "MzQ5Nzg1MDcyNWFkaXF6a2N4",
+      "barcode": "YET5EBSB",
+      "type": "SH06",
+      "date": "2026-01-08",
+      "category": "capital",
+      "description": "capital-cancellation-shares",
+      "description_values": {
+        "date": "2025-12-30",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "404,838,442.36"
+          }
+        ]
+      },
+      "pages": 4,
+      "action_date": "2025-12-30",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ5Nzg1MDcyNWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/FYKOzn3Vbyy3BOHpzhRJ_HaoIjS5fuy_cabMPreLPBc"
+      }
+    },
+    {
+      "transaction_id": "MzQ5Nzg1MDcyNGFkaXF6a2N4",
+      "barcode": "YET5EBRV",
+      "type": "SH06",
+      "date": "2026-01-08",
+      "category": "capital",
+      "description": "capital-cancellation-shares",
+      "description_values": {
+        "date": "2025-12-23",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "404,946,729.56"
+          }
+        ]
+      },
+      "pages": 4,
+      "action_date": "2025-12-23",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ5Nzg1MDcyNGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/pjuQOpGAuCj3Ize1LlZ0rYQ18QVtt8KISxoUfGhe9Jc"
+      }
+    },
+    {
+      "transaction_id": "MzQ5NzgxMjY1MGFkaXF6a2N4",
+      "barcode": "AET5UH11",
+      "type": "SH03",
+      "date": "2026-01-06",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification HMRC confirmation received that appropriate Stamp Duty has been paid on this transaction.",
+          "date": "2026-01-06",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification hmrc confirmation received that appropriate Stamp Duty has been paid on this transaction."
+          }
+        }
+      ],
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ5NzgxMjY1MGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/ZZWBWaGaLBAOq-mnSogoKqL82ZeOCfoDPihszWNqy2U"
+      }
+    },
+    {
+      "transaction_id": "MzQ5NzgxMjY1MWFkaXF6a2N4",
+      "barcode": "AET5UH0P",
+      "type": "SH03",
+      "date": "2026-01-06",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification HMRC confirmation received that appropriate Stamp Duty has been paid on this transaction.",
+          "date": "2026-01-06",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification hmrc confirmation received that appropriate Stamp Duty has been paid on this transaction."
+          }
+        }
+      ],
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ5NzgxMjY1MWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/x1Jx7oTH4gQ8MSUjcOFnOFvYW-fiXets4EGpM_Fw2yc"
+      }
+    },
+    {
+      "transaction_id": "MzQ5NzQ5NTQ3OGFkaXF6a2N4",
+      "barcode": "AEIJMWK0",
+      "type": "SH03",
+      "date": "2026-01-06",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification HMRC confirmation received that appropriate duty has been paid on this repurchase",
+          "date": "2026-01-06",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification hmrc confirmation received that appropriate duty has been paid on this repurchase"
+          }
+        }
+      ],
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ5NzQ5NTQ3OGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/lTyI7r1A35Jm7rvn7U9x1_IlcKTRVuoAZmvjvN_hJjE"
+      }
+    },
+    {
+      "transaction_id": "MzQ5NzQ5NTQ3N2FkaXF6a2N4",
+      "barcode": "AEIJMWK8",
+      "type": "SH03",
+      "date": "2026-01-06",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification HMRC confirmation received that appropriate duty has been paid on this repurchase",
+          "date": "2026-01-06",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification hmrc confirmation received that appropriate duty has been paid on this repurchase"
+          }
+        }
+      ],
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ5NzQ5NTQ3N2FkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/Gdxl8v6mHXOdtLmDbbCbyKc1YcvCiRgOhg2AlDqVfbo"
+      }
+    },
+    {
+      "transaction_id": "MzQ5NDk2NDA3OGFkaXF6a2N4",
+      "barcode": "YEHKW4OG",
+      "type": "SH06",
+      "date": "2025-12-24",
+      "category": "capital",
+      "description": "capital-cancellation-shares",
+      "description_values": {
+        "date": "2025-12-16",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "405,335,304.01"
+          }
+        ]
+      },
+      "pages": 4,
+      "action_date": "2025-12-16",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ5NDk2NDA3OGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/Np047B2ARbtmEhPJ307oJJlkt9VO5QBBvybzOQsmfIk"
+      }
+    },
+    {
+      "transaction_id": "MzQ5MzM2NDE4MmFkaXF6a2N4",
+      "barcode": "YEH3ZU41",
+      "type": "SH06",
+      "date": "2025-12-12",
+      "category": "capital",
+      "description": "capital-cancellation-shares",
+      "description_values": {
+        "date": "2025-12-09",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "406,176,403.74"
+          }
+        ]
+      },
+      "pages": 4,
+      "action_date": "2025-12-09",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ5MzM2NDE4MmFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/KidZxbHYuSF7HDRqjXy_4xWWFIf6bQjVUnyMkQRVnTE"
+      }
+    },
+    {
+      "transaction_id": "MzQ5MTkzNTk3NmFkaXF6a2N4",
+      "barcode": "YEGKSOGB",
+      "type": "SH06",
+      "date": "2025-12-03",
+      "category": "capital",
+      "description": "capital-cancellation-shares",
+      "description_values": {
+        "date": "2025-11-25",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "408,609,025.16"
+          }
+        ]
+      },
+      "pages": 4,
+      "action_date": "2025-11-25",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ5MTkzNTk3NmFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/CGHHW2YAZgFDWq3W1jS7_vzVYpxQbdQrg9dObEzV0N8"
+      }
+    },
+    {
+      "transaction_id": "MzQ5MTkzNjEwNmFkaXF6a2N4",
+      "barcode": "YEGKSP28",
+      "type": "SH06",
+      "date": "2025-12-03",
+      "category": "capital",
+      "description": "capital-cancellation-shares",
+      "description_values": {
+        "date": "2025-12-02",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "407,229,753.35"
+          }
+        ]
+      },
+      "pages": 4,
+      "action_date": "2025-12-02",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ5MTkzNjEwNmFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/F7iMgQh8MAVGUYctfrO0auJWF937NTKLx2ntC7fob40"
+      }
+    },
+    {
+      "transaction_id": "MzQ5MTg5Njc1NWFkaXF6a2N4",
+      "barcode": "YEGKNXMG",
+      "type": "SH06",
+      "date": "2025-12-03",
+      "category": "capital",
+      "description": "capital-cancellation-shares",
+      "description_values": {
+        "date": "2025-11-07",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "409,347,129.44"
+          }
+        ]
+      },
+      "pages": 4,
+      "action_date": "2025-11-07",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ5MTg5Njc1NWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/l0z7T8X6cqTUlqvjuM_GVm-kgbpnA8D8nM5eazo0Zy8"
+      }
+    },
+    {
+      "transaction_id": "MzQ5MTg5NjYwMGFkaXF6a2N4",
+      "barcode": "YEGKNWTS",
+      "type": "SH06",
+      "date": "2025-12-03",
+      "category": "capital",
+      "description": "capital-cancellation-shares",
+      "description_values": {
+        "date": "2025-11-04",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "409,613,548.77"
+          }
+        ]
+      },
+      "pages": 4,
+      "action_date": "2025-11-04",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ5MTg5NjYwMGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/nHG31B1FfrA4fj1BiGBWW9rwwE9B8VzYjo8pz31CiHA"
+      }
+    },
+    {
+      "transaction_id": "MzQ5MjE4NTUxN2FkaXF6a2N4",
+      "barcode": "AEGK2C3T",
+      "type": "SH03",
+      "date": "2025-12-03",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification HMRC confirmation received that appropriate duty has been paid on this repurchase.",
+          "date": "2025-12-03",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification hmrc confirmation received that appropriate duty has been paid on this repurchase."
+          }
+        }
+      ],
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ5MjE4NTUxN2FkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/882tmaeqbEYp81GSWZK97F8L7aaxJ_9xxkAiFooVitE"
+      }
+    },
+    {
+      "transaction_id": "MzQ5MjE4NTUwOWFkaXF6a2N4",
+      "barcode": "AEGK2C0X",
+      "type": "SH03",
+      "date": "2025-12-03",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification HMRC confirmation received that appropriate duty has been paid on this repurchase.",
+          "date": "2025-12-03",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification hmrc confirmation received that appropriate duty has been paid on this repurchase."
+          }
+        }
+      ],
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ5MjE4NTUwOWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/_6AKI7f_zntYgJVNi-X6sAjktGQb5v41WmgZ5woRQNo"
+      }
+    },
+    {
+      "transaction_id": "MzQ5MjE4NTUxMGFkaXF6a2N4",
+      "barcode": "AEGK2C41",
+      "type": "SH03",
+      "date": "2025-12-03",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification HMRC confirmation received that appropriate duty has been paid on this repurchase.",
+          "date": "2025-12-03",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification hmrc confirmation received that appropriate duty has been paid on this repurchase."
+          }
+        }
+      ],
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ5MjE4NTUxMGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/iJaU5utegKY5O1X7Z1bY6VPpazMW8ZVhQm8TX1n7FVw"
+      }
+    },
+    {
+      "transaction_id": "MzQ5MjE4NTUxMWFkaXF6a2N4",
+      "barcode": "AEGK2C49",
+      "type": "SH03",
+      "date": "2025-12-03",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification HMRC confirmation received that appropriate duty has been paid on this repurchase.",
+          "date": "2025-12-03",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification hmrc confirmation received that appropriate duty has been paid on this repurchase."
+          }
+        }
+      ],
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ5MjE4NTUxMWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/_4mf1W3ucDGeunlunJAQJq5eqggdlKkIy6Uq4WgwdzE"
+      }
+    },
+    {
+      "transaction_id": "MzQ4NzgzNjE3M2FkaXF6a2N4",
+      "barcode": "AEEQ8CXF",
+      "type": "SH03",
+      "date": "2025-11-10",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification HMRC confirmation received that appropriate duty has been paid on this repurchase",
+          "date": "2025-11-10",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification hmrc confirmation received that appropriate duty has been paid on this repurchase"
+          }
+        }
+      ],
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ4NzgzNjE3M2FkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/lJ-8PYvHxE-5cEL24P1VoqB7h8ke696HSM-i8gkJQeA"
+      }
+    },
+    {
+      "transaction_id": "MzQ4NzgzNjE3NGFkaXF6a2N4",
+      "barcode": "AEEQ8CTU",
+      "type": "SH03",
+      "date": "2025-11-10",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification HMRC confirmation received that appropriate duty has been paid on this repurchase",
+          "date": "2025-11-10",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification hmrc confirmation received that appropriate duty has been paid on this repurchase"
+          }
+        }
+      ],
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ4NzgzNjE3NGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/ajWclBjfPxisYvVorbrwySvRzDloEH-vX-sKPp7Q_rM"
+      }
+    },
+    {
+      "transaction_id": "MzQ4NjkwNDA5OGFkaXF6a2N4",
+      "barcode": "YEEATLJD",
+      "type": "SH06",
+      "date": "2025-10-31",
+      "category": "capital",
+      "description": "capital-cancellation-shares",
+      "description_values": {
+        "date": "2025-10-21",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "410,866,700.35"
+          }
+        ]
+      },
+      "pages": 4,
+      "action_date": "2025-10-21",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ4NjkwNDA5OGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/x9-vRl42bOpvctu0dLFo-ZZVYGf-bqqxH14K_CLoHqc"
+      }
+    },
+    {
+      "transaction_id": "MzQ4NjkwMzgzMGFkaXF6a2N4",
+      "barcode": "YEEATKWO",
+      "type": "SH06",
+      "date": "2025-10-31",
+      "category": "capital",
+      "description": "capital-cancellation-shares",
+      "description_values": {
+        "date": "2025-10-28",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "410,077,404.25"
+          }
+        ]
+      },
+      "pages": 4,
+      "action_date": "2025-10-28",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ4NjkwMzgzMGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/dTL7husq2muQchlpm7yB7ppOG567_l45HkRqO2WejuQ"
+      }
+    },
+    {
+      "transaction_id": "MzQ4NTUyMzExNmFkaXF6a2N4",
+      "barcode": "AEDE3C4B",
+      "type": "SH03",
+      "date": "2025-10-20",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification HMRC confirmation received that appropriate stamp duty has been paid on this transaction.",
+          "date": "2025-10-20",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification hmrc confirmation received that appropriate stamp duty has been paid on this transaction."
+          }
+        }
+      ],
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ4NTUyMzExNmFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/WdK-M980rSUfzizXpz-fXteslsFsQ-Tl5flJAwDnBAY"
+      }
+    },
+    {
+      "transaction_id": "MzQ4NTUyMzE0NGFkaXF6a2N4",
+      "barcode": "AEDE3C4R",
+      "type": "SH03",
+      "date": "2025-10-20",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification HMRC confirmation received that appropriate stamp duty has been paid on this transaction.",
+          "date": "2025-10-20",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification hmrc confirmation received that appropriate stamp duty has been paid on this transaction."
+          }
+        }
+      ],
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ4NTUyMzE0NGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/1OanBlOvPKBUBylCFJ4rLuugPTlAKws3iKmynVp1M9U"
+      }
+    },
+    {
+      "transaction_id": "MzQ4NTIwNTM0NWFkaXF6a2N4",
+      "barcode": "YEDB6H6R",
+      "type": "SH06",
+      "date": "2025-10-17",
+      "category": "capital",
+      "description": "capital-cancellation-shares",
+      "description_values": {
+        "date": "2025-10-14",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "411,814,750.38"
+          }
+        ]
+      },
+      "pages": 4,
+      "action_date": "2025-10-14",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ4NTIwNTM0NWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/Zl0LLeXFcLafj1onBeHEQ3f9h9Xc2Dj7j-8ZWPoFLYs"
+      }
+    },
+    {
+      "transaction_id": "MzQ4Mzk4MTg0NGFkaXF6a2N4",
+      "barcode": "YECPF3LF",
+      "type": "SH06",
+      "date": "2025-10-13",
+      "category": "capital",
+      "description": "capital-cancellation-shares",
+      "description_values": {
+        "date": "2025-10-07",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "412,183,490.54"
+          }
+        ]
+      },
+      "pages": 4,
+      "action_date": "2025-10-07",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ4Mzk4MTg0NGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/Z2NvLuLr1oJTYEGJQkh46a_eEuJOfvhV6qZRupBAQzc"
+      }
+    },
+    {
+      "transaction_id": "MzQ4Mzk3Njg2MGFkaXF6a2N4",
+      "type": "ANNOTATION",
+      "date": "2025-10-07",
+      "category": "miscellaneous",
+      "description": "legacy",
+      "description_values": {
+        "description": "Information not on the register a Resolution of authority to purchase a number of shares was removed on 07/10/2025 as it is no longer considered to form part of the register."
+      },
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ4Mzk3Njg2MGFkaXF6a2N4"
+      }
+    },
+    {
+      "transaction_id": "MzQ4Mzk3NDc5NWFkaXF6a2N4",
+      "type": "ANNOTATION",
+      "date": "2025-10-07",
+      "category": "miscellaneous",
+      "description": "legacy",
+      "description_values": {
+        "description": "Information not on the register a Resolution of authority to purchase a number of shares was removed on 07/10/2025 as it is no longer considered to form part of the register."
+      },
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ4Mzk3NDc5NWFkaXF6a2N4"
+      }
+    },
+    {
+      "transaction_id": "MzQ4Mzk3NDczMGFkaXF6a2N4",
+      "type": "ANNOTATION",
+      "date": "2025-10-07",
+      "category": "miscellaneous",
+      "description": "legacy",
+      "description_values": {
+        "description": "Information not on the register a Resolution of removal of pre-emption rights was removed on 07/10/2025 as it is no longer considered to form part of the register."
+      },
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ4Mzk3NDczMGFkaXF6a2N4"
+      }
+    },
+    {
+      "transaction_id": "MzQ4Mzk3NDY0N2FkaXF6a2N4",
+      "type": "ANNOTATION",
+      "date": "2025-10-07",
+      "category": "miscellaneous",
+      "description": "legacy",
+      "description_values": {
+        "description": "Information not on the register a resolution of allotment of securities was removed on 07/10/2025 as it is no longer considered to form part of the register."
+      },
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ4Mzk3NDY0N2FkaXF6a2N4"
+      }
+    },
+    {
+      "transaction_id": "MzQ4Mzk3NDI1MGFkaXF6a2N4",
+      "type": "ANNOTATION",
+      "date": "2025-10-07",
+      "category": "miscellaneous",
+      "description": "legacy",
+      "description_values": {
+        "description": "Information not on the register a notice of a purchase of own shares was removed on 07/10/2025 as it is no longer considered to form part of the register."
+      },
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ4Mzk3NDI1MGFkaXF6a2N4"
+      }
+    },
+    {
+      "transaction_id": "MzQ4MzQzNTQ0MGFkaXF6a2N4",
+      "barcode": "YEC9BW6I",
+      "type": "SH06",
+      "date": "2025-10-02",
+      "category": "capital",
+      "description": "capital-cancellation-shares",
+      "description_values": {
+        "date": "2025-09-30",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "412,474,042.91"
+          }
+        ]
+      },
+      "pages": 4,
+      "action_date": "2025-09-30",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ4MzQzNTQ0MGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/whc8AuT8CS6ecgJLr_y4xZCpLWfHfbAmDRwFWtC609s"
+      }
+    },
+    {
+      "transaction_id": "MzQ4MzIxOTg4NmFkaXF6a2N4",
+      "type": "ANNOTATION",
+      "date": "2025-09-30",
+      "category": "miscellaneous",
+      "description": "legacy",
+      "description_values": {
+        "description": "Clarification hmrc confirmation received that appropriate stamp duty has been paid on this transaction."
+      },
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ4MzIxOTg4NmFkaXF6a2N4"
+      }
+    },
+    {
+      "transaction_id": "MzQ4MzE3Mzg4MWFkaXF6a2N4",
+      "type": "ANNOTATION",
+      "date": "2025-09-30",
+      "category": "miscellaneous",
+      "description": "legacy",
+      "description_values": {
+        "description": "Clarification hmrc confirmation received that appropriate stamp duty has been paid on this transaction."
+      },
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ4MzE3Mzg4MWFkaXF6a2N4"
+      }
+    },
+    {
+      "transaction_id": "MzQ4MjkyNzk5MGFkaXF6a2N4",
+      "barcode": "AEBWJUYH",
+      "type": "SH03",
+      "date": "2025-09-30",
+      "category": "capital",
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ4MjkyNzk5MGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/ekxLdPgTqEreH1azYoxOs4Rk6qOVDR0AuUiaIkPCvzg"
+      }
+    },
+    {
+      "transaction_id": "MzQ4MjkyNzk5OGFkaXF6a2N4",
+      "barcode": "AEBWJUXT",
+      "type": "SH03",
+      "date": "2025-09-30",
+      "category": "capital",
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ4MjkyNzk5OGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/eINbks_7xidMq--BuSlUZ13b-prQbKdiESWHrnQ2QKI"
+      }
+    },
+    {
+      "transaction_id": "MzQ4MjI3NzA4MWFkaXF6a2N4",
+      "barcode": "YEBPKI88",
+      "type": "SH06",
+      "date": "2025-09-23",
+      "category": "capital",
+      "description": "capital-cancellation-shares",
+      "description_values": {
+        "date": "2025-09-09",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "413,345,743.59"
+          }
+        ]
+      },
+      "pages": 4,
+      "action_date": "2025-09-09",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ4MjI3NzA4MWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/uS0HbSs6u7wgPdSv2LD-HG7RIur5SdsNvHRWFq53Nic"
+      }
+    },
+    {
+      "transaction_id": "MzQ4MjI3NzA4MmFkaXF6a2N4",
+      "barcode": "YEBPKI94",
+      "type": "SH06",
+      "date": "2025-09-23",
+      "category": "capital",
+      "description": "capital-cancellation-shares",
+      "description_values": {
+        "date": "2025-09-23",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "412,766,346.95"
+          }
+        ]
+      },
+      "pages": 4,
+      "action_date": "2025-09-23",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ4MjI3NzA4MmFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/JlqAyHncyiC3XornD6eQ9s2SxDIp19k0JAvDHa8epx8"
+      }
+    },
+    {
+      "transaction_id": "MzQ4MjI3NzA4M2FkaXF6a2N4",
+      "barcode": "YEBPKI8W",
+      "type": "SH06",
+      "date": "2025-09-23",
+      "category": "capital",
+      "description": "capital-cancellation-shares",
+      "description_values": {
+        "date": "2025-09-16",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "413,056,238.50"
+          }
+        ]
+      },
+      "pages": 4,
+      "action_date": "2025-09-16",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ4MjI3NzA4M2FkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/_pnc0wa6a453mKvp1fUSZd483WCLrgyEOBXM3K1yShU"
+      }
+    },
+    {
+      "transaction_id": "MzQ4MDYyMDgyMGFkaXF6a2N4",
+      "barcode": "AEARX0MW",
+      "type": "SH03",
+      "date": "2025-09-12",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification HMRC confirmation received that appropriate duty has been paid on this transaction.",
+          "date": "2025-09-12",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification hmrc confirmation received that appropriate duty has been paid on this transaction."
+          }
+        }
+      ],
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ4MDYyMDgyMGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/vifj6yCZBGxRsB_SCDPgwcODrvabKtzIs59TvMnDMcQ"
+      }
+    },
+    {
+      "transaction_id": "MzQ4MDEwNjQxMmFkaXF6a2N4",
+      "barcode": "XEANOVW3",
+      "type": "CH01",
+      "date": "2025-09-09",
+      "category": "officers",
+      "subcategory": "change",
+      "description": "change-person-director-company-with-change-date",
+      "description_values": {
+        "change_date": "2025-08-05",
+        "officer_name": "REDACTED"
+      },
+      "pages": 2,
+      "action_date": "2025-08-05",
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ4MDEwNjQxMmFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/nF9WL0SEZbOEvxthoNJh6DgvR0qolQ5Gia0al94kLAM"
+      }
+    },
+    {
+      "transaction_id": "MzQ4MDIxODkxOWFkaXF6a2N4",
+      "barcode": "AEAF9XHD",
+      "type": "SH03",
+      "date": "2025-09-09",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification HMRC confirmation received that appropriate stamp duty has been paid on this transaction.",
+          "date": "2025-09-09",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification hmrc confirmation received that appropriate stamp duty has been paid on this transaction."
+          }
+        }
+      ],
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ4MDIxODkxOWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/Ga1I9vSwW5jNWAqwibxvZIUfgpy5tdmTFEpxxIy8Ia4"
+      }
+    },
+    {
+      "transaction_id": "MzQ3OTUxODI2M2FkaXF6a2N4",
+      "barcode": "YEA7ONJ4",
+      "type": "SH06",
+      "date": "2025-09-03",
+      "category": "capital",
+      "description": "capital-cancellation-shares",
+      "description_values": {
+        "date": "2025-09-02",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "413,644,064.75"
+          }
+        ]
+      },
+      "pages": 4,
+      "action_date": "2025-09-02",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ3OTUxODI2M2FkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/ATClD_tcKvEeqFw-dAlMWZ1iplqabKjLkhdCl7UfgEE"
+      }
+    },
+    {
+      "transaction_id": "MzQ3OTUxODA4MGFkaXF6a2N4",
+      "barcode": "YEA7ON42",
+      "type": "SH06",
+      "date": "2025-09-03",
+      "category": "capital",
+      "description": "capital-cancellation-shares",
+      "description_values": {
+        "date": "2025-07-29",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "415,120,730.31"
+          }
+        ]
+      },
+      "pages": 4,
+      "action_date": "2025-07-29",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ3OTUxODA4MGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/eUwt_gviaBUYLIRrj2NY2CqMLDANzYGm-CQ3BWkddMc"
+      }
+    },
+    {
+      "transaction_id": "MzQ3OTUxODA3N2FkaXF6a2N4",
+      "barcode": "YEA7ON56",
+      "type": "SH06",
+      "date": "2025-09-03",
+      "category": "capital",
+      "description": "capital-cancellation-shares",
+      "description_values": {
+        "date": "2025-08-27",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "413,890,700.83"
+          }
+        ]
+      },
+      "pages": 4,
+      "action_date": "2025-08-27",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ3OTUxODA3N2FkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/UYDgT8OXspWfIgXIRFXXn-adsQkCIIji7P8d1ypbma8"
+      }
+    },
+    {
+      "transaction_id": "MzQ3OTUxNzk4MWFkaXF6a2N4",
+      "barcode": "YEA7OMNV",
+      "type": "SH06",
+      "date": "2025-09-03",
+      "category": "capital",
+      "description": "capital-cancellation-shares",
+      "description_values": {
+        "date": "2025-07-22",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "415,525,632.66"
+          }
+        ]
+      },
+      "pages": 4,
+      "action_date": "2025-07-22",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ3OTUxNzk4MWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/nNFpZV2_1xpu97lzWv_iYgl93mgaVWMlbUhBGa4ZZlw"
+      }
+    },
+    {
+      "transaction_id": "MzQ3OTUxODA3OWFkaXF6a2N4",
+      "barcode": "YEA7ON4Q",
+      "type": "SH06",
+      "date": "2025-09-03",
+      "category": "capital",
+      "description": "capital-cancellation-shares",
+      "description_values": {
+        "date": "2025-08-12",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "414,506,970.52"
+          }
+        ]
+      },
+      "pages": 4,
+      "action_date": "2025-08-12",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ3OTUxODA3OWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/niniuJeRKNGOlZ1Q1y38ssaYeGZ87CjIvAZiI5aWZq4"
+      }
+    },
+    {
+      "transaction_id": "MzQ3OTUxODA3NmFkaXF6a2N4",
+      "barcode": "YEA7ON4I",
+      "type": "SH06",
+      "date": "2025-09-03",
+      "category": "capital",
+      "description": "capital-cancellation-shares",
+      "description_values": {
+        "date": "2025-08-05",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "414,813,934.52"
+          }
+        ]
+      },
+      "pages": 4,
+      "action_date": "2025-08-05",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ3OTUxODA3NmFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/ByIefRQT8CyyMLsZGz05lKTD0M3LAFbzfDhro5_AWF4"
+      }
+    },
+    {
+      "transaction_id": "MzQ3OTUxNzk4MGFkaXF6a2N4",
+      "barcode": "YEA7OMNN",
+      "type": "SH06",
+      "date": "2025-09-03",
+      "category": "capital",
+      "description": "capital-cancellation-shares",
+      "description_values": {
+        "date": "2025-07-15",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "415,963,747.89"
+          }
+        ]
+      },
+      "pages": 4,
+      "action_date": "2025-07-15",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ3OTUxNzk4MGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/WoImuu1oAuYp4fnasPqgNbw-PeNLMqtQaKXCuwOW0dA"
+      }
+    },
+    {
+      "transaction_id": "MzQ3OTUxODA3OGFkaXF6a2N4",
+      "barcode": "YEA7ON4Y",
+      "type": "SH06",
+      "date": "2025-09-03",
+      "category": "capital",
+      "description": "capital-cancellation-shares",
+      "description_values": {
+        "date": "2025-08-19",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "414,193,502.76"
+          }
+        ]
+      },
+      "pages": 4,
+      "action_date": "2025-08-19",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ3OTUxODA3OGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/xjPbq7lXDlq-LjJ78xa-nHMXrVtmi-9L_thRCpDWe5Q"
+      }
+    },
+    {
+      "transaction_id": "MzQ3NzQwNzAyN2FkaXF6a2N4",
+      "barcode": "AE8Y6K4Y",
+      "type": "SH03",
+      "date": "2025-08-18",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification HMRC confirmation received appropriate stamp duty has been paid on this transaction",
+          "date": "2025-08-18",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification hmrc confirmation received appropriate stamp duty has been paid on this transaction"
+          }
+        }
+      ],
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ3NzQwNzAyN2FkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/GZLtgiun4jR7phKOs8oVdpnK78vquxNYkeDDsK6HzqU"
+      }
+    },
+    {
+      "transaction_id": "MzQ3NzQwNzAyOGFkaXF6a2N4",
+      "barcode": "AE8Y6K4Q",
+      "type": "SH03",
+      "date": "2025-08-18",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification HMRC confirmation received appropriate stamp duty has been paid on this transaction",
+          "date": "2025-08-18",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification hmrc confirmation received appropriate stamp duty has been paid on this transaction"
+          }
+        }
+      ],
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ3NzQwNzAyOGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/niNeJBZO2JaJYtUi5xhYKeVZE9NJal2EDBkK1xNbnKc"
+      }
+    },
+    {
+      "transaction_id": "MzQ3NjY2NzkwN2FkaXF6a2N4",
+      "barcode": "AE8GKBNT",
+      "type": "SH03",
+      "date": "2025-08-14",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification HMRC - CONFIRMATION RECIEVED THAT APPROPRIATE DUTY HAS BEEN PAID ON THIS REPURCHASE.",
+          "date": "2025-08-14",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification hmrc - confirmation recieved that appropriate duty has been paid on this repurchase."
+          }
+        }
+      ],
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ3NjY2NzkwN2FkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/akCKQcKvWWOXc9cIy5wAbJnHlftoQETWgXT1HOB2YR0"
+      }
+    },
+    {
+      "transaction_id": "MzQ3NjY2NzkwOWFkaXF6a2N4",
+      "barcode": "AE8GKBM2",
+      "type": "SH03",
+      "date": "2025-08-14",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification HMRC - CONFIRMATION RECIEVED THAT APPROPRIATE DUTY HAS BEEN PAID ON THIS REPURCHASE.",
+          "date": "2025-08-14",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification hmrc - confirmation recieved that appropriate duty has been paid on this repurchase."
+          }
+        }
+      ],
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ3NjY2NzkwOWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/5lfL2xvF6S0px4q4rjwiNMbWgLawxfFXLzuNw6sJx0w"
+      }
+    },
+    {
+      "transaction_id": "MzQ3NjY2NzkxMGFkaXF6a2N4",
+      "barcode": "AE8GKBLU",
+      "type": "SH03",
+      "date": "2025-08-14",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification HMRC - CONFIRMATION RECIEVED THAT APPROPRIATE DUTY HAS BEEN PAID ON THIS REPURCHASE.",
+          "date": "2025-08-14",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification hmrc - confirmation recieved that appropriate duty has been paid on this repurchase."
+          }
+        }
+      ],
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ3NjY2NzkxMGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/XEkB6FN7MikZvabOOqoFLw3PxkbSHQHfeUh-j9u4utE"
+      }
+    },
+    {
+      "transaction_id": "MzQ3NjY2NzkxMmFkaXF6a2N4",
+      "barcode": "AE8GKBLE",
+      "type": "SH03",
+      "date": "2025-08-14",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification HMRC - CONFIRMATION RECIEVED THAT APPROPRIATE DUTY HAS BEEN PAID ON THIS REPURCHASE.",
+          "date": "2025-08-14",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification hmrc - confirmation recieved that appropriate duty has been paid on this repurchase."
+          }
+        }
+      ],
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ3NjY2NzkxMmFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/klzqCWlj2gI4YyYVMr124EZCWu7lPweltjf-EovaxZo"
+      }
+    },
+    {
+      "transaction_id": "MzQ3NjY2NzkxM2FkaXF6a2N4",
+      "barcode": "AE8GKBL6",
+      "type": "SH03",
+      "date": "2025-08-14",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification HMRC - CONFIRMATION RECIEVED THAT APPROPRIATE DUTY HAS BEEN PAID ON THIS REPURCHASE.",
+          "date": "2025-08-14",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification hmrc - confirmation recieved that appropriate duty has been paid on this repurchase."
+          }
+        }
+      ],
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ3NjY2NzkxM2FkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/89B9R7yCWvSGNo4SLZ1cDKfaPKzzulMxD0hLbt4tQtQ"
+      }
+    },
+    {
+      "transaction_id": "MzQ3NjY2NzkxNGFkaXF6a2N4",
+      "barcode": "AE8GKBQ1",
+      "type": "SH03",
+      "date": "2025-08-14",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification HMRC - CONFIRMATION RECIEVED THAT APPROPRIATE DUTY HAS BEEN PAID ON THIS REPURCHASE.",
+          "date": "2025-08-14",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification hmrc - confirmation recieved that appropriate duty has been paid on this repurchase."
+          }
+        }
+      ],
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ3NjY2NzkxNGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/r9W2SOleaVga6nHf24rUkR2BTHIQKpmAwKLk1nPnEx4"
+      }
+    },
+    {
+      "transaction_id": "MzQ3NjY2NzkxMWFkaXF6a2N4",
+      "barcode": "AE8GKBLM",
+      "type": "SH03",
+      "date": "2025-08-14",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification HMRC - CONFIRMATION RECIEVED THAT APPROPRIATE DUTY HAS BEEN PAID ON THIS REPURCHASE.",
+          "date": "2025-08-14",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification hmrc - confirmation recieved that appropriate duty has been paid on this repurchase."
+          }
+        }
+      ],
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ3NjY2NzkxMWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/E-4w7pCsoKwYxFVYoR_qHTV4MPlR2g4WIbMGctm_cZs"
+      }
+    },
+    {
+      "transaction_id": "MzQ3NjY2NzkxNWFkaXF6a2N4",
+      "barcode": "AE8GKBRT",
+      "type": "SH03",
+      "date": "2025-08-14",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification HMRC - CONFIRMATION RECIEVED THAT APPROPRIATE DUTY HAS BEEN PAID ON THIS REPURCHASE.",
+          "date": "2025-08-14",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification hmrc - confirmation recieved that appropriate duty has been paid on this repurchase."
+          }
+        }
+      ],
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ3NjY2NzkxNWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/ylSF8w7qatxf-nlTUzPMeA5nGj0PAKtz6UfqSSK72bs"
+      }
+    },
+    {
+      "transaction_id": "MzQ3NjY2NzkwOGFkaXF6a2N4",
+      "barcode": "AE8GKBNL",
+      "type": "SH03",
+      "date": "2025-08-14",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification HMRC - CONFIRMATION RECIEVED THAT APPROPRIATE DUTY HAS BEEN PAID ON THIS REPURCHASE.",
+          "date": "2025-08-14",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification hmrc - confirmation recieved that appropriate duty has been paid on this repurchase."
+          }
+        }
+      ],
+      "description": "capital-return-purchase-own-shares",
+      "pages": 4,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ3NjY2NzkwOGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/sM_WK66bhE87-zkx9avKkerDrh5p5sYX8K0bAkABaP8"
+      }
+    },
+    {
+      "transaction_id": "MzQ3NDg0MDI0MGFkaXF6a2N4",
+      "barcode": "YE7FI8JK",
+      "type": "SH06",
+      "date": "2025-07-28",
+      "category": "capital",
+      "description": "capital-cancellation-shares",
+      "description_values": {
+        "date": "2025-07-01",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "417,077,815.30"
+          }
+        ]
+      },
+      "pages": 4,
+      "action_date": "2025-07-01",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ3NDg0MDI0MGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/xgJSt0PMU7AUiLUDbQvYmm91YJPYsTP2UBwrAOWzDT4"
+      }
+    },
+    {
+      "transaction_id": "MzQ3NDg0MDI3M2FkaXF6a2N4",
+      "barcode": "YE7FI8KG",
+      "type": "SH06",
+      "date": "2025-07-28",
+      "category": "capital",
+      "description": "capital-cancellation-shares",
+      "description_values": {
+        "date": "2025-07-08",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "416,477,700.43"
+          }
+        ]
+      },
+      "pages": 4,
+      "action_date": "2025-07-08",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ3NDg0MDI3M2FkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/4SYFy748P8VSsQC_B7SHchQM8TIAcmQ43c5kHhsHgxk"
+      }
+    },
+    {
+      "transaction_id": "MzQ3MzY5NzQ1OWFkaXF6a2N4",
+      "barcode": "AE6K3U7E",
+      "type": "AA",
+      "date": "2025-07-15",
+      "category": "accounts",
+      "description": "accounts-with-accounts-type-group",
+      "description_values": {
+        "made_up_date": "2025-02-26"
+      },
+      "pages": 250,
+      "action_date": "2025-02-26",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/00445790/filing-history/MzQ3MzY5NzQ1OWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/gnhHdY1QS-LnojDWaLlg1pl1nSkI0KgAXbY2NKwEJTA"
+      }
+    }
+  ],
+  "items_per_page": 100,
+  "start_index": 0,
+  "total_count": 8372
+}

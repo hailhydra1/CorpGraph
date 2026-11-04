@@ -1,0 +1,283 @@
+{
+  "filing_history_status": "filing-history-available",
+  "items": [
+    {
+      "transaction_id": "MzAxNTMwMjU2OGFkaXF6a2N4",
+      "barcode": "XU83IJWZ",
+      "type": "AP01",
+      "date": "2010-05-11",
+      "category": "officers",
+      "subcategory": "appointments",
+      "description": "appoint-person-director-company-with-name",
+      "description_values": {
+        "officer_name": "REDACTED"
+      },
+      "pages": 2,
+      "links": {
+        "self": "/company/07086916/filing-history/MzAxNTMwMjU2OGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/cHt8kIc6thMy_X6KTrDcJHCo4vc1dNB0NVPAeP-YKKo"
+      }
+    },
+    {
+      "transaction_id": "MzAxNTMwMDgxM2FkaXF6a2N4",
+      "barcode": "XU7LBJW9",
+      "type": "AP01",
+      "date": "2010-05-11",
+      "category": "officers",
+      "subcategory": "appointments",
+      "description": "appoint-person-director-company-with-name",
+      "description_values": {
+        "officer_name": "REDACTED"
+      },
+      "pages": 2,
+      "links": {
+        "self": "/company/07086916/filing-history/MzAxNTMwMDgxM2FkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/koZTo293xDYxhMCGfsgjZdW2Se2E1x7tj5kXrYZVBeY"
+      }
+    },
+    {
+      "transaction_id": "MzAxNTI5NzI5MWFkaXF6a2N4",
+      "barcode": "XU66RJW9",
+      "type": "AP01",
+      "date": "2010-05-11",
+      "category": "officers",
+      "subcategory": "appointments",
+      "description": "appoint-person-director-company-with-name",
+      "description_values": {
+        "officer_name": "REDACTED"
+      },
+      "pages": 2,
+      "links": {
+        "self": "/company/07086916/filing-history/MzAxNTI5NzI5MWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/297jP2TZXeBe3SfKQ5IG56A1YADeZ0g8oMddBUU8D98"
+      }
+    },
+    {
+      "transaction_id": "MzAxMTEzMTIyMWFkaXF6a2N4",
+      "barcode": "PJICPI6F",
+      "type": "SH01",
+      "date": "2010-03-10",
+      "category": "capital",
+      "annotations": [
+        {
+          "annotation": "Clarification A SECOND FILED SH01 WAS REGISTERED ON 15/03/2019",
+          "date": "2019-03-15",
+          "description": "annotation",
+          "category": "annotation",
+          "type": "ANNOTATION",
+          "description_values": {
+            "description": "Clarification a second filed SH01 was registered on 15/03/2019"
+          }
+        }
+      ],
+      "description": "capital-allotment-shares",
+      "description_values": {
+        "date": "2010-01-08",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "1,002"
+          }
+        ]
+      },
+      "pages": 5,
+      "action_date": "2010-01-08",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/07086916/filing-history/MzAxMTEzMTIyMWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/h4LaPA32job-ZuM7HhtJTqqIJYTyjaj7pgpM6CDTHZQ"
+      }
+    },
+    {
+      "transaction_id": "MzAxMDg0MzQ3OWFkaXF6a2N4",
+      "barcode": "XSX0DI1I",
+      "type": "SH01",
+      "date": "2010-03-06",
+      "category": "capital",
+      "description": "capital-allotment-shares",
+      "description_values": {
+        "date": "2009-11-25",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "1,002"
+          }
+        ]
+      },
+      "pages": 2,
+      "action_date": "2009-11-25",
+      "links": {
+        "self": "/company/07086916/filing-history/MzAxMDg0MzQ3OWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/uFvniytffqust49tJtqEQeABzqhb_1NiU2lw9zjkQFo"
+      }
+    },
+    {
+      "transaction_id": "MzAxMDg0Mzk3M2FkaXF6a2N4",
+      "barcode": "XSX5RI11",
+      "type": "SH01",
+      "date": "2010-03-05",
+      "category": "capital",
+      "description": "capital-allotment-shares",
+      "description_values": {
+        "date": "2010-01-08",
+        "capital": [
+          {
+            "currency": "GBP",
+            "figure": "1,002"
+          }
+        ]
+      },
+      "pages": 2,
+      "action_date": "2010-01-08",
+      "links": {
+        "self": "/company/07086916/filing-history/MzAxMDg0Mzk3M2FkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/QHjkLjPBpqxqftj9YoBwu2YTITyEBdcH-wimm6up3bs"
+      }
+    },
+    {
+      "transaction_id": "MzAwNjY3MjY3NmFkaXF6a2N4",
+      "barcode": "ASBLIG2Y",
+      "type": "TM01",
+      "date": "2010-01-08",
+      "category": "officers",
+      "subcategory": "termination",
+      "description": "termination-director-company-with-name",
+      "description_values": {
+        "officer_name": "REDACTED"
+      },
+      "pages": 2,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/07086916/filing-history/MzAwNjY3MjY3NmFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/6auihVdjZU_8CGCUfio1WNyfXDwKspu6Lr4abj7xBdg"
+      }
+    },
+    {
+      "transaction_id": "MzAwNjY3MjI0NmFkaXF6a2N4",
+      "barcode": "ASBLJG2Z",
+      "type": "AP01",
+      "date": "2010-01-08",
+      "category": "officers",
+      "subcategory": "appointments",
+      "description": "appoint-person-director-company-with-name",
+      "description_values": {
+        "officer_name": "REDACTED"
+      },
+      "pages": 3,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/07086916/filing-history/MzAwNjY3MjI0NmFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/qnN3uo8aQvm07gUSSntoimYGiiRGlNCpoOEX8BCSSsM"
+      }
+    },
+    {
+      "transaction_id": "MzAwNjY3MjAwN2FkaXF6a2N4",
+      "barcode": "ASBLKG20",
+      "type": "AP01",
+      "date": "2010-01-08",
+      "category": "officers",
+      "subcategory": "appointments",
+      "description": "appoint-person-director-company-with-name",
+      "description_values": {
+        "officer_name": "REDACTED"
+      },
+      "pages": 3,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/07086916/filing-history/MzAwNjY3MjAwN2FkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/CLL2XGtLW5VVM4zUf5eAp0wInUc9p13rqA3pWq29WQc"
+      }
+    },
+    {
+      "transaction_id": "MzAwNjY3MTQ5MGFkaXF6a2N4",
+      "barcode": "ASBLLG21",
+      "type": "AP01",
+      "date": "2010-01-08",
+      "category": "officers",
+      "subcategory": "appointments",
+      "description": "appoint-person-director-company-with-name",
+      "description_values": {
+        "officer_name": "REDACTED"
+      },
+      "pages": 3,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/07086916/filing-history/MzAwNjY3MTQ5MGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/E2kuVYc6ccVgo9Gjrc3_sHf0VwVXySvumDnJj-EWcsM"
+      }
+    },
+    {
+      "transaction_id": "MzAwNjY3MTI0NGFkaXF6a2N4",
+      "barcode": "ASBLMG22",
+      "type": "AP03",
+      "date": "2010-01-08",
+      "category": "officers",
+      "subcategory": "appointments",
+      "description": "appoint-person-secretary-company-with-name",
+      "description_values": {
+        "officer_name": "REDACTED"
+      },
+      "pages": 3,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/07086916/filing-history/MzAwNjY3MTI0NGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/c63IoHmmqCwbAn2mSMkDrCDcBwoZ3AXma4v41ZNmIoY"
+      }
+    },
+    {
+      "transaction_id": "MzAwNjY3MTAzNGFkaXF6a2N4",
+      "barcode": "ASBLQG26",
+      "type": "AD01",
+      "date": "2010-01-08",
+      "category": "address",
+      "description": "change-registered-office-address-company-with-date-old-address",
+      "description_values": {
+        "change_date": "2010-01-08",
+        "old_address": ", 55 Colmore Row, Birmingham, West Midlands, B3 2AS, United Kingdom"
+      },
+      "pages": 1,
+      "action_date": "2010-01-08",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/07086916/filing-history/MzAwNjY3MTAzNGFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/SigSBUP4KXtiyFwAFH524yG02Elq_wmpBKScg4svhpk"
+      }
+    },
+    {
+      "transaction_id": "MzAwNjY3MDkzMWFkaXF6a2N4",
+      "barcode": "ASBLRG27",
+      "type": "AA01",
+      "date": "2010-01-08",
+      "category": "accounts",
+      "description": "change-account-reference-date-company-current-extended",
+      "description_values": {
+        "made_up_date": "2010-11-30",
+        "new_date": "2010-12-31"
+      },
+      "pages": 2,
+      "action_date": "2010-12-31",
+      "paper_filed": true,
+      "links": {
+        "self": "/company/07086916/filing-history/MzAwNjY3MDkzMWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/03Z5hANmqLfEWjU9EweXz9ssnNJTOQB__yUWVPGrnBE"
+      }
+    },
+    {
+      "transaction_id": "MzAwMzY2MTI4OWFkaXF6a2N4",
+      "barcode": "X6OHPF9L",
+      "type": "NEWINC",
+      "date": "2009-11-25",
+      "category": "incorporation",
+      "description": "incorporation-company",
+      "pages": 41,
+      "paper_filed": true,
+      "links": {
+        "self": "/company/07086916/filing-history/MzAwMzY2MTI4OWFkaXF6a2N4",
+        "document_metadata": "https://document-api.company-information.service.gov.uk/document/3IheIlBZ1A18YRB7kwGDcHJbciAHkzJMTQHonyvo_70"
+      }
+    }
+  ],
+  "items_per_page": 100,
+  "start_index": 100,
+  "total_count": 114
+}

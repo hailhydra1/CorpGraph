@@ -17,7 +17,7 @@
 ## Status
 
 - **Current phase:** 4
-- **Last completed feature:** 3.3 Chain API (next: 4.1 Filing history)
+- **Last completed feature:** 4.1 Filing history (next: 4.2 Document retrieval)
 - **Notes / decisions:** Python 3.11 only (local and Docker). Docker image build not yet verified. Commits are made by the user; Claude only supplies the message in chat.
 
 ---
@@ -126,7 +126,7 @@ corpgraph/
 
 ## Phase 4 — Filings
 
-- [ ] **4.1 Filing history.** Full, paginated list with category, type code, date, description and **made-up date for accounts**, plus document availability.
+- [x] **4.1 Filing history.** Full, paginated list with category, type code, date, description and **made-up date for accounts**, plus document availability.
   - *Done when:* tests include a company with 100+ filings.
 - [ ] **4.2 Document retrieval.** Fetch document metadata, list the available formats (PDF and/or iXBRL), then download and cache the PDF (or XHTML) permanently.
   - *Done when:* `GET /filings/{transaction_id}/document` streams the PDF, and metadata shows whether iXBRL is available.
