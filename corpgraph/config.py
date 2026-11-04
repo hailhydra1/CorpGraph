@@ -14,6 +14,13 @@ class Settings(BaseSettings):
     ch_api_base_url: str = "https://api.company-information.service.gov.uk"
     ch_document_api_base_url: str = "https://document-api.company-information.service.gov.uk"
 
+    # Published limit is 600 requests per 5 minutes; stay comfortably under it.
+    ch_rate_limit_requests: int = 500
+    ch_rate_limit_window: float = 300.0
+    ch_cache_ttl: float = 24 * 3600.0
+    # Set to a directory to save every live response there as a JSON test fixture.
+    ch_record_fixtures_dir: str = ""
+
     cache_dir: str = ".cache"
 
 

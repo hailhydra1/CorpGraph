@@ -17,7 +17,7 @@
 ## Status
 
 - **Current phase:** 1
-- **Last completed feature:** 1.1 Skeleton
+- **Last completed feature:** 1.2 Companies House client (next: 2.1 Company lookup)
 - **Notes / decisions:** Python 3.11 only (local and Docker). Docker image build not yet verified. Commits are made by the user; Claude only supplies the message in chat.
 
 ---
@@ -103,7 +103,7 @@ corpgraph/
 
 - [x] **1.1 Skeleton.** Package, settings via `.env` (Companies House API key), ruff, pytest, Dockerfile.
   - *Done when:* tests and lint pass.
-- [ ] **1.2 Companies House client.** Async client with basic auth (API key), retries, backoff on 429, and a client-side rate limiter under the published limit. Add a SQLite response cache with TTL, plus a "record fixtures" mode.
+- [x] **1.2 Companies House client.** Async client with basic auth (API key), retries, backoff on 429, and a client-side rate limiter under the published limit. Add a SQLite response cache with TTL, plus a "record fixtures" mode.
   - *Done when:* tests prove the retry, rate-limit and cache behaviour offline.
 
 ## Phase 2 — Company snapshot (simple features)
