@@ -1,0 +1,57 @@
+{
+  "accounts": {
+    "accounting_reference_date": {
+      "day": "31",
+      "month": "12"
+    },
+    "last_accounts": {
+      "made_up_to": "2025-12-31",
+      "period_end_on": "2025-12-31",
+      "period_start_on": "2025-01-01",
+      "type": "full"
+    },
+    "next_accounts": {
+      "due_on": "2027-09-30",
+      "overdue": false,
+      "period_end_on": "2026-12-31",
+      "period_start_on": "2026-01-01"
+    },
+    "next_due": "2027-09-30",
+    "next_made_up_to": "2026-12-31",
+    "overdue": false
+  },
+  "can_file": true,
+  "company_name": "CK STEEL (UK) LIMITED",
+  "company_number": "11398252",
+  "company_status": "active",
+  "confirmation_statement": {
+    "last_made_up_to": "2026-06-04",
+    "next_due": "2027-06-18",
+    "next_made_up_to": "2027-06-04",
+    "overdue": false
+  },
+  "date_of_creation": "2018-06-05",
+  "etag": "afb30f4ea7a25ff8613256cbaee713e7fdb983c2",
+  "has_charges": false,
+  "has_insolvency_history": false,
+  "jurisdiction": "england-wales",
+  "links": {
+    "persons_with_significant_control": "/company/11398252/persons-with-significant-control",
+    "self": "/company/11398252",
+    "filing_history": "/company/11398252/filing-history",
+    "officers": "/company/11398252/officers"
+  },
+  "registered_office_address": {
+    "address_line_1": "3 More London Riverside",
+    "country": "United Kingdom",
+    "locality": "London",
+    "postal_code": "SE1 2AQ"
+  },
+  "registered_office_is_in_dispute": false,
+  "sic_codes": [
+    "64209"
+  ],
+  "type": "ltd",
+  "undeliverable_registered_office_address": false,
+  "has_super_secure_pscs": false
+}

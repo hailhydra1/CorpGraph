@@ -1,0 +1,57 @@
+{
+  "accounts": {
+    "accounting_reference_date": {
+      "day": "31",
+      "month": "12"
+    },
+    "last_accounts": {
+      "made_up_to": "2026-01-04",
+      "period_end_on": "2026-01-04",
+      "period_start_on": "2024-12-30",
+      "type": "full"
+    },
+    "next_accounts": {
+      "due_on": "2027-09-30",
+      "overdue": false,
+      "period_end_on": "2026-12-31",
+      "period_start_on": "2026-01-05"
+    },
+    "next_due": "2027-09-30",
+    "next_made_up_to": "2026-12-31",
+    "overdue": false
+  },
+  "can_file": true,
+  "company_name": "CK NOBLE (UK) LIMITED",
+  "company_number": "12149330",
+  "company_status": "active",
+  "confirmation_statement": {
+    "last_made_up_to": "2026-04-20",
+    "next_due": "2027-05-04",
+    "next_made_up_to": "2027-04-20",
+    "overdue": false
+  },
+  "date_of_creation": "2019-08-09",
+  "etag": "727992ce525149abeee533375e09680b67455213",
+  "has_charges": false,
+  "has_insolvency_history": false,
+  "jurisdiction": "england-wales",
+  "links": {
+    "persons_with_significant_control": "/company/12149330/persons-with-significant-control",
+    "self": "/company/12149330",
+    "filing_history": "/company/12149330/filing-history",
+    "officers": "/company/12149330/officers"
+  },
+  "registered_office_address": {
+    "address_line_1": "3 More London Riverside",
+    "country": "United Kingdom",
+    "locality": "London",
+    "postal_code": "SE1 2AQ"
+  },
+  "registered_office_is_in_dispute": false,
+  "sic_codes": [
+    "64209"
+  ],
+  "type": "ltd",
+  "undeliverable_registered_office_address": false,
+  "has_super_secure_pscs": false
+}

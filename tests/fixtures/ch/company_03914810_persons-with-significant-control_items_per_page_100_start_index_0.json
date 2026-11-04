@@ -1,0 +1,41 @@
+{
+  "items_per_page": 100,
+  "items": [
+    {
+      "etag": "4383bcd3a6264370b91e9e7babde1a7ff2e989db",
+      "notified_on": "2016-04-06",
+      "name": "Transport For London",
+      "links": {
+        "self": "/company/03914810/persons-with-significant-control/legal-person/eUnXECMmUCH_1APfhgAc8VQOxdI",
+        "persons_with_significant_control": {
+          "notifications": "/persons-with-significant-control/s8_KCF3cAXZvc1F5vsq_aMOkuUU/notifications"
+        }
+      },
+      "identification": {
+        "legal_form": "Statutory Corporation Established Under The Greater London Act 1999",
+        "legal_authority": "England And Wales"
+      },
+      "ceased": false,
+      "kind": "legal-person-person-with-significant-control",
+      "address": {
+        "address_line_1": "Endeavour Square",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "E20 1JN",
+        "premises": "5"
+      },
+      "natures_of_control": [
+        "ownership-of-shares-75-to-100-percent",
+        "voting-rights-75-to-100-percent",
+        "right-to-appoint-and-remove-directors"
+      ]
+    }
+  ],
+  "start_index": 0,
+  "total_results": 1,
+  "active_count": 1,
+  "ceased_count": 0,
+  "links": {
+    "self": "/company/03914810/persons-with-significant-control"
+  }
+}

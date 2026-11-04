@@ -1,0 +1,67 @@
+{
+  "accounts": {
+    "accounting_reference_date": {
+      "day": "31",
+      "month": "12"
+    },
+    "last_accounts": {
+      "made_up_to": "2025-12-31",
+      "period_end_on": "2025-12-31",
+      "period_start_on": "2025-01-01",
+      "type": "full"
+    },
+    "next_accounts": {
+      "due_on": "2027-09-30",
+      "overdue": false,
+      "period_end_on": "2026-12-31",
+      "period_start_on": "2026-01-01"
+    },
+    "next_due": "2027-09-30",
+    "next_made_up_to": "2026-12-31",
+    "overdue": false
+  },
+  "can_file": true,
+  "company_name": "DYSON UK GROUP LIMITED",
+  "company_number": "07086916",
+  "company_status": "active",
+  "confirmation_statement": {
+    "last_made_up_to": "2025-12-07",
+    "next_due": "2026-12-21",
+    "next_made_up_to": "2026-12-07",
+    "overdue": false
+  },
+  "date_of_creation": "2009-11-25",
+  "etag": "f5473ccca3f45f514d522d2383ed81f9fa2104aa",
+  "has_been_liquidated": false,
+  "has_charges": false,
+  "has_insolvency_history": false,
+  "jurisdiction": "england-wales",
+  "last_full_members_list_date": "2015-11-25",
+  "links": {
+    "persons_with_significant_control": "/company/07086916/persons-with-significant-control",
+    "self": "/company/07086916",
+    "filing_history": "/company/07086916/filing-history",
+    "officers": "/company/07086916/officers"
+  },
+  "previous_company_names": [
+    {
+      "ceased_on": "2023-07-07",
+      "effective_from": "2009-11-25",
+      "name": "DYSON JAMES GROUP LIMITED"
+    }
+  ],
+  "registered_office_address": {
+    "address_line_2": "Tetbury Hill",
+    "locality": "Malmesbury",
+    "postal_code": "SN16 0RP",
+    "region": "Wiltshire"
+  },
+  "registered_office_is_in_dispute": false,
+  "sic_codes": [
+    "27510",
+    "70100"
+  ],
+  "type": "ltd",
+  "undeliverable_registered_office_address": false,
+  "has_super_secure_pscs": false
+}

@@ -1,0 +1,74 @@
+{
+  "accounts": {
+    "accounting_reference_date": {
+      "day": "31",
+      "month": "12"
+    },
+    "last_accounts": {
+      "made_up_to": "2026-01-04",
+      "period_end_on": "2026-01-04",
+      "period_start_on": "2024-12-30",
+      "type": "group"
+    },
+    "next_accounts": {
+      "due_on": "2027-09-30",
+      "overdue": false,
+      "period_end_on": "2026-12-31",
+      "period_start_on": "2026-01-05"
+    },
+    "next_due": "2027-09-30",
+    "next_made_up_to": "2026-12-31",
+    "overdue": false
+  },
+  "can_file": true,
+  "company_name": "GREENE KING LIMITED",
+  "company_number": "00024511",
+  "company_status": "active",
+  "confirmation_statement": {
+    "last_made_up_to": "2025-12-21",
+    "next_due": "2027-01-04",
+    "next_made_up_to": "2026-12-21",
+    "overdue": false
+  },
+  "date_of_creation": "1887-06-01",
+  "etag": "d74fd4e3d384a1e97ce046c0968a4d716376e8eb",
+  "has_been_liquidated": false,
+  "has_charges": false,
+  "has_insolvency_history": false,
+  "jurisdiction": "england-wales",
+  "last_full_members_list_date": "2013-05-01",
+  "links": {
+    "persons_with_significant_control": "/company/00024511/persons-with-significant-control",
+    "self": "/company/00024511",
+    "charges": "/company/00024511/charges",
+    "filing_history": "/company/00024511/filing-history",
+    "officers": "/company/00024511/officers",
+    "exemptions": "/company/00024511/exemptions"
+  },
+  "previous_company_names": [
+    {
+      "ceased_on": "2019-10-31",
+      "effective_from": "1990-09-11",
+      "name": "GREENE KING PLC"
+    },
+    {
+      "ceased_on": "1990-09-11",
+      "effective_from": "1887-06-01",
+      "name": "GREENE KING & SONS PUBLIC LIMITED COMPANY"
+    }
+  ],
+  "registered_office_address": {
+    "address_line_1": "Westgate Brewery",
+    "country": "United Kingdom",
+    "locality": "Bury St Edmunds",
+    "postal_code": "IP33 1QT",
+    "region": "Suffolk"
+  },
+  "registered_office_is_in_dispute": false,
+  "sic_codes": [
+    "70100"
+  ],
+  "type": "ltd",
+  "undeliverable_registered_office_address": false,
+  "has_super_secure_pscs": false
+}

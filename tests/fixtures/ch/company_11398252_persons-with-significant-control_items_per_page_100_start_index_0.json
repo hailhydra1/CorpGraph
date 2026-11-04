@@ -1,0 +1,77 @@
+{
+  "items_per_page": 100,
+  "items": [
+    {
+      "etag": "1b251b3304aeec6e837aae3b343d42c6c9713aaa",
+      "notified_on": "2018-06-05",
+      "ceased_on": "2018-06-05",
+      "name": "Norose Company Secretarial Services Limited",
+      "links": {
+        "self": "/company/11398252/persons-with-significant-control/corporate-entity/ow8LJC6spE6XtSVU1sK7RH_Dey0",
+        "persons_with_significant_control": {
+          "notifications": "/persons-with-significant-control/6KMCUCH6m3unW5bwYgitVkLBWwM/notifications"
+        }
+      },
+      "identification": {
+        "legal_form": "Limited By Shares",
+        "legal_authority": "United Kingdom (England)",
+        "country_registered": "England",
+        "place_registered": "Companies House",
+        "registration_number": "4016745"
+      },
+      "ceased": true,
+      "kind": "corporate-entity-person-with-significant-control",
+      "address": {
+        "address_line_1": "More London Riverside",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "SE1 2AQ",
+        "premises": "3"
+      },
+      "natures_of_control": [
+        "ownership-of-shares-75-to-100-percent",
+        "voting-rights-75-to-100-percent",
+        "right-to-appoint-and-remove-directors"
+      ]
+    },
+    {
+      "etag": "7a1a089f9dfb4d4c0cff836e591ec3739fc63744",
+      "notified_on": "2018-06-05",
+      "name": "Cka Holdings Uk Limited",
+      "links": {
+        "self": "/company/11398252/persons-with-significant-control/corporate-entity/j9-lO-njmOCzm24A3Lx5EVkfr3M",
+        "persons_with_significant_control": {
+          "notifications": "/persons-with-significant-control/288fU7UpvOO8YlG4-GJTbOPtNMU/notifications"
+        }
+      },
+      "identification": {
+        "legal_form": "Limited By Shares",
+        "legal_authority": "United Kingdom (England And Wales)",
+        "country_registered": "England And Wales",
+        "place_registered": "Companies House",
+        "registration_number": "10003599"
+      },
+      "ceased": false,
+      "kind": "corporate-entity-person-with-significant-control",
+      "address": {
+        "address_line_1": "More London Riverside",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "SE1 2AQ",
+        "premises": "3"
+      },
+      "natures_of_control": [
+        "ownership-of-shares-75-to-100-percent",
+        "voting-rights-75-to-100-percent",
+        "right-to-appoint-and-remove-directors"
+      ]
+    }
+  ],
+  "start_index": 0,
+  "total_results": 2,
+  "active_count": 1,
+  "ceased_count": 1,
+  "links": {
+    "self": "/company/11398252/persons-with-significant-control"
+  }
+}

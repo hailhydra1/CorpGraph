@@ -1,0 +1,22 @@
+{
+  "active_count": 0,
+  "ceased_count": 1,
+  "items": [
+    {
+      "ceased_on": "2017-07-12",
+      "etag": "0b4821a327c1702521aac6a1471f3aa679ff252b",
+      "kind": "persons-with-significant-control-statement",
+      "links": {
+        "self": "/company/08087551/persons-with-significant-control-statements/19HsLCH7GYzkYzMV3Gy9Vlm_FNg"
+      },
+      "notified_on": "2017-05-29",
+      "statement": "steps-to-find-psc-not-yet-completed"
+    }
+  ],
+  "items_per_page": 100,
+  "links": {
+    "self": "/company/08087551/persons-with-significant-control-statements"
+  },
+  "start_index": 0,
+  "total_results": 1
+}

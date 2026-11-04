@@ -1,0 +1,77 @@
+{
+  "items_per_page": 100,
+  "items": [
+    {
+      "etag": "278069d6bbcd8733b64a8bdca400440d8883a2bf",
+      "notified_on": "2023-09-19",
+      "name": "Granstone Holdco Limited",
+      "links": {
+        "self": "/company/02604351/persons-with-significant-control/corporate-entity/87aGitgaY3Dm3abmyO6GCYA2fgQ",
+        "persons_with_significant_control": {
+          "notifications": "/persons-with-significant-control/p_B8W7vZ4o97izsT8wQdLshjOtE/notifications"
+        }
+      },
+      "identification": {
+        "legal_form": "Limited By Shares",
+        "legal_authority": "United Kingdom (England)",
+        "country_registered": "England",
+        "place_registered": "Companies House",
+        "registration_number": "14907010"
+      },
+      "ceased": false,
+      "kind": "corporate-entity-person-with-significant-control",
+      "address": {
+        "address_line_1": "Brook Drive",
+        "country": "United Kingdom",
+        "locality": "Reading",
+        "postal_code": "RG2 6UU",
+        "premises": "500"
+      },
+      "natures_of_control": [
+        "ownership-of-shares-75-to-100-percent",
+        "voting-rights-75-to-100-percent",
+        "right-to-appoint-and-remove-directors"
+      ]
+    },
+    {
+      "etag": "4c9f34a97a49ebcec1d86166c5ec7696ffb17de8",
+      "notified_on": "2016-04-06",
+      "ceased_on": "2023-09-19",
+      "name": "O2 Holdings Limited",
+      "links": {
+        "self": "/company/02604351/persons-with-significant-control/corporate-entity/GlqNVGjOKbA72lsK8HbGw1SYp3c",
+        "persons_with_significant_control": {
+          "notifications": "/persons-with-significant-control/5z409Rzb0d869hOU6QdZc2ku2ag/notifications"
+        }
+      },
+      "identification": {
+        "legal_form": "Limited By Shares",
+        "legal_authority": "United Kingdom (England & Wales)",
+        "country_registered": "England & Wales",
+        "place_registered": "Companies House",
+        "registration_number": "2604354"
+      },
+      "ceased": true,
+      "kind": "corporate-entity-person-with-significant-control",
+      "address": {
+        "address_line_1": "Brook Drive",
+        "country": "United Kingdom",
+        "locality": "Reading",
+        "postal_code": "RG2 6UU",
+        "premises": "500"
+      },
+      "natures_of_control": [
+        "ownership-of-shares-75-to-100-percent",
+        "voting-rights-75-to-100-percent",
+        "right-to-appoint-and-remove-directors"
+      ]
+    }
+  ],
+  "start_index": 0,
+  "total_results": 2,
+  "active_count": 1,
+  "ceased_count": 1,
+  "links": {
+    "self": "/company/02604351/persons-with-significant-control"
+  }
+}

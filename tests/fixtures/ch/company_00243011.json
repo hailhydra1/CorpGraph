@@ -1,0 +1,68 @@
+{
+  "accounts": {
+    "accounting_reference_date": {
+      "day": "26",
+      "month": "02"
+    },
+    "last_accounts": {
+      "made_up_to": "2026-02-28",
+      "period_end_on": "2026-02-28",
+      "period_start_on": "2025-02-23",
+      "type": "full"
+    },
+    "next_accounts": {
+      "due_on": "2027-11-26",
+      "overdue": false,
+      "period_end_on": "2027-02-26",
+      "period_start_on": "2026-03-01"
+    },
+    "next_due": "2027-11-26",
+    "next_made_up_to": "2027-02-26",
+    "overdue": false
+  },
+  "can_file": true,
+  "company_name": "TESCO HOLDINGS LIMITED",
+  "company_number": "00243011",
+  "company_status": "active",
+  "confirmation_statement": {
+    "last_made_up_to": "2026-06-07",
+    "next_due": "2027-06-21",
+    "next_made_up_to": "2027-06-07",
+    "overdue": false
+  },
+  "date_of_creation": "1929-10-16",
+  "etag": "e17743a28c7dbad13f54801558d930deb4121216",
+  "has_been_liquidated": false,
+  "has_charges": false,
+  "has_insolvency_history": false,
+  "jurisdiction": "england-wales",
+  "last_full_members_list_date": "2016-06-07",
+  "links": {
+    "persons_with_significant_control": "/company/00243011/persons-with-significant-control",
+    "self": "/company/00243011",
+    "charges": "/company/00243011/charges",
+    "filing_history": "/company/00243011/filing-history",
+    "officers": "/company/00243011/officers"
+  },
+  "previous_company_names": [
+    {
+      "ceased_on": "1992-01-15",
+      "effective_from": "1929-10-16",
+      "name": "HILLARDS PUBLIC LIMITED COMPANY "
+    }
+  ],
+  "registered_office_address": {
+    "address_line_1": "Tesco House, Shire Park",
+    "address_line_2": "Kestrel Way",
+    "country": "United Kingdom",
+    "locality": "Welwyn Garden City",
+    "postal_code": "AL7 1GA"
+  },
+  "registered_office_is_in_dispute": false,
+  "sic_codes": [
+    "70100"
+  ],
+  "type": "ltd",
+  "undeliverable_registered_office_address": false,
+  "has_super_secure_pscs": false
+}

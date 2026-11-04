@@ -1,0 +1,44 @@
+{
+  "items_per_page": 100,
+  "items": [
+    {
+      "etag": "95f8eb67f9aea485ad78f6d20374713740944c31",
+      "notified_on": "2019-10-30",
+      "name": "Ck Noble (Uk) Limited",
+      "links": {
+        "self": "/company/00024511/persons-with-significant-control/corporate-entity/1oVtt5dFBlMAwmg2_oTfsVfiPuw",
+        "persons_with_significant_control": {
+          "notifications": "/persons-with-significant-control/Z1wdD1yKsBW305R7ElaXEGbFBxc/notifications"
+        }
+      },
+      "identification": {
+        "legal_form": "Limited By Shares",
+        "legal_authority": "United Kingdom",
+        "country_registered": "United Kingdom",
+        "place_registered": "Companies House",
+        "registration_number": "12149330"
+      },
+      "ceased": false,
+      "kind": "corporate-entity-person-with-significant-control",
+      "address": {
+        "address_line_1": "More London Riverside",
+        "country": "United Kingdom",
+        "locality": "London",
+        "postal_code": "SE1 2AQ",
+        "premises": "3"
+      },
+      "natures_of_control": [
+        "ownership-of-shares-75-to-100-percent",
+        "voting-rights-75-to-100-percent",
+        "right-to-appoint-and-remove-directors"
+      ]
+    }
+  ],
+  "start_index": 0,
+  "total_results": 1,
+  "active_count": 1,
+  "ceased_count": 0,
+  "links": {
+    "self": "/company/00024511/persons-with-significant-control"
+  }
+}

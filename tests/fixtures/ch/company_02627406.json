@@ -1,0 +1,72 @@
+{
+  "accounts": {
+    "accounting_reference_date": {
+      "day": "31",
+      "month": "12"
+    },
+    "last_accounts": {
+      "made_up_to": "2025-12-31",
+      "period_end_on": "2025-12-31",
+      "period_start_on": "2025-01-01",
+      "type": "full"
+    },
+    "next_accounts": {
+      "due_on": "2027-09-30",
+      "overdue": false,
+      "period_end_on": "2026-12-31",
+      "period_start_on": "2026-01-01"
+    },
+    "next_due": "2027-09-30",
+    "next_made_up_to": "2026-12-31",
+    "overdue": false
+  },
+  "can_file": true,
+  "company_name": "DYSON LIMITED",
+  "company_number": "02627406",
+  "company_status": "active",
+  "confirmation_statement": {
+    "last_made_up_to": "2026-07-08",
+    "next_due": "2027-07-22",
+    "next_made_up_to": "2027-07-08",
+    "overdue": false
+  },
+  "date_of_creation": "1991-07-08",
+  "etag": "20d1b705a22f0df93d3dbcd0f941ca3d51fd6e19",
+  "has_been_liquidated": false,
+  "has_charges": false,
+  "has_insolvency_history": false,
+  "jurisdiction": "england-wales",
+  "last_full_members_list_date": "2015-07-08",
+  "links": {
+    "persons_with_significant_control": "/company/02627406/persons-with-significant-control",
+    "self": "/company/02627406",
+    "charges": "/company/02627406/charges",
+    "filing_history": "/company/02627406/filing-history",
+    "officers": "/company/02627406/officers"
+  },
+  "previous_company_names": [
+    {
+      "ceased_on": "2001-01-02",
+      "effective_from": "1991-09-06",
+      "name": "DYSON APPLIANCES LIMITED"
+    },
+    {
+      "ceased_on": "1991-09-06",
+      "effective_from": "1991-07-08",
+      "name": "BARLETA LIMITED"
+    }
+  ],
+  "registered_office_address": {
+    "address_line_1": "Tetbury Hill",
+    "address_line_2": "Malmesbury",
+    "locality": "Wiltshire",
+    "postal_code": "SN16 0RP"
+  },
+  "registered_office_is_in_dispute": false,
+  "sic_codes": [
+    "27510"
+  ],
+  "type": "ltd",
+  "undeliverable_registered_office_address": false,
+  "has_super_secure_pscs": false
+}

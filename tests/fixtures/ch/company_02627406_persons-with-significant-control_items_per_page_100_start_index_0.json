@@ -1,0 +1,44 @@
+{
+  "items_per_page": 100,
+  "items": [
+    {
+      "etag": "db7c518832a867f8087fe7f3139c1c88e601a2b4",
+      "notified_on": "2016-04-06",
+      "name": "Dyson Uk Holdings Limited",
+      "links": {
+        "self": "/company/02627406/persons-with-significant-control/corporate-entity/fxqbqgRvv3y8SuMWArNKkfezAAw",
+        "persons_with_significant_control": {
+          "notifications": "/persons-with-significant-control/ec7Gmk-4h-RqvkUV_iop7sA3Nkk/notifications"
+        }
+      },
+      "identification": {
+        "legal_form": "Limited By Shares",
+        "legal_authority": "United Kingdom",
+        "country_registered": "United Kingdom",
+        "place_registered": "Companies House",
+        "registration_number": "03772814"
+      },
+      "ceased": false,
+      "kind": "corporate-entity-person-with-significant-control",
+      "address": {
+        "address_line_1": "Malmesbury",
+        "country": "United Kingdom",
+        "locality": "Wiltshire",
+        "postal_code": "SN16 0RP",
+        "premises": "Tetbury Hill"
+      },
+      "natures_of_control": [
+        "ownership-of-shares-75-to-100-percent",
+        "voting-rights-75-to-100-percent",
+        "right-to-appoint-and-remove-directors"
+      ]
+    }
+  ],
+  "start_index": 0,
+  "total_results": 1,
+  "active_count": 1,
+  "ceased_count": 0,
+  "links": {
+    "self": "/company/02627406/persons-with-significant-control"
+  }
+}

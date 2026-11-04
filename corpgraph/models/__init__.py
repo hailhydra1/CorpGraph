@@ -1,4 +1,11 @@
 from corpgraph.models.company import CompanyRef, LookupResult
+from corpgraph.models.ownership import (
+    NodeKind,
+    OwnershipChain,
+    OwnershipEdge,
+    OwnershipNode,
+    StopReason,
+)
 from corpgraph.models.psc import Psc, PscIdentification, PscKind, PscRegister, PscStatement
 from corpgraph.models.snapshot import (
     AccountsInfo,
@@ -25,7 +32,11 @@ __all__ = [
     "InsolvencyDate",
     "InsolvencyPractitioner",
     "LookupResult",
+    "NodeKind",
     "Officer",
+    "OwnershipChain",
+    "OwnershipEdge",
+    "OwnershipNode",
     "PreviousName",
     "Profile",
     "Psc",
@@ -33,4 +44,5 @@ __all__ = [
     "PscKind",
     "PscRegister",
     "PscStatement",
+    "StopReason",
 ]

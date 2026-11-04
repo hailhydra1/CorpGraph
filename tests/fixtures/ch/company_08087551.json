@@ -1,0 +1,62 @@
+{
+  "accounts": {
+    "accounting_reference_date": {
+      "day": "31",
+      "month": "03"
+    },
+    "last_accounts": {
+      "made_up_to": "2026-03-31",
+      "period_end_on": "2026-03-31",
+      "period_start_on": "2025-04-01",
+      "type": "full"
+    },
+    "next_accounts": {
+      "due_on": "2027-12-31",
+      "overdue": false,
+      "period_end_on": "2027-03-31",
+      "period_start_on": "2026-04-01"
+    },
+    "next_due": "2027-12-31",
+    "next_made_up_to": "2027-03-31",
+    "overdue": false
+  },
+  "can_file": true,
+  "company_name": "CORNERSTONE TELECOMMUNICATIONS INFRASTRUCTURE LIMITED",
+  "company_number": "08087551",
+  "company_status": "active",
+  "confirmation_statement": {
+    "last_made_up_to": "2026-05-23",
+    "next_due": "2027-06-06",
+    "next_made_up_to": "2027-05-23",
+    "overdue": false
+  },
+  "date_of_creation": "2012-05-29",
+  "etag": "05fef1fed6926fbc15ef03b3580a2ffb53b75328",
+  "has_been_liquidated": false,
+  "has_charges": false,
+  "has_insolvency_history": false,
+  "jurisdiction": "england-wales",
+  "last_full_members_list_date": "2016-05-29",
+  "links": {
+    "persons_with_significant_control": "/company/08087551/persons-with-significant-control",
+    "persons_with_significant_control_statements": "/company/08087551/persons-with-significant-control-statements",
+    "self": "/company/08087551",
+    "filing_history": "/company/08087551/filing-history",
+    "officers": "/company/08087551/officers"
+  },
+  "registered_office_address": {
+    "address_line_1": "Hive 2, 1530 Arlington Business Park",
+    "address_line_2": "Theale",
+    "country": "England",
+    "locality": "Reading",
+    "postal_code": "RG7 4SA",
+    "region": "Berkshire"
+  },
+  "registered_office_is_in_dispute": false,
+  "sic_codes": [
+    "61900"
+  ],
+  "type": "ltd",
+  "undeliverable_registered_office_address": false,
+  "has_super_secure_pscs": false
+}

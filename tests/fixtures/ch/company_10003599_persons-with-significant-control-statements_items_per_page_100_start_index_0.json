@@ -1,0 +1,21 @@
+{
+  "active_count": 1,
+  "ceased_count": 0,
+  "items": [
+    {
+      "etag": "92e80d4763aaf1cb9fdafcef80d2f4521d306ed4",
+      "kind": "persons-with-significant-control-statement",
+      "links": {
+        "self": "/company/10003599/persons-with-significant-control-statements/MZaWQaxL0CBwA4TQYZmUAH7bJRc"
+      },
+      "notified_on": "2017-02-11",
+      "statement": "no-individual-or-entity-with-signficant-control"
+    }
+  ],
+  "items_per_page": 100,
+  "links": {
+    "self": "/company/10003599/persons-with-significant-control-statements"
+  },
+  "start_index": 0,
+  "total_results": 1
+}

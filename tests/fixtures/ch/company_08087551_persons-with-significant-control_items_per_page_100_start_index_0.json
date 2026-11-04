@@ -1,0 +1,108 @@
+{
+  "items_per_page": 100,
+  "items": [
+    {
+      "etag": "a9d823b800f914431e5472dd5a4c26b5f824cb03",
+      "notified_on": "2021-03-26",
+      "name": "Central Tower Holding Company Bv",
+      "links": {
+        "self": "/company/08087551/persons-with-significant-control/corporate-entity/nKAH8sZEgpQn8rb9MdKGxnkYAJs",
+        "persons_with_significant_control": {
+          "notifications": "/persons-with-significant-control/ZzdRQoKVEsgSAP99oZdXOIN0wUg/notifications"
+        }
+      },
+      "identification": {
+        "legal_form": "Private Limited Liability Company",
+        "legal_authority": "Dutch Civil Code",
+        "country_registered": "Netherlands",
+        "place_registered": "Netherlands Chamber Of Commerce Kvk",
+        "registration_number": "000045572895"
+      },
+      "ceased": false,
+      "kind": "corporate-entity-person-with-significant-control",
+      "address": {
+        "address_line_1": "2909 Lc",
+        "country": "Netherlands",
+        "locality": "Capelle Aan Den Ijssel",
+        "premises": "Rivium Quadrant 175"
+      },
+      "natures_of_control": [
+        "ownership-of-shares-25-to-50-percent",
+        "voting-rights-25-to-50-percent"
+      ]
+    },
+    {
+      "etag": "a99cf8ff454b5f4f7a32049133adc7e0017ce095",
+      "notified_on": "2016-04-06",
+      "ceased_on": "2021-03-26",
+      "name": "Vodafone Mobile Network Limited",
+      "links": {
+        "self": "/company/08087551/persons-with-significant-control/corporate-entity/RMbm2IIveKT3xP6y-8ivgFkRvZo",
+        "persons_with_significant_control": {
+          "notifications": "/persons-with-significant-control/naGmegcFKAXYyefaZyJsUkNznz0/notifications"
+        }
+      },
+      "identification": {
+        "legal_form": "Private Company Limited By Shares",
+        "legal_authority": "England & Wales",
+        "country_registered": "United Kingdom",
+        "place_registered": "N/A",
+        "registration_number": "03961482"
+      },
+      "ceased": true,
+      "kind": "corporate-entity-person-with-significant-control",
+      "address": {
+        "address_line_1": "The Connection",
+        "country": "England",
+        "locality": "Newbury",
+        "postal_code": "RG14 2FN",
+        "premises": "Vodafone House",
+        "region": "Berkshire"
+      },
+      "natures_of_control": [
+        "ownership-of-shares-25-to-50-percent",
+        "voting-rights-25-to-50-percent",
+        "right-to-appoint-and-remove-directors"
+      ]
+    },
+    {
+      "etag": "bfe74ab351a415ef95d22faa253d427288634142",
+      "notified_on": "2016-04-06",
+      "name": "02 Networks Limited",
+      "links": {
+        "self": "/company/08087551/persons-with-significant-control/corporate-entity/5YwsisJXev7cchb8zUEbTrjHSuo",
+        "persons_with_significant_control": {
+          "notifications": "/persons-with-significant-control/y0N-6dnDdo2JYIOkKuenzopN2ZY/notifications"
+        }
+      },
+      "identification": {
+        "legal_form": "Private Company Limited By Shares",
+        "legal_authority": "England & Wales",
+        "country_registered": "United Kingdom",
+        "place_registered": "N/A",
+        "registration_number": "02604351"
+      },
+      "ceased": false,
+      "kind": "corporate-entity-person-with-significant-control",
+      "address": {
+        "address_line_1": "Brook Drive",
+        "country": "England",
+        "locality": "Reading",
+        "postal_code": "RG2 6UU",
+        "premises": "500"
+      },
+      "natures_of_control": [
+        "ownership-of-shares-25-to-50-percent",
+        "voting-rights-25-to-50-percent",
+        "right-to-appoint-and-remove-directors"
+      ]
+    }
+  ],
+  "start_index": 0,
+  "total_results": 3,
+  "active_count": 2,
+  "ceased_count": 1,
+  "links": {
+    "self": "/company/08087551/persons-with-significant-control"
+  }
+}

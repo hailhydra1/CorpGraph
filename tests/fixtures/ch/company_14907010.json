@@ -1,0 +1,64 @@
+{
+  "accounts": {
+    "accounting_reference_date": {
+      "day": "31",
+      "month": "12"
+    },
+    "last_accounts": {
+      "made_up_to": "2025-12-31",
+      "period_end_on": "2025-12-31",
+      "period_start_on": "2025-01-01",
+      "type": "full"
+    },
+    "next_accounts": {
+      "due_on": "2027-09-30",
+      "overdue": false,
+      "period_end_on": "2026-12-31",
+      "period_start_on": "2026-01-01"
+    },
+    "next_due": "2027-09-30",
+    "next_made_up_to": "2026-12-31",
+    "overdue": false
+  },
+  "can_file": true,
+  "company_name": "GRANSTONE HOLDCO LIMITED",
+  "company_number": "14907010",
+  "company_status": "active",
+  "confirmation_statement": {
+    "last_made_up_to": "2026-09-27",
+    "next_due": "2027-10-11",
+    "next_made_up_to": "2027-09-27",
+    "overdue": false
+  },
+  "date_of_creation": "2023-05-31",
+  "etag": "912930937845174c3e9f5f20e4a1766d50c8c438",
+  "has_charges": false,
+  "has_insolvency_history": false,
+  "jurisdiction": "england-wales",
+  "links": {
+    "persons_with_significant_control": "/company/14907010/persons-with-significant-control",
+    "self": "/company/14907010",
+    "filing_history": "/company/14907010/filing-history",
+    "officers": "/company/14907010/officers"
+  },
+  "previous_company_names": [
+    {
+      "ceased_on": "2024-04-09",
+      "effective_from": "2023-05-31",
+      "name": "VMED O2 NETWORKS LIMITED"
+    }
+  ],
+  "registered_office_address": {
+    "address_line_1": "500 Brook Drive",
+    "country": "United Kingdom",
+    "locality": "Reading",
+    "postal_code": "RG2 6UU"
+  },
+  "registered_office_is_in_dispute": false,
+  "sic_codes": [
+    "99999"
+  ],
+  "type": "ltd",
+  "undeliverable_registered_office_address": false,
+  "has_super_secure_pscs": false
+}

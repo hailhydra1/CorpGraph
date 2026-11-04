@@ -1,0 +1,56 @@
+{
+  "items_per_page": 100,
+  "items": [
+    {
+      "kind": "individual-person-with-significant-control",
+      "ceased": false,
+      "country_of_residence": "United Kingdom",
+      "nationality": "British",
+      "natures_of_control": [
+        "ownership-of-shares-75-to-100-percent",
+        "voting-rights-75-to-100-percent",
+        "right-to-appoint-and-remove-directors"
+      ],
+      "notified_on": "2019-05-09",
+      "name": "Individual PSC (pseudonymised)"
+    },
+    {
+      "etag": "ca46e4b7fecfb7a6400e1aa62f310d34015cd370",
+      "notified_on": "2016-06-30",
+      "ceased_on": "2019-05-09",
+      "name": "Weybourne Group Limited",
+      "links": {
+        "self": "/company/07086916/persons-with-significant-control/corporate-entity/hPUKVus0B0h1b5I1aaSLbsi_FMQ",
+        "persons_with_significant_control": {
+          "notifications": "/persons-with-significant-control/hGpOEfOMUPf7jyyBomQCnKv0xjY/notifications"
+        }
+      },
+      "identification": {
+        "legal_form": "Limited",
+        "legal_authority": "Companies Act 2006",
+        "country_registered": "Engand And Wales",
+        "place_registered": "Companies House",
+        "registration_number": "08445070"
+      },
+      "ceased": true,
+      "kind": "corporate-entity-person-with-significant-control",
+      "address": {
+        "address_line_1": "Montague Close",
+        "country": "England",
+        "locality": "London",
+        "postal_code": "SE1 9BB",
+        "premises": "Winckworth Sherwood Llp, Minerva House"
+      },
+      "natures_of_control": [
+        "ownership-of-shares-75-to-100-percent"
+      ]
+    }
+  ],
+  "start_index": 0,
+  "total_results": 2,
+  "active_count": 1,
+  "ceased_count": 1,
+  "links": {
+    "self": "/company/07086916/persons-with-significant-control"
+  }
+}
