@@ -23,6 +23,26 @@ class Settings(BaseSettings):
 
     cache_dir: str = ".cache"
 
+    # LLM providers (free tiers: https://console.groq.com/keys, https://aistudio.google.com/apikey).
+    # A provider with no key is skipped, so the chain below degrades to whatever is configured.
+    groq_api_key: SecretStr = SecretStr("")
+    gemini_api_key: SecretStr = SecretStr("")
+    # Alias -> models to try in order, as LiteLLM "provider/model" names. Override with JSON, e.g.
+    # CORPGRAPH_LLM_MODELS='{"fast": ["groq/openai/gpt-oss-20b"], ...}'. Groq has no vision model.
+    llm_models: dict[str, list[str]] = {
+        "fast": ["groq/openai/gpt-oss-20b", "gemini/gemini-3.5-flash"],
+        "smart": ["groq/openai/gpt-oss-120b", "gemini/gemini-3.5-flash"],
+        "vision": ["gemini/gemini-3.5-flash"],
+    }
+    llm_timeout: float = 60.0
+    # Extra tries on the same model after a timeout, dropped connection or 5xx. Rate limits and
+    # every other error go straight to the next model instead.
+    llm_retries: int = 1
+
+    # Optional LangSmith tracing; off unless a key is set.
+    langsmith_api_key: SecretStr = SecretStr("")
+    langsmith_project: str = "corpgraph"
+
 
 @lru_cache
 def get_settings() -> Settings:
