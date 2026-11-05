@@ -16,8 +16,8 @@
 
 ## Status
 
-- **Current phase:** 4
-- **Last completed feature:** 4.2 Document retrieval (next: 4.3 Basic local UI)
+- **Current phase:** 5
+- **Last completed feature:** 4.3 Basic local UI (next: 5.1 LLM module + tracing)
 - **Notes / decisions:** Python 3.11 only (local and Docker). Docker image build not yet verified. Commits are made by the user; Claude only supplies the message in chat.
 
 ---
@@ -130,7 +130,7 @@ corpgraph/
   - *Done when:* tests include a company with 100+ filings.
 - [x] **4.2 Document retrieval.** Fetch document metadata, list the available formats (PDF and/or iXBRL), then download and cache the PDF (or XHTML) permanently.
   - *Done when:* `GET /filings/{transaction_id}/document` streams the PDF, and metadata shows whether iXBRL is available.
-- [ ] **4.3 Basic local UI.** Search → pick a company → snapshot page with tabs for Overview, Officers, Ownership (React Flow chain) and Filings (list with a click-to-view PDF viewer). Local only for now.
+- [x] **4.3 Basic local UI.** Search → pick a company → snapshot page with tabs for Overview, Officers, Ownership (React Flow chain) and Filings (list with a click-to-view PDF viewer). Local only for now.
   - *Done when:* the user can browse 5 companies end to end locally.
 
 ## Phase 5 — Question understanding & routing (USP part 1)
