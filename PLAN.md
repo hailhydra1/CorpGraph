@@ -17,8 +17,8 @@
 ## Status
 
 - **Current phase:** 5
-- **Last completed feature:** 4.3 Basic local UI (next: 5.1 LLM module + tracing)
-- **Notes / decisions:** 5.1 is built and tested but not ticked: its Done-when needs one trace visible in LangSmith, which needs `CORPGRAPH_LANGSMITH_API_KEY`. Python 3.11 only (local and Docker). Docker image build not yet verified. Commits are made by the user; Claude only supplies the message in chat.
+- **Last completed feature:** 5.1 LLM module + tracing (next: 5.2 Question planner)
+- **Notes / decisions:** LangSmith account is in the APAC region (`CORPGRAPH_LANGSMITH_ENDPOINT=https://apac.api.smith.langchain.com`, project `corpgraph`). Python 3.11 only (local and Docker). Docker image build not yet verified. Commits are made by the user; Claude only supplies the message in chat.
 
 ---
 
@@ -135,7 +135,7 @@ corpgraph/
 
 ## Phase 5 — Question understanding & routing (USP part 1)
 
-- [ ] **5.1 LLM module + tracing.** Create `llm.py` on the LiteLLM SDK. It has:
+- [x] **5.1 LLM module + tracing.** Create `llm.py` on the LiteLLM SDK. It has:
   - model aliases from config (e.g. `fast`, `smart`, `vision`),
   - a fallback list (e.g. Groq → Gemini),
   - retries and timeouts,

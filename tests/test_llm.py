@@ -370,3 +370,31 @@ async def test_nothing_is_sent_when_tracing_is_off():
     with tracing_context(enabled=False, client=client):
         await llm.complete("fast", MESSAGES)
     client.create_run.assert_not_called()
+
+
+def test_tracing_settings_reach_the_environment_langsmith_reads(monkeypatch):
+    from corpgraph.tracing import configure_tracing
+
+    for name in (
+        "LANGSMITH_API_KEY",
+        "LANGSMITH_PROJECT",
+        "LANGSMITH_TRACING",
+        "LANGSMITH_ENDPOINT",
+        "LANGSMITH_WORKSPACE_ID",
+    ):
+        monkeypatch.delenv(name, raising=False)
+
+    assert configure_tracing(settings(langsmith_api_key="")) is False  # no key: nothing set
+    import os
+
+    assert "LANGSMITH_API_KEY" not in os.environ
+
+    on = settings(
+        langsmith_api_key="lsv2_pt_x",
+        langsmith_endpoint="https://eu.api.smith.langchain.com",
+        langsmith_workspace_id="ws-1",
+    )
+    assert configure_tracing(on) is True
+    assert os.environ["LANGSMITH_ENDPOINT"] == "https://eu.api.smith.langchain.com"
+    assert os.environ["LANGSMITH_WORKSPACE_ID"] == "ws-1"
+    assert os.environ["LANGSMITH_PROJECT"] == "corpgraph"

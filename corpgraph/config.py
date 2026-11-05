@@ -42,6 +42,10 @@ class Settings(BaseSettings):
     # Optional LangSmith tracing; off unless a key is set.
     langsmith_api_key: SecretStr = SecretStr("")
     langsmith_project: str = "corpgraph"
+    # Empty means LangSmith's US endpoint. EU accounts: https://eu.api.smith.langchain.com
+    langsmith_endpoint: str = ""
+    # Only needed for a key that belongs to an organisation with several workspaces.
+    langsmith_workspace_id: str = ""
 
 
 @lru_cache

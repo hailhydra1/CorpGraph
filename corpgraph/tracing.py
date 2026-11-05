@@ -27,6 +27,10 @@ def configure_tracing(settings: Settings) -> bool:
     os.environ.setdefault("LANGSMITH_API_KEY", key)
     os.environ.setdefault("LANGSMITH_PROJECT", settings.langsmith_project)
     os.environ.setdefault("LANGSMITH_TRACING", "true")
+    if settings.langsmith_endpoint:
+        os.environ.setdefault("LANGSMITH_ENDPOINT", settings.langsmith_endpoint)
+    if settings.langsmith_workspace_id:
+        os.environ.setdefault("LANGSMITH_WORKSPACE_ID", settings.langsmith_workspace_id)
     return os.environ["LANGSMITH_TRACING"].lower() == "true"
 
 
