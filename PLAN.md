@@ -17,7 +17,7 @@
 ## Status
 
 - **Current phase:** 6
-- **Last completed feature:** 5.4 Filing selection (next: 6.1 Page inventory)
+- **Last completed feature:** 6.1 Page inventory (next: 6.2 Page triage strategies)
 - **Notes / decisions:** LangSmith account is in the APAC region (`CORPGRAPH_LANGSMITH_ENDPOINT=https://apac.api.smith.langchain.com`, project `corpgraph`). Python 3.11 only (local and Docker). Docker image build not yet verified. Commits are made by the user; Claude only supplies the message in chat.
 
 ---
@@ -164,7 +164,7 @@ corpgraph/
 
 ## Phase 6 — Smart document processing (USP part 2)
 
-- [ ] **6.1 Page inventory.** For each selected PDF, record per page whether it has a text layer, the page dimensions, and any PDF outline/bookmarks. Detect a contents page in the first ~5 pages.
+- [x] **6.1 Page inventory.** For each selected PDF, record per page whether it has a text layer, the page dimensions, and any PDF outline/bookmarks. Detect a contents page in the first ~5 pages.
   - *Done when:* inventory works on a scanned and a digital fixture.
 - [ ] **6.2 Page triage strategies.** Each returns ranked candidate pages for the planner's intent, behind one interface:
   - (a) **outline / contents index**: use bookmarks or a parsed contents page to jump to sections (e.g. "Notes to the financial statements", "Profit and loss account");

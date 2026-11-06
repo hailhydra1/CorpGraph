@@ -15,6 +15,8 @@ dependencies = [
     "langsmith>=0.14,<0.15",
     "pydantic>=2.7",
     "pydantic-settings>=2.3",
+    "pillow>=11",
+    "pypdfium2>=5,<6",
     "uvicorn>=0.30",
 ]
 
@@ -22,6 +24,7 @@ dependencies = [
 dev = [
     "pytest>=8.2",
     "pytest-asyncio>=0.23",
+    "reportlab>=4",
     "ruff>=0.5",
 ]
 
