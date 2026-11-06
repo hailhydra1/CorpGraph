@@ -5,6 +5,8 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, model_validator
 
+from corpgraph.models.filings import FilingItem
+
 Intent = Literal["ownership", "financial_figure", "officers", "status_event", "address", "other"]
 
 # Figures read from the accounts. "other" is any other figure (dividends, share capital, ...).
@@ -116,3 +118,30 @@ class RouteResult(BaseModel):
     @property
     def answered(self) -> bool:
         return self.route not in ("filings", "refused")
+
+
+class SelectedFiling(BaseModel):
+    """One filing chosen to answer a question, with why."""
+
+    rank: int
+    filing: FilingItem
+    # The date the filing speaks about: accounts' made-up date, an annual return's or confirmation
+    # statement's review date, otherwise the date of the event filed.
+    as_at: date
+    reason: str
+    # From the Document API; None when it could not be asked or has no answer.
+    has_pdf: bool | None = None
+    has_ixbrl: bool | None = None
+
+
+class FilingSelection(BaseModel):
+    """The filings worth reading for one planned question, best first."""
+
+    company_number: str
+    # Companies House filing categories searched, in order of preference.
+    categories: list[str] = []
+    selected: list[SelectedFiling] = []
+    # Things the reader must know: nothing suitable, accounts that cannot hold the figure, ...
+    notes: list[str] = []
+    # True when the language model broke a tie the rules could not.
+    used_llm: bool = False

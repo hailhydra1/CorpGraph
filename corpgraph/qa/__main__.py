@@ -1,11 +1,12 @@
 import argparse
 import asyncio
+import json
 import sys
 
 from corpgraph.ch import CompaniesHouseClient, CompaniesHouseError, NotFoundError
 from corpgraph.config import get_settings
 from corpgraph.llm import LLMError
-from corpgraph.qa import plan_question, route_question
+from corpgraph.qa import llm_tiebreaker, plan_question, route_question, select_filings
 from corpgraph.tracing import configure_tracing
 
 
@@ -16,6 +17,11 @@ async def run(number: str, question: str, as_json: bool) -> int:
         planned = await plan_question(question)
         async with CompaniesHouseClient.from_settings(settings) as client:
             result = await route_question(client, number, planned.data, question=question)
+            selection = None
+            if result.route == "filings":
+                selection = await select_filings(
+                    client, number, planned.data, question=question, tiebreaker=llm_tiebreaker()
+                )
     except (ValueError, LLMError) as exc:
         print(exc, file=sys.stderr)
         return 2
@@ -27,7 +33,15 @@ async def run(number: str, question: str, as_json: bool) -> int:
         return 1
 
     if as_json:
-        print(result.model_dump_json(indent=2))
+        print(
+            json.dumps(
+                {
+                    "route": result.model_dump(mode="json"),
+                    "selection": selection.model_dump(mode="json") if selection else None,
+                },
+                indent=2,
+            )
+        )
         return 0
     print(f"plan:  {planned.data.model_dump_json()}")
     print(f"route: {result.route}")
@@ -39,6 +53,13 @@ async def run(number: str, question: str, as_json: bool) -> int:
         print(f"  - {fact}")
     for caveat in result.caveats:
         print(f"  ! {caveat}")
+    if selection:
+        print(f"\nfilings to read (categories: {', '.join(selection.categories)}):")
+        for s in selection.selected:
+            formats = "iXBRL" if s.has_ixbrl else "PDF" if s.has_pdf else "format unknown"
+            print(f"  {s.rank}. {s.filing.transaction_id} [{formats}] {s.reason}")
+        for note in selection.notes:
+            print(f"  ! {note}")
     return 0
 
 

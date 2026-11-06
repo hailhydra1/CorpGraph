@@ -26,3 +26,11 @@ Per-field errors in run 2: intent 1, period 2, metric 0, ownership_focus 1, answ
 - Each run is a single sample; temperature is not set (Gemini degrades below 1.0), so repeats differ.
 - 40 cases is small: one case is 2.5 percentage points.
 - Cost/latency (run 2): median 1.26 s per question, about 68k tokens for the 40 questions (about 1.7k per question; most of it the prompt). Groq's free tier allows 8,000 tokens per minute, so about 4 questions a minute: this is why the runner waits and retries, and it matters for the demo limits in 10.2. LiteLLM has no price for these models, so no cost figure is recorded.
+
+## 5.4 Filing selection
+
+**Script:** `pytest tests/test_select.py` (offline, recorded filing histories; no model is called).
+**Cases:** 30 labelled questions (`CASES` in the test file) on two real companies: Dyson UK Group (114 filings) and Greene King (accounts only, 52-week years, one amended set). By intent: 16 financial_figure, 9 ownership (3 ultimate parent, 1 immediate parent, 5 shareholders/any owner), 2 address, 2 status_event, 1 officers; 24 on Dyson, 6 on Greene King. The expected filings (form type and the date each speaks about) were read off the raw recorded JSON.
+**Result:** 30/30 select exactly the expected filings in the expected order.
+**Caveat:** the cases were written by the same hand that designed the rules, on two companies, so this shows the rules behave as specified (made-up date matching, pre/post-2016 categories, ties), not how accurate selection is on unseen companies. Filing-selection accuracy on the held-out 8.1 dataset is the number to quote.
+

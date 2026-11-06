@@ -16,8 +16,8 @@
 
 ## Status
 
-- **Current phase:** 5
-- **Last completed feature:** 5.3 API-first router (next: 5.4 Filing selection)
+- **Current phase:** 6
+- **Last completed feature:** 5.4 Filing selection (next: 6.1 Page inventory)
 - **Notes / decisions:** LangSmith account is in the APAC region (`CORPGRAPH_LANGSMITH_ENDPOINT=https://apac.api.smith.langchain.com`, project `corpgraph`). Python 3.11 only (local and Docker). Docker image build not yet verified. Commits are made by the user; Claude only supplies the message in chat.
 
 ---
@@ -155,7 +155,7 @@ corpgraph/
 
   Only fall through to the filing path when needed.
   - *Done when:* tests show each route, and "who were the directors in 2014?" is answered without any document fetch.
-- [ ] **5.4 Filing selection.** A deterministic first pass, with the LLM only for ambiguity:
+- [x] **5.4 Filing selection.** A deterministic first pass, with the LLM only for ambiguity:
   - map intent → filing categories (e.g. financial or pre-2016 ownership → accounts, ownership or shareholders → confirmation statements / annual returns);
   - match the target year on the **made-up date**;
   - prefer iXBRL-available documents for financial figures;
