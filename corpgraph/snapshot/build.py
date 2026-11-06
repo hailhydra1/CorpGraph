@@ -1,4 +1,5 @@
 import asyncio
+from typing import NamedTuple
 
 from corpgraph.ch import CompaniesHouseClient
 from corpgraph.ch.paging import fetch_all, get_or_none
@@ -18,6 +19,44 @@ from corpgraph.models import (
 )
 
 
+class ProfileParts(NamedTuple):
+    """What the company profile endpoint gives, split into the snapshot's pieces."""
+
+    profile: Profile
+    registered_office: Address | None
+    previous_names: list[PreviousName]
+
+
+async def fetch_profile(client: CompaniesHouseClient, number: str) -> ProfileParts:
+    """Profile, registered office and previous names. `number` must already be normalised."""
+    raw = await client.get_json(f"/company/{number}")
+    return ProfileParts(
+        profile=_profile(raw),
+        registered_office=_address(raw.get("registered_office_address")),
+        previous_names=[_previous_name(n) for n in raw.get("previous_company_names", [])],
+    )
+
+
+async def fetch_officers(
+    client: CompaniesHouseClient, number: str
+) -> tuple[list[Officer], int, int]:
+    """Every officer, oldest appointment first, plus the active and resigned totals CH reports."""
+    page, raw = await fetch_all(client, f"/company/{number}/officers", "total_results")
+    officers = sorted(
+        (_officer(o) for o in raw),
+        key=lambda o: (o.appointed_on or o.appointed_before or "9999", o.name),
+    )
+    return officers, page.get("active_count", 0), page.get("resigned_count", 0)
+
+
+async def fetch_insolvency(
+    client: CompaniesHouseClient, number: str
+) -> tuple[list[str], list[InsolvencyCase]]:
+    """Insolvency status and cases; both empty when there is none (Companies House answers 404)."""
+    raw = await get_or_none(client, f"/company/{number}/insolvency") or {}
+    return raw.get("status", []), [_insolvency_case(c) for c in raw.get("cases", [])]
+
+
 async def build_snapshot(client: CompaniesHouseClient, company_number: str) -> CompanySnapshot:
     """Assemble profile, officers, charges and insolvency for one company.
 
@@ -29,31 +68,27 @@ async def build_snapshot(client: CompaniesHouseClient, company_number: str) -> C
     if number is None:
         raise ValueError(f"'{company_number}' is not a valid company number")
 
-    profile_raw = await client.get_json(f"/company/{number}")
+    parts = await fetch_profile(client, number)
     (
-        (officers_page, officers_raw),
+        (officers, active_count, resigned_count),
         (_, charges_raw),
-        insolvency_raw,
+        (insolvency_status, insolvency_cases),
     ) = await asyncio.gather(
-        fetch_all(client, f"/company/{number}/officers", "total_results"),
+        fetch_officers(client, number),
         fetch_all(client, f"/company/{number}/charges", "total_count"),
-        get_or_none(client, f"/company/{number}/insolvency"),
+        fetch_insolvency(client, number),
     )
-    insolvency_raw = insolvency_raw or {}
 
     return CompanySnapshot(
-        profile=_profile(profile_raw),
-        registered_office=_address(profile_raw.get("registered_office_address")),
-        previous_names=[_previous_name(n) for n in profile_raw.get("previous_company_names", [])],
-        officers=sorted(
-            (_officer(o) for o in officers_raw),
-            key=lambda o: (o.appointed_on or o.appointed_before or "9999", o.name),
-        ),
-        officers_active_count=officers_page.get("active_count", 0),
-        officers_resigned_count=officers_page.get("resigned_count", 0),
+        profile=parts.profile,
+        registered_office=parts.registered_office,
+        previous_names=parts.previous_names,
+        officers=officers,
+        officers_active_count=active_count,
+        officers_resigned_count=resigned_count,
         charges=[_charge(c) for c in charges_raw],
-        insolvency_status=insolvency_raw.get("status", []),
-        insolvency_cases=[_insolvency_case(c) for c in insolvency_raw.get("cases", [])],
+        insolvency_status=insolvency_status,
+        insolvency_cases=insolvency_cases,
     )
 
 

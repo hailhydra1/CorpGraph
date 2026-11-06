@@ -8,7 +8,7 @@ def render_chain(chain: OwnershipChain) -> str:
 
     def walk(node: OwnershipNode, prefix: str, edge: OwnershipEdge | None, last: bool) -> None:
         branch = "" if edge is None else ("└─ " if last else "├─ ")
-        label = _label(node)
+        label = node_label(node)
         if edge is not None:
             label = f"{label} — {_control(edge)}"
         if edge is not None and edge.closes_cycle:
@@ -29,7 +29,7 @@ def render_chain(chain: OwnershipChain) -> str:
     return "\n".join(lines)
 
 
-def _label(node: OwnershipNode) -> str:
+def node_label(node: OwnershipNode) -> str:
     name = node.name or "(name withheld)"
     match node.kind:
         case NodeKind.COMPANY:

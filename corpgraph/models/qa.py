@@ -87,3 +87,32 @@ class QuestionPlan(BaseModel):
     def comparable(self) -> dict:
         """Everything except the free-text reason: what 'the same plan' means in tests and evals."""
         return self.model_dump(mode="json", exclude={"unanswerable_reason"})
+
+
+# Where an answer comes from. Everything except "filings" and "refused" is structured Companies
+# House data, with no document fetched.
+Route = Literal[
+    "psc_register", "ownership_chain", "officers", "company_profile", "filings", "refused"
+]
+
+
+class RouteResult(BaseModel):
+    """What the router decided for one planned question.
+
+    `filings` means the structured data cannot answer it and the filing path (5.4 onwards) must;
+    `refused` means no source could, and `reason` says why in words fit for the user.
+    """
+
+    route: Route
+    # A short, deterministic statement of the answer; None for `filings` and `refused`.
+    answer: str | None = None
+    # The evidence behind it, one plain-text line each, for the answer step (7.1) to cite.
+    facts: list[str] = []
+    # Limits the reader must know about, e.g. officers with no exact appointment date.
+    caveats: list[str] = []
+    # Why the question was refused, or why it falls through to the filings.
+    reason: str | None = None
+
+    @property
+    def answered(self) -> bool:
+        return self.route not in ("filings", "refused")

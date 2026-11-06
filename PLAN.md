@@ -17,7 +17,7 @@
 ## Status
 
 - **Current phase:** 5
-- **Last completed feature:** 5.2 Question planner (next: 5.3 API-first router)
+- **Last completed feature:** 5.3 API-first router (next: 5.4 Filing selection)
 - **Notes / decisions:** LangSmith account is in the APAC region (`CORPGRAPH_LANGSMITH_ENDPOINT=https://apac.api.smith.langchain.com`, project `corpgraph`). Python 3.11 only (local and Docker). Docker image build not yet verified. Commits are made by the user; Claude only supplies the message in chat.
 
 ---
@@ -148,7 +148,7 @@ corpgraph/
   - Intents: `ownership`, `financial_figure`, `officers`, `status_event`, `address`, `other`.
   - Also: the target period (year, or an as-of date), the metric (e.g. turnover, profit before tax) and an `answerable_in_principle` flag. For example, a quarterly figure is not answerable from UK filings, so the system explains why.
   - *Done when:* there are 40 planner test questions with expected structured output, and ≥90% are exact matches.
-- [ ] **5.3 API-first router.** Answer straight from structured data when possible, with no PDFs:
+- [x] **5.3 API-first router.** Answer straight from structured data when possible, with no PDFs:
   - current or post-2016 owners from PSCs (with ceased dates),
   - officers at a date from appointment and resignation dates,
   - status, names and addresses from the profile.
