@@ -206,7 +206,9 @@ def render_inventory(inventory: PageInventory) -> str:
     return "\n".join(lines)
 
 
-async def _download(company_number: str, transaction_id: str) -> Path:
+async def download_pdf_with_id(company_number: str, transaction_id: str) -> tuple[Path, str]:
+    """The cached PDF of a filing, downloaded first if needed, and its Document API id (the key
+    the extraction cache uses)."""
     from corpgraph.ch import CompaniesHouseClient
     from corpgraph.config import get_settings
     from corpgraph.filings import DocumentStore, fetch_filing_document
@@ -215,7 +217,12 @@ async def _download(company_number: str, transaction_id: str) -> Path:
     async with CompaniesHouseClient.from_settings(settings) as client:
         found = await fetch_filing_document(client, company_number, transaction_id)
         store = DocumentStore(Path(settings.cache_dir) / "documents")
-        return await store.get(client, found.document, "pdf")
+        path = await store.get(client, found.document, "pdf")
+        return path, found.document.document_id
+
+
+async def download_pdf(company_number: str, transaction_id: str) -> Path:
+    return (await download_pdf_with_id(company_number, transaction_id))[0]
 
 
 def main() -> None:
@@ -233,7 +240,7 @@ def main() -> None:
     ):
         parser.error("give either a PDF path, or both --company and --filing")
     sys.stdout.reconfigure(encoding="utf-8")
-    path = Path(args.pdf) if args.pdf else asyncio.run(_download(args.company, args.filing))
+    path = Path(args.pdf) if args.pdf else asyncio.run(download_pdf(args.company, args.filing))
     try:
         inventory = inventory_pdf(path)
     except pdfium.PdfiumError as exc:

@@ -1,0 +1,47 @@
+{
+  "pdf": ".cache\\documents\\aa77b1ac21665f85dc302225afe452b0f95085db.pdf",
+  "document_id": "sha256:2fab3ff6025329d65f11dccc2386dc726f265cd536a06066d00b8e1b4d4b4b60",
+  "triage_seconds": 426.028,
+  "triage_pages": [
+    6,
+    7,
+    8,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "selective": {
+    "document_id": "sha256:2fab3ff6025329d65f11dccc2386dc726f265cd536a06066d00b8e1b4d4b4b60",
+    "requested": [
+      6,
+      7,
+      8,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "cached_pages": [],
+    "converted_pages": [
+      6,
+      7,
+      8,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "missing_pages": [],
+    "extractor": "docling-2.150.0+ocr=on+tables=on",
+    "seconds": 91.154,
+    "convert_seconds": 90.814,
+    "notes": []
+  },
+  "page_count": 236,
+  "full_seconds": 3868.989,
+  "selective_vs_full": 0.0235
+}

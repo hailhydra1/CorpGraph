@@ -8,6 +8,10 @@ version = "0.1.0"
 description = "Ask questions about a UK company's history, answered from Companies House data and filings."
 requires-python = "==3.11.*"
 dependencies = [
+    # Pinned exactly: layout, table and OCR models decide the extracted text, so an upgrade is a
+    # measured change (the page cache is keyed by this version, see corpgraph/qa/extract.py).
+    # Pulls in torch (CPU wheel on Windows/macOS), transformers and a headless OpenCV.
+    "docling==2.150.0",
     "fastapi>=0.115",
     "httpx>=0.27",
     # Pinned exactly (PLAN.md): upgrade only on purpose, after reading the release notes.
@@ -17,6 +21,9 @@ dependencies = [
     "pydantic-settings>=2.3",
     "pillow>=11",
     "pypdfium2>=5,<6",
+    # Fast OCR for page triage (PLAN.md stack). Pinned exactly: its bundled models decide the text
+    # triage sees, so an upgrade is a measured change. Needs the C++ runtime wheels of onnxruntime.
+    "rapidocr-onnxruntime==1.4.4",
     "uvicorn>=0.30",
 ]
 

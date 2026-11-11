@@ -17,7 +17,7 @@
 ## Status
 
 - **Current phase:** 6
-- **Last completed feature:** 6.1 Page inventory (next: 6.2 Page triage strategies)
+- **Last completed feature:** 6.3 Selective extraction (next: 6.4 iXBRL fast path)
 - **Notes / decisions:** LangSmith account is in the APAC region (`CORPGRAPH_LANGSMITH_ENDPOINT=https://apac.api.smith.langchain.com`, project `corpgraph`). Python 3.11 only (local and Docker). Docker image build not yet verified. Commits are made by the user; Claude only supplies the message in chat.
 
 ---
@@ -166,7 +166,7 @@ corpgraph/
 
 - [x] **6.1 Page inventory.** For each selected PDF, record per page whether it has a text layer, the page dimensions, and any PDF outline/bookmarks. Detect a contents page in the first ~5 pages.
   - *Done when:* inventory works on a scanned and a digital fixture.
-- [ ] **6.2 Page triage strategies.** Each returns ranked candidate pages for the planner's intent, behind one interface:
+- [x] **6.2 Page triage strategies.** Each returns ranked candidate pages for the planner's intent, behind one interface:
   - (a) **outline / contents index**: use bookmarks or a parsed contents page to jump to sections (e.g. "Notes to the financial statements", "Profit and loss account");
   - (b) **text-layer keyword scan** for pages that already have text;
   - (c) **fast OCR keyword scan**: low-resolution OCR of every image page, scored against intent keywords (e.g. "ultimate parent", "controlling party", "turnover", "profit and loss");
@@ -174,7 +174,7 @@ corpgraph/
 
   Strategies chain (a) → (b) → (c), falling back when one finds nothing. Include neighbouring pages, since notes and tables often span pages.
   - *Done when:* each strategy is unit tested, and the chain picks the correct page in 8 of 10 fixture cases.
-- [ ] **6.3 Selective extraction.** Split the selected pages into a sub-PDF and run Docling on it (layout, tables, OCR for image pages). Cache the output per `(document_id, page)` permanently. Use a job queue with progress events, because processing can take time.
+- [x] **6.3 Selective extraction.** Split the selected pages into a sub-PDF and run Docling on it (layout, tables, OCR for image pages). Cache the output per `(document_id, page)` permanently. Use a job queue with progress events, because processing can take time.
   - *Done when:* a 60+ page scanned accounts PDF is processed for a question in a fraction of the time of a full Docling run, with both timings logged.
 - [ ] **6.4 iXBRL fast path.** For financial questions where iXBRL exists, parse the tagged values (e.g. turnover, profit, net assets) with their period contexts and skip OCR entirely.
   - *Done when:* 5 fixture companies return the correct tagged values.

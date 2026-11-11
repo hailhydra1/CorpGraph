@@ -34,3 +34,23 @@ Per-field errors in run 2: intent 1, period 2, metric 0, ownership_focus 1, answ
 **Result:** 30/30 select exactly the expected filings in the expected order.
 **Caveat:** the cases were written by the same hand that designed the rules, on two companies, so this shows the rules behave as specified (made-up date matching, pre/post-2016 categories, ties), not how accurate selection is on unseen companies. Filing-selection accuracy on the held-out 8.1 dataset is the number to quote.
 
+
+## 6.3 Selective extraction vs full Docling run
+
+**Script:** `python -m corpgraph.qa.extract <pdf> --intent financial_figure --metric turnover --no-cache --full` (result: `results/extract-20261111-015930.json`). Docling 2.150.0 with OCR and table structure on, CPU only (Windows, 16 cores), models already loaded before either timing starts, empty page cache.
+**Document:** Tesco PLC annual report 2026, 236-page scanned PDF (no text layer on any page), cached by 4.2.
+
+| Run | Pages read | Time |
+|---|---|---|
+| Page triage (outline, text, fast OCR of 40 pages) | 40 OCR'd | 426.0 s |
+| Docling on the 8 pages triage chose | 8 | 90.8 s (extractor 90.5 s in Docling's own log) |
+| Selective total (triage + extraction) | | 516.8 s |
+| Docling over the whole PDF | 236 | 3,869.0 s (Docling's own log: 3,574.2 s; the rest is the per-page markdown export in our wrapper) |
+
+Extraction alone is 2.3% of the full run; triage plus extraction is 13.4% (about 7.5x faster). Docling costs about 11.4 s per page here (90.8 s / 8). A separate 3-page trial took 39.5 s (13 s per page).
+
+**Caveats (read before quoting):**
+- One document, one question, one run; timings move with load and hardware.
+- Triage OCR is most of the selective cost. The page cache makes a repeat of the same pages free, but the OCR text from triage is not cached on disk yet.
+- **Not a correctness result.** Triage chose pages 6-8 and 16-20, which are the strategic report (KPIs, business model); only pages 7 and 19 mention revenue, and no page read was the group income statement. I did not locate the statement's page, so I cannot say what the right pages were, but the answer to "what was turnover" probably was not extracted. Page recall on real filings is what 8.2/8.3 measure.
+- The comparison reads pages 1:1; the full run's per-page markdown export in our wrapper added about 5 minutes (295 s) on top of Docling's conversion.
