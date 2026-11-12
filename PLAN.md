@@ -16,8 +16,8 @@
 
 ## Status
 
-- **Current phase:** 6
-- **Last completed feature:** 6.3 Selective extraction (next: 6.4 iXBRL fast path)
+- **Current phase:** 6 (complete); next phase 7
+- **Last completed feature:** 6.4 iXBRL fast path (next: 7.1 Answer generation)
 - **Notes / decisions:** LangSmith account is in the APAC region (`CORPGRAPH_LANGSMITH_ENDPOINT=https://apac.api.smith.langchain.com`, project `corpgraph`). Python 3.11 only (local and Docker). Docker image build not yet verified. Commits are made by the user; Claude only supplies the message in chat.
 
 ---
@@ -176,7 +176,7 @@ corpgraph/
   - *Done when:* each strategy is unit tested, and the chain picks the correct page in 8 of 10 fixture cases.
 - [x] **6.3 Selective extraction.** Split the selected pages into a sub-PDF and run Docling on it (layout, tables, OCR for image pages). Cache the output per `(document_id, page)` permanently. Use a job queue with progress events, because processing can take time.
   - *Done when:* a 60+ page scanned accounts PDF is processed for a question in a fraction of the time of a full Docling run, with both timings logged.
-- [ ] **6.4 iXBRL fast path.** For financial questions where iXBRL exists, parse the tagged values (e.g. turnover, profit, net assets) with their period contexts and skip OCR entirely.
+- [x] **6.4 iXBRL fast path.** For financial questions where iXBRL exists, parse the tagged values (e.g. turnover, profit, net assets) with their period contexts and skip OCR entirely.
   - *Done when:* 5 fixture companies return the correct tagged values.
 
 ## Phase 7 — Answers

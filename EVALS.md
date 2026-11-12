@@ -86,3 +86,28 @@ Real OCR on the real scan (CPU, one run each; taken from the CLI output, not sav
 - The no-contents fallback is correct but slow: 633 s for a 236-page report, about 2.6 s per title strip (0.4-1.9 s when measured alone), because OCR text is not cached between runs yet.
 - Employees without a contents page still fails (the note has no title at the top of its page). The header scan does not apply to ownership or status questions (their phrases start ordinary sentences); those are read from the back as before.
 - "Ranked first" misses: profit before tax without a contents page ranks the APM page "Income statement" (219) above the real statement; cash ranks the balance sheet (125) above the cash flow statement (128). The right page is still among the pages sent on.
+
+
+## 6.4 iXBRL fast path
+
+**Check:** `pytest tests/test_ixbrl_fixtures.py` (offline, 58 tests). **Data:** `tests/fixtures/ixbrl/`, the XHTML accounts of 7 real small companies as Companies House serves them (names of directors, secretaries and auditors replaced by `REDACTED`; every number untouched, checked by comparing the parsed facts before and after).
+
+**How the expected values were made:** not from the parser. For six of the seven filings the printed figures were read by eye from the same filing's PDF, rendered to an image (these PDFs have no text layer); the seventh (a dormant company) uses its displayed text. The test file lists each expected value.
+
+| Result | Count |
+|---|---|
+| Tagged values equal to the printed accounts (current and comparative column both checked) | 25 of 25 metric/filing pairs (7 filings; turnover, gross profit, operating profit, profit before tax, profit for the year, net assets, cash, employees) |
+| Figures the filing says are absent, correctly reported as `not_in_filing` and not sent to OCR | 10 of 10 (income statement not delivered under s.444; dormant company) |
+| Tags that are missing or not trustworthy, correctly sent to the PDF path (`not_tagged`) | 9 of 9 |
+
+**What the real filings taught (each is a test):** one filing's tags carry no minus sign where the printed accounts show brackets, so its tagged profit before tax (+16,848), profit (+16,848) and net assets (+137,504) are the opposite sign of the printed loss and net liabilities; the same file tags its employee count in pounds and dates its balance sheet at the start of each year. Reading those tags blindly would have returned three wrong numbers, so the parser records when the page prints a value negative while the tag is positive, and the figures module refuses a metric whose tags fail that check, a unit check (money in a currency, counts not) or a reporting-period check (a value must exist for the period the report covers). Another filing reports in euros, tags a pre-tax loss in a note although the income statement was not delivered, and uses `scale="-2"` for a tax rate; a third has a first period of 8 Aug 2023 to 31 Oct 2024 as its comparative.
+
+**Speed (measured here, best of 5, CPU):** parsing and reading all nine metrics took 1 ms (18 kB file) to 10 ms (168 kB file) on these seven files, with no OCR. For comparison the OCR route took 49 s (contents page readable) to 633 s (no contents page) for one metric on a 236-page scan (see 6.2 tuning), on a different, much larger document: not a like-for-like benchmark, only the order of magnitude of what the fast path skips.
+
+**Live check:** `python -m corpgraph.qa 02201553 "What was the turnover in 2024?"` planned the question, chose three filings, and read £2,826,225 from the 2024 accounts' tags and the same figure from the 2025 accounts' comparative column.
+
+**Caveats (read before quoting):**
+- **Coverage is the main limit.** Of 18 larger companies already in the test fixtures (Dyson, Greene King, Rolls-Royce and others), the latest three accounts of every one were PDF-only; iXBRL was found only for small and micro companies. And among those, most tag only a balance sheet (the income statement is often not filed), so the fast path answers a minority of financial questions. How many is an 8.x measurement over the dataset, not something these seven files show.
+- Seven filings is a small, selected sample (chosen because they tag profit-and-loss concepts or showed an edge case), and the trust checks were written after seeing one of them fail; they catch what was seen, not every way a preparer can mis-tag. The bracket check only sees a bracket right next to the tag, so a bracket opened higher in the markup is missed.
+- Nothing is derived: total assets is not summed (UK balance sheets state total assets *less current liabilities*), and net assets is read only where tagged (three of the seven filings do not tag it, and a fourth tags it with the wrong sign).
+- Three of the seven files print their period as `31.10.25`; the two-digit year is not guessed, so those date tags are listed as problems and the period comes from the numbers' contexts.

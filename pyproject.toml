@@ -16,6 +16,9 @@ dependencies = [
     "httpx>=0.27",
     # Pinned exactly (PLAN.md): upgrade only on purpose, after reading the release notes.
     "litellm==1.108.0",
+    # Reads the iXBRL accounts (corpgraph/filings/ixbrl.py); already pulled in by docling, listed
+    # because the parser imports it directly.
+    "lxml>=5,<7",
     "langsmith>=0.14,<0.15",
     "pydantic>=2.7",
     "pydantic-settings>=2.3",
