@@ -30,14 +30,26 @@ from typing import Protocol
 
 import pypdfium2 as pdfium
 
-from corpgraph.filings.inventory import CONTENTS_SCAN_PAGES, inventory_pdf, parse_contents_page
+from corpgraph.filings.inventory import (
+    CONTENTS_SCAN_PAGES,
+    inventory_pdf,
+    parse_contents_page,
+    parse_scanned_contents,
+)
 from corpgraph.models.inventory import ContentsEntry, ContentsPage, PageInventory
 from corpgraph.models.qa import Period, QuestionPlan
 from corpgraph.models.triage import PageCandidate, StrategyName, StrategyRun, TriageOutcome
-from corpgraph.qa.ocr import OCR_SCALE, OcrEngine, default_engine, render_page
-from corpgraph.qa.targets import TriageTarget, collapse, score_text, target_for
+from corpgraph.qa.ocr import OCR_SCALE, OcrEngine, crop_header, default_engine, render_page
+from corpgraph.qa.targets import TriageTarget, collapse, heading_hit, score_page, target_for
 
 DEFAULT_MAX_OCR_PAGES = 40
+# A scan's contents page is looked for by OCR in the first CONTENTS_SCAN_PAGES pages, and in the
+# first CONTENTS_OCR_PAGES of a long document: annual reports start with a cover and a highlights
+# page, so the contents can be on page 6 (Tesco PLC 2026). Each page costs about 8 s, but a found
+# contents page turns a search of the whole document into one section. A short document is not
+# worth it: reading 8 front pages of a 10-page scan is reading most of it.
+CONTENTS_OCR_PAGES = 8
+LONG_DOCUMENT_PAGES = 30
 # A section this short or shorter is taken as the answer; a longer one only narrows the search.
 SMALL_SECTION = 3
 # A contents line with no end page and nothing after it: assume the section runs this long.
@@ -48,6 +60,11 @@ MAX_OCR_VERIFY = 4
 # A section's heading is looked for in the first lines of its first page.
 HEADING_LINES = 15
 MAX_CANDIDATES = 10
+# A header strip costs about a quarter of a full page of OCR, so this many strips may be read
+# per full page of budget when the pages do not fit in the budget (see OcrStrategy).
+HEADER_STRIPS_PER_PAGE = 6
+# Enough budget left to be worth a header scan instead of just reading the first pages.
+MIN_HEADER_BUDGET = 8
 
 
 class PageReader:
@@ -68,7 +85,9 @@ class PageReader:
         self.engine = engine
         self._scale = scale
         self._text: dict[int, str] = {}
+        self._header: dict[int, str] = {}
         self.ocr_seconds: dict[int, float] = {}
+        self.header_seconds: dict[int, float] = {}
 
     def close(self) -> None:
         self._document.close()
@@ -85,6 +104,21 @@ class PageReader:
 
     def has_text_layer(self, page: int) -> bool:
         return self._inventory.pages[page - 1].has_text_layer
+
+    def header(self, page: int) -> str | None:
+        """The text of the top of an image-only page (its title lines), read by OCR on the cropped
+        strip: cheaper than the whole page. A page already read whole answers from that."""
+        if page in self._text:
+            return self._text[page]
+        if page in self._header:
+            return self._header[page]
+        if self.engine is None:
+            return None
+        started = time.perf_counter()
+        strip = crop_header(render_page(self._document, page, self._scale))
+        self._header[page] = self.engine.read(strip)
+        self.header_seconds[page] = time.perf_counter() - started
+        return self._header[page]
 
     def text(self, page: int) -> str | None:
         """The page's text, or None when it has no text layer and there is no OCR engine."""
@@ -137,10 +171,12 @@ class TriageStrategy(Protocol):
 def _timed(ctx: TriageContext, name: StrategyName, body) -> StrategyRun:  # type: ignore[no-untyped-def]
     started = time.perf_counter()
     before = set(ctx.reader.ocr_seconds)
+    headers_before = len(ctx.reader.header_seconds)
     run = StrategyRun(strategy=name)
     body(run)
     run.seconds = round(time.perf_counter() - started, 3)
     run.pages_ocrd = sorted(set(ctx.reader.ocr_seconds) - before)
+    run.headers_read = len(ctx.reader.header_seconds) - headers_before
     run.scope = None if ctx.scope is None else sorted(ctx.scope)
     run.candidates = run.candidates[:MAX_CANDIDATES]
     return run
@@ -274,13 +310,20 @@ class OutlineStrategy:
         """A scan has no text for the inventory to find a contents page in, so read the first
         pages by OCR until one parses. Costs a few pages of OCR, and pays off by turning a
         whole-document search into a section."""
-        front = [
-            p.number for p in ctx.inventory.pages[:CONTENTS_SCAN_PAGES] if not p.has_text_layer
-        ]
+        window = (
+            CONTENTS_OCR_PAGES
+            if ctx.inventory.page_count >= LONG_DOCUMENT_PAGES
+            else CONTENTS_SCAN_PAGES
+        )
+        front = [p.number for p in ctx.inventory.pages[:window] if not p.has_text_layer]
         if not front or not ctx.reader.can_ocr:
             return None
+        titles = (*ctx.target.titles, *ctx.target.generic_titles)
         for number in front:
-            parsed = parse_contents_page(number, ctx.reader.text(number) or "")
+            text = ctx.reader.text(number) or ""
+            parsed = parse_contents_page(number, text) or parse_scanned_contents(
+                number, text, titles
+            )
             if parsed:
                 return parsed
         run.notes.append(
@@ -340,8 +383,16 @@ class TextLayerStrategy:
 
 class OcrStrategy:
     """Low-resolution OCR of image-only pages, scored on the same keywords as (b). Bounded: it
-    reads at most `ctx.max_ocr_pages` pages not read before, from the back of the document for
-    notes-type questions, and stops at the first strong hit (twice the confident score)."""
+    reads at most `ctx.max_ocr_pages` pages not read before.
+
+    When the pages fit in the budget, or for notes-type questions (read from the back), they are
+    read in order and the scan stops at the first strong hit (twice the confident score). When
+    they do not fit, reading the first N pages would only ever see the front of the document
+    (the strategic report, never the statements), so a header scan is used instead: OCR of just
+    the top of each page (about a quarter of the cost of the whole page) finds the pages whose
+    title is one of the target's ("Group income statement"), and only those are read in full and
+    scored. The title is the signal that separates a statement from the notes and the glossary
+    that merely mention it."""
 
     name: StrategyName = "fast_ocr"
     narrows = False
@@ -361,30 +412,68 @@ class OcrStrategy:
             pages = pages[::-1]
         reader = ctx.reader
         budget = ctx.max_ocr_pages
+        unread = sum(1 for p in pages if p not in reader.ocr_seconds)
+        scored: dict[int, PageCandidate] = {}
+        visited: set[int] = set()
         used = 0
-        left_unread = 0
-        stopped_early = False
-        scored: list[PageCandidate] = []
-        for index, page in enumerate(pages):
+
+        def visit(page: int) -> int:
+            """Read and score a page; returns its score."""
+            nonlocal used
             if page not in reader.ocr_seconds:
-                if used >= budget:
-                    left_unread += 1
-                    continue
                 used += 1
-            score, matched = score_text(reader.text(page) or "", ctx.target.keywords)
+            visited.add(page)
+            score, matched = score_page(reader.text(page) or "", ctx.target)
             if score:
-                scored.append(PageCandidate(page=page, score=score, reason=_why(matched)))
-            if score >= 2 * ctx.target.min_score:
-                stopped_early = index < len(pages) - 1
-                left_unread += len(pages) - index - 1 if stopped_early else 0
-                break
-        run.candidates = sorted(scored, key=lambda c: (-c.score, c.page))
-        read = len(pages) - left_unread
-        detail = f"Read {read} of {len(pages)} image pages by OCR"
-        if stopped_early:
-            detail += " (stopped at the first strong hit)"
-        elif left_unread:
-            detail += f" (page budget of {budget} reached)"
+                scored[page] = PageCandidate(page=page, score=score, reason=_why(matched))
+            return score
+
+        strong = 2 * ctx.target.min_score
+        stopped_early = False
+        detail = ""
+        header_scan = (
+            ctx.target.use_headings
+            and not ctx.target.scan_from_back
+            and unread > budget
+            and budget >= MIN_HEADER_BUDGET
+        )
+        if not header_scan:
+            for index, page in enumerate(pages):
+                if page not in reader.ocr_seconds and used >= budget:
+                    continue
+                if visit(page) >= strong:
+                    stopped_early = index < len(pages) - 1
+                    break
+            left_unread = len(pages) - len(visited)
+            detail = f"Read {len(visited)} of {len(pages)} image pages by OCR"
+            if stopped_early:
+                detail += " (stopped at the first strong hit)"
+            elif left_unread:
+                detail += f" (page budget of {budget} reached)"
+        else:
+            # The pages do not fit in the budget. Read the title strip of (nearly) every page,
+            # then read in full only the pages whose title is one of the target's.
+            strips = budget * HEADER_STRIPS_PER_PAGE
+            thinned = pages
+            if len(pages) > strips:
+                step = len(pages) / strips
+                thinned = [pages[int(i * step)] for i in range(strips)]
+            titled = [p for p in thinned if heading_hit(reader.header(p) or "", ctx.target.titles)]
+            for page in titled[:budget]:
+                visit(page)
+            detail = (
+                f"Read the title strip of {len(thinned)} of {len(pages)} image pages; "
+                f"{len(titled)} have a title for this question"
+            )
+            if len(titled) > budget:
+                detail += f", the first {budget} were read in full"
+            if not titled:
+                detail += ", so the first pages were read in full instead"
+                for page in pages:
+                    if used >= budget:
+                        break
+                    visit(page)
+        run.candidates = sorted(scored.values(), key=lambda c: (-c.score, c.page))
         _judge(ctx, run, detail + ".")
 
 
@@ -395,7 +484,7 @@ def _why(matched: list[str]) -> str:
 def _scored(ctx: TriageContext, pages: list[int]) -> list[PageCandidate]:
     found = []
     for page in pages:
-        score, matched = score_text(ctx.reader.text(page) or "", ctx.target.keywords)
+        score, matched = score_page(ctx.reader.text(page) or "", ctx.target)
         if score:
             found.append(PageCandidate(page=page, score=score, reason=_why(matched)))
     return sorted(found, key=lambda c: (-c.score, c.page))
@@ -461,7 +550,10 @@ def triage_pdf(
             top = [c.page for c in chosen.candidates[:top_pages]]
             outcome.pages = with_neighbours(top, inventory.page_count, neighbours)
         outcome.ocr_pages = sorted(reader.ocr_seconds)
-        outcome.ocr_seconds = round(sum(reader.ocr_seconds.values()), 3)
+        outcome.ocr_seconds = round(
+            sum(reader.ocr_seconds.values()) + sum(reader.header_seconds.values()), 3
+        )
+        outcome.header_pages = sorted(reader.header_seconds)
     outcome.seconds = round(time.perf_counter() - started, 3)
     return outcome
 
@@ -526,12 +618,14 @@ def render_outcome(outcome: TriageOutcome) -> str:
         flag = "confident" if run.confident else "not confident"
         scope = f", within {len(run.scope)} pages" if run.scope is not None else ""
         ocr = f", OCR'd {len(run.pages_ocrd)} pages" if run.pages_ocrd else ""
+        if run.headers_read:
+            ocr += f" + {run.headers_read} title strips"
         lines.append(f"[{run.strategy}] {flag}{scope}{ocr}, {run.seconds:g}s")
         lines.extend(f"    {note}" for note in run.notes)
     lines.extend(f"Note: {note}" for note in outcome.notes)
     lines.append(
         f"Total {outcome.seconds:g}s, of which OCR {outcome.ocr_seconds:g}s on "
-        f"{len(outcome.ocr_pages)} pages"
+        f"{len(outcome.ocr_pages)} pages and {len(outcome.header_pages)} title strips"
     )
     return "\n".join(lines)
 

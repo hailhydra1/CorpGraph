@@ -52,5 +52,37 @@ Extraction alone is 2.3% of the full run; triage plus extraction is 13.4% (about
 **Caveats (read before quoting):**
 - One document, one question, one run; timings move with load and hardware.
 - Triage OCR is most of the selective cost. The page cache makes a repeat of the same pages free, but the OCR text from triage is not cached on disk yet.
-- **Not a correctness result.** Triage chose pages 6-8 and 16-20, which are the strategic report (KPIs, business model); only pages 7 and 19 mention revenue, and no page read was the group income statement. I did not locate the statement's page, so I cannot say what the right pages were, but the answer to "what was turnover" probably was not extracted. Page recall on real filings is what 8.2/8.3 measure.
+- **Not a correctness result (fixed afterwards: see "6.2 Page triage tuning" below).** Triage chose pages 6-8 and 16-20, which are the strategic report (KPIs, business model); only pages 7 and 19 mention revenue, and no page read was the group income statement. I did not locate the statement's page, so I cannot say what the right pages were, but the answer to "what was turnover" probably was not extracted. Page recall on real filings is what 8.2/8.3 measure.
 - The comparison reads pages 1:1; the full run's per-page markdown export in our wrapper added about 5 minutes (295 s) on top of Docling's conversion.
+
+
+## 6.2 Page triage tuning (after the 6.3 benchmark found the wrong pages)
+
+**Script:** `python -m corpgraph.evals.triage_replay` (needs the two PDFs in `.cache/documents` and their OCR text in `.cache/ocr`, built once by `--build-ocr-cache`, about 30 minutes; result: `results/triage-20261112-224400.json`). It runs the real triage chain with OCR answered from saved text, on 12 labelled cases: Tesco PLC annual report 2026 (236-page scan) and Fidessa Trading UK Ltd accounts 2024 (39-page scan); 5 financial questions on Tesco (turnover, profit before tax, net assets, total assets, cash) plus employees, and on Fidessa the same minus cash plus ultimate parent. The labels (`corpgraph/evals/triage_cases.jsonl`) are the page that holds the answer, found by reading the OCR text of every page.
+
+**What went wrong in the 6.3 run:** for a turnover question triage chose pages 6-8 and 16-20 (strategic report); the income statement is on page 123. Causes: the contents page is on page 6 and triage looked in the first 5, and it is in two columns, which the strict parser cannot read; a page mentioning "revenue" twice counted as found (min score 3); and OCR read the first 40 pages in order, so it never got near page 123.
+
+**Changes:** contents looked for in the first 8 pages of a scan of 30+ pages, with a tolerant parser for scanned contents pages (looks for the wanted titles and takes the number after them; the section ends at the next larger page number listed, the last entry runs to the end); a page whose first lines are the section's title ("Group income statement") scores +6, for statements, directors' report and company information only; confident needs 6 for a financial figure (was 3); `Profit/(loss) before tax` wording added; employees are scanned from the front of the notes (was from the back); when the pages do not fit the OCR budget, a header scan (OCR of the top 35% of each page) finds the titled pages and only those are read in full.
+
+| Chain | Answer page among the pages sent to extraction | Answer page ranked first |
+|---|---|---|
+| Full chain (contents page readable) | **12/12** | 11/12 |
+| No contents page (outline removed) | 11/12 | 9/12 |
+
+Before the changes: 0 of the 5 Tesco financial questions found the right page (measured on the no-contents path, which was the only one reachable then, with the old scoring). I did not measure the old code on the Fidessa document, or the old code's employees case.
+
+Real OCR on the real scan (CPU, one run each; taken from the CLI output, not saved in `results`):
+
+| Question | Path | Pages chosen | Time |
+|---|---|---|---|
+| turnover, before | 45 pages of OCR from the front | 6-8, 16-20 (wrong) | 426 s |
+| turnover, after | contents page (page 6), 9 pages of OCR | 122, 123, 124 (right) | 48.8 s |
+| net assets, after | contents page, 9 pages of OCR | 124-126, 201-203 (includes the parent company's balance sheet) | 39.7 s |
+| turnover, no contents page | title strips of all 236 pages + 3 full pages | 122-125 (123 ranked first, score 16) | 633 s |
+
+**Caveats (read before quoting):**
+- Two documents and 12 cases, tuned on the same cases that score them, so 12/12 shows the changes fix what was seen, not how they generalise; the 8.1 dataset is the held-out measure. Labels were made by reading OCR text. Both are public annual reports (one very large, one mid-sized); no micro-entity small-company accounts were tested.
+- The replay answers a title strip with the first 5 lines of the saved page text. On two real pages the strip did read the running header and the title in its first lines, and the real no-contents run agreed with the replay (page 123 first), but strips on other layouts may read less.
+- The no-contents fallback is correct but slow: 633 s for a 236-page report, about 2.6 s per title strip (0.4-1.9 s when measured alone), because OCR text is not cached between runs yet.
+- Employees without a contents page still fails (the note has no title at the top of its page). The header scan does not apply to ownership or status questions (their phrases start ordinary sentences); those are read from the back as before.
+- "Ranked first" misses: profit before tax without a contents page ranks the APM page "Income statement" (219) above the real statement; cash ranks the balance sheet (125) above the cash flow statement (128). The right page is still among the pages sent on.

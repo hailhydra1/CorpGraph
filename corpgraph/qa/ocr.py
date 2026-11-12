@@ -21,6 +21,11 @@ import pypdfium2 as pdfium
 from PIL import Image
 
 OCR_SCALE = 1.5
+# The page title is read from the top of the page only. Measured on a real scan (CPU): reading the
+# top 35% takes about 0.4-1.9 s against 4.7-12.6 s for the whole page, and is enough to read a
+# statement's title ("Group income statement"). The top 25% returned no text at all (the detector
+# does not cope with a crop that wide and short), so do not shrink this without re-measuring.
+HEADER_FRACTION = 0.35
 
 
 class OcrEngine(Protocol):
@@ -36,6 +41,11 @@ def render_page(document: pdfium.PdfDocument, page: int, scale: float = OCR_SCAL
         return pdf_page.render(scale=scale).to_pil().convert("RGB")
     finally:
         pdf_page.close()
+
+
+def crop_header(image: Image.Image) -> Image.Image:
+    """The top HEADER_FRACTION of a page image, where its title is."""
+    return image.crop((0, 0, image.width, max(1, int(image.height * HEADER_FRACTION))))
 
 
 def lines_from_boxes(items: Sequence[Sequence[Any]]) -> str:

@@ -32,6 +32,8 @@ class StrategyRun(BaseModel):
     scope: list[int] | None = None
     # Pages read by OCR during this run (a page already read earlier is not read twice).
     pages_ocrd: list[int] = Field(default_factory=list)
+    # Title strips (the top of a page) read by OCR during this run; cheaper than a whole page.
+    headers_read: int = 0
     seconds: float = 0.0
     notes: list[str] = Field(default_factory=list)
 
@@ -46,6 +48,8 @@ class TriageOutcome(BaseModel):
     pages: list[int] = Field(default_factory=list)
     runs: list[StrategyRun] = Field(default_factory=list)
     ocr_pages: list[int] = Field(default_factory=list)
+    # Pages whose title strip was read (not the whole page).
+    header_pages: list[int] = Field(default_factory=list)
     ocr_seconds: float = 0.0
     seconds: float = 0.0
     notes: list[str] = Field(default_factory=list)

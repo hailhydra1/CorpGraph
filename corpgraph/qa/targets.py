@@ -32,6 +32,10 @@ class TriageTarget:
     generic_titles: tuple[str, ...]
     keywords: tuple[tuple[str, int], ...]
     min_score: int = 3
+    # True when the section has a real title that opens its page (a statement, the directors'
+    # report), so a page that starts with the title is that section. Not for ownership or events:
+    # their phrases ("parent company", "dormant") start ordinary sentences as well.
+    use_headings: bool = False
     # True for what accounts put in the notes at the back (ultimate parent, employee numbers):
     # an OCR scan then reads from the last page backwards. A heuristic, tested in 8.3.
     scan_from_back: bool = False
@@ -42,6 +46,7 @@ _NOTES = (
     "notes to the accounts",
     "notes forming part of the financial statements",
     "notes to the consolidated financial statements",
+    "notes to the group financial statements",
 )
 _PROFIT_AND_LOSS = (
     "profit and loss account",
@@ -89,6 +94,8 @@ _FINANCIAL: dict[str, tuple[tuple[str, ...], tuple[tuple[str, int], ...], bool]]
         (
             ("profit before tax", 3),
             ("profit before taxation", 3),
+            ("profit/(loss) before tax", 3),
+            ("profit/(loss) before taxation", 3),
             ("loss before tax", 3),
             ("loss before taxation", 3),
             ("profit on ordinary activities before tax", 3),
@@ -101,6 +108,7 @@ _FINANCIAL: dict[str, tuple[tuple[str, ...], tuple[tuple[str, int], ...], bool]]
         _PROFIT_AND_LOSS,
         (
             ("profit for the year", 3),
+            ("profit/(loss) for the year", 3),
             ("profit for the financial year", 3),
             ("loss for the year", 3),
             ("loss for the financial year", 3),
@@ -151,7 +159,9 @@ _FINANCIAL: dict[str, tuple[tuple[str, ...], tuple[tuple[str, int], ...], bool]]
             ("staff costs", 2),
             ("employees", 1),
         ),
-        True,
+        # From the front: the staff costs note comes early in the notes (the 10th-11th notes
+        # page in both real filings checked), unlike related parties, which come last.
+        False,
     ),
     "other": ((), (("notes to the financial statements", 1),), False),
 }
@@ -177,6 +187,9 @@ _OWNERSHIP_KEYWORDS = (
 )
 
 
+FINANCIAL_MIN_SCORE = 6
+
+
 def target_for(plan: QuestionPlan) -> TriageTarget | None:
     """What to look for to answer `plan` from the accounts, or None when accounts cannot help
     (the plan is not answerable, or the question is of the kind the filings do not cover)."""
@@ -189,6 +202,10 @@ def target_for(plan: QuestionPlan) -> TriageTarget | None:
             titles=titles,
             generic_titles=_NOTES,
             keywords=keywords,
+            # A statement page has its heading (6) plus several statement lines; a paragraph in
+            # the strategic report that mentions "revenue" twice scores 4-5 and must not count.
+            min_score=FINANCIAL_MIN_SCORE,
+            use_headings=True,
             scan_from_back=from_back,
         )
     if plan.intent == "ownership":
@@ -219,6 +236,7 @@ def target_for(plan: QuestionPlan) -> TriageTarget | None:
                 ("the directors", 1),
                 ("company secretary", 1),
             ),
+            use_headings=True,
         )
     if plan.intent == "address":
         return TriageTarget(
@@ -230,6 +248,7 @@ def target_for(plan: QuestionPlan) -> TriageTarget | None:
                 ("company information", 1),
                 ("registered number", 1),
             ),
+            use_headings=True,
         )
     if plan.intent == "status_event":
         return TriageTarget(
@@ -246,6 +265,48 @@ def target_for(plan: QuestionPlan) -> TriageTarget | None:
             ),
         )
     return None
+
+
+# A page that opens with the section's own title is that section; a page that merely mentions
+# the title (a note about tax, a glossary, the strategic report) is not. Measured on two real
+# scanned filings: keyword counts alone ranked the true income statement 28th of 236 for
+# "profit before tax"; adding this ranked it 4th (see EVALS.md 6.2 tuning).
+HEADING_LINES = 4
+# The title may start this many characters into the line ("Group ", "Consolidated ", "21. ") ...
+HEADING_LEAD = 12
+# ... and the line may run on this many characters past it ("/(loss)", "continued").
+HEADING_TAIL = 25
+HEADING_WEIGHT = 6
+
+
+def heading_hit(text: str, titles: tuple[str, ...]) -> str | None:
+    """The title that one of the first lines of `text` is a heading for, or None.
+
+    A heading is a short line (the title plus at most HEADING_TAIL more characters) in which the
+    title starts within HEADING_LEAD characters of the start. Lines with no letters (a printed
+    page number) are not counted, and nothing is compared with spaces or punctuation.
+    """
+    lines = [
+        c for line in text.splitlines() if len(c := collapse(line)) >= 3 and re.search("[a-z]", c)
+    ]
+    wanted = [(title, collapse(title)) for title in titles]
+    for line in lines[:HEADING_LINES]:
+        for title, collapsed in wanted:
+            at = line.find(collapsed)
+            if 0 <= at <= HEADING_LEAD and len(line) <= at + len(collapsed) + HEADING_TAIL:
+                return title
+    return None
+
+
+def score_page(text: str, target: TriageTarget) -> tuple[int, list[str]]:
+    """How strongly a page is about `target`: keyword matches, plus HEADING_WEIGHT when the page
+    opens with one of the target's section titles. Returns the score and what matched."""
+    score, matched = score_text(text, target.keywords)
+    title = heading_hit(text, target.titles) if target.use_headings else None
+    if title:
+        score += HEADING_WEIGHT
+        matched = [f"heading '{title}'", *matched]
+    return score, matched
 
 
 def score_text(

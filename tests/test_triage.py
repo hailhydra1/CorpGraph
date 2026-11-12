@@ -15,7 +15,7 @@ from pdf_builders import build_pdf
 
 from corpgraph.filings.inventory import inventory_pdf
 from corpgraph.models.qa import Period, QuestionPlan
-from corpgraph.qa.ocr import lines_from_boxes, render_page
+from corpgraph.qa.ocr import crop_header, lines_from_boxes, render_page
 from corpgraph.qa.targets import collapse, score_text, target_for
 from corpgraph.qa.triage import (
     OcrStrategy,
@@ -75,21 +75,33 @@ EMPLOYEE_NOTE = [
 
 
 class FakeOcr:
-    """Reads a scanned page by recognising its bitmap. Fails loudly on a page it was not given."""
+    """Reads a scanned page by recognising its bitmap. Fails loudly on a page it was not given.
+
+    A title strip (the cropped top of the page) is recognised the same way and reads the first
+    three lines of the page, which is what the real strip returns: the running header and the
+    page's title. Strips are counted in `strip_reads`, whole pages in `reads`."""
 
     def __init__(self, path, texts: dict[int, list[str]]) -> None:
         document = pdfium.PdfDocument(str(path))
         try:
-            self._by_image = {
-                render_page(document, n).tobytes(): "\n".join(lines) for n, lines in texts.items()
-            }
+            self._by_image = {}
+            self._strips = {}
+            for n, lines in texts.items():
+                image = render_page(document, n)
+                self._by_image[image.tobytes()] = "\n".join(lines)
+                self._strips[crop_header(image).tobytes()] = "\n".join(lines[:3])
         finally:
             document.close()
         self.reads = 0
+        self.strip_reads = 0
 
     def read(self, image) -> str:
+        key = image.tobytes()
+        if key in self._strips:
+            self.strip_reads += 1
+            return self._strips[key]
         self.reads += 1
-        return self._by_image[image.tobytes()]
+        return self._by_image[key]
 
 
 def make(tmp_path, pages, *, scan=(), outline=None, name="doc.pdf"):
@@ -144,7 +156,10 @@ def test_every_answerable_intent_has_a_target_and_the_rest_do_not():
 
 
 def test_targets_reflect_the_question():
-    assert OWNERSHIP.scan_from_back and EMPLOYEES.scan_from_back and not TURNOVER.scan_from_back
+    # Related parties come last in the notes, the staff costs note early (measured on two real
+    # filings), so only ownership is read from the back.
+    assert OWNERSHIP.scan_from_back and not EMPLOYEES.scan_from_back
+    assert not TURNOVER.scan_from_back
     immediate = target_for(plan("ownership", focus="immediate_parent"))
     assert ("immediate parent", 3) in immediate.keywords
     assert ("immediate parent", 3) not in OWNERSHIP.keywords

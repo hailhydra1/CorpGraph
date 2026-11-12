@@ -122,6 +122,62 @@ def parse_contents_page(page: int, text: str) -> ContentsPage | None:
     return ContentsPage(page=page, entries=entries)
 
 
+# --- contents pages read by OCR ---------------------------------------------------------------
+
+_CONTENTS_WORD = re.compile(r"\bcontents\b", re.IGNORECASE)
+# A word followed by a 1-3 digit number: the shape of a contents line, wherever it sits on a row.
+_LABELLED_NUMBER = re.compile(r"[^\W\d_]\)?\s+(?P<n>\d{1,3})(?=\s|$)")
+MIN_SCANNED_ENTRIES = 6
+# Nothing is listed after the last entry, so its section runs to the end of the document (the
+# caller clamps the end to the page count).
+RUNS_TO_END = 9999
+
+
+def parse_scanned_contents(page: int, text: str, titles: tuple[str, ...]) -> ContentsPage | None:
+    """The entries for `titles` from a contents page that OCR read, or None if it is not one.
+
+    OCR of a multi-column contents page puts one row of the page on one line, so the strict
+    parser above (a bare "Contents" line, one entry per line, page numbers in order) finds
+    nothing: a row reads "Contents 04 Group income statement 121", with the next column's entry
+    joined on the end. So this does not try to read the layout. It accepts a page that says
+    "contents" and has many "word number" fragments, then looks for each wanted title and takes
+    the first number after it on the same row. Spaces inside a title are optional because OCR
+    often drops them. Only the wanted titles come back. A section runs until the next larger
+    page number printed anywhere on the page, which is right whichever column that entry is in
+    (the income statement on 121 ends at 121 because the next entry starts on 122; the notes on
+    127 run to 199 because the next one starts on 200).
+    """
+    if not _CONTENTS_WORD.search(text):
+        return None
+    listed = sorted({int(m.group("n")) for m in _LABELLED_NUMBER.finditer(text)})
+    if len(listed) < MIN_SCANNED_ENTRIES:
+        return None
+    entries: list[ContentsEntry] = []
+    seen: set[tuple[str, int]] = set()
+    for title in titles:
+        spaced = r"\s*".join(re.escape(ch) for ch in title if not ch.isspace())
+        pattern = re.compile(
+            rf"(?P<title>{spaced})[^\d\n]{{0,25}}?\s(?P<page>\d{{1,3}})(?=\s|$)", re.I
+        )
+        for line in text.splitlines():
+            for match in pattern.finditer(line):
+                printed = int(match.group("page"))
+                if printed < 1 or (title, printed) in seen:
+                    continue
+                seen.add((title, printed))
+                later = [n for n in listed if n > printed]
+                entries.append(
+                    ContentsEntry(
+                        title=match.group("title"),
+                        printed_page=printed,
+                        printed_end_page=later[0] - 1 if later else RUNS_TO_END,
+                    )
+                )
+    if not entries:
+        return None
+    return ContentsPage(page=page, entries=sorted(entries, key=lambda e: e.printed_page))
+
+
 def _parse_entries(lines: list[str]) -> list[ContentsEntry]:
     """Entries from the lines under the heading. PDFs differ on whether the page number is on
     the title's line or on the next one, so a number-only line completes the title before it."""
