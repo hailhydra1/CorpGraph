@@ -111,3 +111,38 @@ Real OCR on the real scan (CPU, one run each; taken from the CLI output, not sav
 - Seven filings is a small, selected sample (chosen because they tag profit-and-loss concepts or showed an edge case), and the trust checks were written after seeing one of them fail; they catch what was seen, not every way a preparer can mis-tag. The bracket check only sees a bracket right next to the tag, so a bracket opened higher in the markup is missed.
 - Nothing is derived: total assets is not summed (UK balance sheets state total assets *less current liabilities*), and net assets is read only where tagged (three of the seven filings do not tag it, and a fourth tags it with the wrong sign).
 - Three of the seven files print their period as `31.10.25`; the two-digit year is not guessed, so those date tags are listed as problems and the period comes from the numbers' contexts.
+
+
+## 7.1 Answer generation (end to end)
+
+**Check:** `python -m corpgraph.evals.answers` (live: Companies House, models, OCR, Docling; writes `results/answers-<ts>.json`). **Data:** `corpgraph/evals/answer_cases.jsonl`, 12 questions on 9 companies. Expected answers were read off the filings (the iXBRL ones in 6.4 from the PDF page images, the scans from the OCR'd page by eye), not off the pipeline. A case passes only if all of these hold: the verdict (`status`) and the source (`method`) are the expected ones, every expected string is in the answer, and there is a **verified** citation of the right filing (by the date its accounts are made up to) and, for a scan, of the right PDF page. A right number on the wrong page fails.
+
+| Run | Result |
+|---|---|
+| First run (2026-11-13) | 5 of 12 |
+| Final run (2026-11-20, `results/answers-20261120-012444.json`) | **12 of 12** |
+
+Final run by path: 4 figures read from iXBRL tags (1-2 s each, no OCR), 1 "not delivered" answer from the filing's own s.444 statement, 1 register answer (officers on a date, no filing opened), 1 refusal (quarterly), and 5 from scanned PDFs: Cyberteq profit before tax p4, Fidessa turnover p12, Fidessa average employees p26, Fidessa ultimate parent p39, Tesco turnover p123 (a 236-page scan). Each page citation carries a quote that code found on the page.
+
+| Scanned-PDF question | Total | Triage | Answer step |
+|---|---|---|---|
+| Tesco turnover (236 pages, contents page found) | 43.5 s | 40.4 s | 1.2 s |
+| Fidessa turnover (39 pages) | 15.7 s | 14.4 s | 0.6 s |
+| Fidessa ultimate parent | 14.6 s | 13.3 s | 0.7 s |
+| Fidessa average employees (no contents page) | 168.3 s | 165.7 s | 1.7 s |
+
+**What the first run's failures were (and what fixed them):**
+- *Planner called a started year "the future" (3 of 12).* In November 2026 "turnover in 2025/2026" came back `answerable: false`, from `gpt-oss-20b` about 1 time in 4 (measured over 4 runs); the larger model did it too once. Fix: not another model call, because dates settle it. If the reason says "future"/"not yet" and the period is not after today and the question has no forecast wording ("will", "forecast", "expect", ...), the claim is withdrawn; if no accounts exist yet, filing selection says so. A forecast ("what will turnover be in 2026") and other reasons (quarterly) keep their verdict. 8 unit tests.
+- *Rate limits (5 of 12).* The runner now waits and re-asks when every model is busy; the free Groq tier is 8,000 tokens a minute.
+- *Docling's table padding cut the answer off (Fidessa employees).* The page was read correctly and shown to the model, but Docling pads each table column to its widest cell and repeats merged cells, so the page was 15,000 characters for 1,600 of content, and the 6,000-character cap removed the staff-costs note. `_clean` now collapses whitespace, separator dashes and repeated merged cells (no word or digit changes, so quotes still match); the same page is now 1.6 kB. Found by reading the cached page, not by guessing.
+
+**Planner re-measured** after its prompt changed (one sentence on "the future" and one example): 37 of 40 (92.5%) on the final code; 36 of 40 (90.0%) on the run in between. The misses move between runs and are all in `period` or other fields unrelated to the change, so this is model noise, and the 5.2 caveat stands (prompt tuned on these 40 questions).
+
+**Caveats (read before quoting):**
+- 12 cases, written by the same person who built the pipeline, 5 of them on documents the triage was tuned on (Tesco 2026, Fidessa 2024). 12 of 12 shows the pipeline works end to end on these; it is **not** an accuracy estimate. The held-out measure is the 8.1 dataset.
+- The cases that pass were partly fixed after failing (above), so the first run (5 of 12) is the honest before.
+- Extraction times are not in the table: the Docling output of these pages was already in the on-disk cache from earlier runs (extract step about 0.003 s, Tesco 0.16 s). Cold, Docling on Tesco's 8 pages took about 90 s (6.3). The triage times are real OCR runs, not cached (OCR text is still not cached on disk).
+- Fidessa employees took 168 s because that filing has no readable contents page, so triage OCRs a title strip of each page.
+- Answers on page text come from `gpt-oss-120b` (Groq) and, when that is rate limited, Gemini; the model is recorded per call in the results file. Gemini names are not pinned (see 5.1), so a re-run on a later day may use a different model.
+- One Fidessa citation (an extra table-row quote) was marked unverified because a quote of 6 digits is too short to prove anything; the answer still has a verified citation of the same page and says so in a caveat.
+- Citations to iXBRL tags and registers have no page: they point at the filing, not a place in it.

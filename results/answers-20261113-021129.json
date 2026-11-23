@@ -1,0 +1,517 @@
+{
+  "passed": 5,
+  "total": 12,
+  "cases": [
+    {
+      "id": "abs-turnover-2025",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "method": true,
+        "contains 3,041,079": true,
+        "cites accounts to 2025-12-31": true
+      },
+      "seconds": 2.1,
+      "answer": {
+        "status": "answered",
+        "text": "The turnover for the year ended 31 December 2025 was \u00a33,041,079.",
+        "citations": [
+          {
+            "source_id": "X1",
+            "kind": "ixbrl",
+            "label": "Accounts made up to 31 December 2025 (iXBRL tag TurnoverRevenue)",
+            "transaction_id": "MzUyNDYyMzIwNmFkaXF6a2N4",
+            "document_id": null,
+            "page": null,
+            "quote": "TurnoverRevenue = 3041079 GBP (the year ended 31 December 2025)",
+            "verified": true
+          }
+        ],
+        "facts": [],
+        "caveats": [],
+        "method": "ixbrl",
+        "filings_read": [
+          {
+            "transaction_id": "MzUyNDYyMzIwNmFkaXF6a2N4",
+            "as_at": "2025-12-31",
+            "method": "ixbrl",
+            "pages": [],
+            "note": "Tagged as TurnoverRevenue in the accounts' iXBRL."
+          },
+          {
+            "transaction_id": "MzQ2ODMxMTg3OGFkaXF6a2N4",
+            "as_at": "2024-12-31",
+            "method": "ixbrl",
+            "pages": [],
+            "note": "Tagged as TurnoverRevenue in the accounts' iXBRL."
+          }
+        ],
+        "llm_calls": [
+          {
+            "step": "plan",
+            "alias": "fast",
+            "model": "groq/openai/gpt-oss-20b",
+            "prompt_tokens": 1573,
+            "completion_tokens": 493,
+            "cost_usd": null,
+            "seconds": 1.982
+          }
+        ],
+        "timings": {
+          "plan": 2.108,
+          "route": 0.001,
+          "select": 0.001,
+          "figures": 0.018
+        }
+      },
+      "plan": {
+        "intent": "financial_figure",
+        "period": {
+          "kind": "year",
+          "year": 2025,
+          "end_year": null,
+          "as_of": null
+        },
+        "metric": "turnover",
+        "ownership_focus": null,
+        "answerable_in_principle": true,
+        "unanswerable_reason": null
+      }
+    },
+    {
+      "id": "abs-turnover-2024",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "method": true,
+        "contains 2,826,225": true,
+        "cites accounts to 2024-12-31": true
+      },
+      "seconds": 0.9,
+      "answer": {
+        "status": "answered",
+        "text": "The turnover for the year ended 31 December 2024 was \u00a32,826,225.",
+        "citations": [
+          {
+            "source_id": "X1",
+            "kind": "ixbrl",
+            "label": "Accounts made up to 31 December 2024 (iXBRL tag TurnoverRevenue)",
+            "transaction_id": "MzQ2ODMxMTg3OGFkaXF6a2N4",
+            "document_id": null,
+            "page": null,
+            "quote": "TurnoverRevenue = 2826225 GBP (the year ended 31 December 2024)",
+            "verified": true
+          }
+        ],
+        "facts": [],
+        "caveats": [],
+        "method": "ixbrl",
+        "filings_read": [
+          {
+            "transaction_id": "MzQ2ODMxMTg3OGFkaXF6a2N4",
+            "as_at": "2024-12-31",
+            "method": "ixbrl",
+            "pages": [],
+            "note": "Tagged as TurnoverRevenue in the accounts' iXBRL."
+          },
+          {
+            "transaction_id": "MzUyNDYyMzIwNmFkaXF6a2N4",
+            "as_at": "2025-12-31",
+            "method": "ixbrl",
+            "pages": [],
+            "note": "Tagged as TurnoverRevenue in the accounts' iXBRL."
+          }
+        ],
+        "llm_calls": [
+          {
+            "step": "plan",
+            "alias": "fast",
+            "model": "groq/openai/gpt-oss-20b",
+            "prompt_tokens": 1573,
+            "completion_tokens": 388,
+            "cost_usd": null,
+            "seconds": 0.87
+          }
+        ],
+        "timings": {
+          "plan": 0.872,
+          "route": 0.002,
+          "select": 0.002,
+          "figures": 0.017
+        }
+      },
+      "plan": {
+        "intent": "financial_figure",
+        "period": {
+          "kind": "year",
+          "year": 2024,
+          "end_year": null,
+          "as_of": null
+        },
+        "metric": "turnover",
+        "ownership_focus": null,
+        "answerable_in_principle": true,
+        "unanswerable_reason": null
+      }
+    },
+    {
+      "id": "dadex-net-assets-2025",
+      "passed": false,
+      "checks": {
+        "status": false,
+        "method": false,
+        "contains 1,329,933,421": false,
+        "cites accounts to 2025-08-29": false
+      },
+      "seconds": 0.7,
+      "answer": {
+        "status": "not_answerable",
+        "text": "Future financial figures are not available from UK company filings.",
+        "citations": [],
+        "facts": [],
+        "caveats": [],
+        "method": null,
+        "filings_read": [],
+        "llm_calls": [
+          {
+            "step": "plan",
+            "alias": "fast",
+            "model": "groq/openai/gpt-oss-20b",
+            "prompt_tokens": 1574,
+            "completion_tokens": 284,
+            "cost_usd": null,
+            "seconds": 0.692
+          }
+        ],
+        "timings": {
+          "plan": 0.694
+        }
+      },
+      "plan": {
+        "intent": "financial_figure",
+        "period": {
+          "kind": "year",
+          "year": 2025,
+          "end_year": null,
+          "as_of": null
+        },
+        "metric": "net_assets",
+        "ownership_focus": null,
+        "answerable_in_principle": false,
+        "unanswerable_reason": "Future financial figures are not available from UK company filings."
+      }
+    },
+    {
+      "id": "foodsave-pbt-2026",
+      "passed": false,
+      "checks": {
+        "status": false,
+        "method": false,
+        "contains 17,468": false,
+        "cites accounts to 2026-02-28": false
+      },
+      "seconds": 1.5,
+      "answer": {
+        "status": "not_answerable",
+        "text": "The profit before tax for 2026 is not yet reported because the year has not concluded.",
+        "citations": [],
+        "facts": [],
+        "caveats": [],
+        "method": null,
+        "filings_read": [],
+        "llm_calls": [
+          {
+            "step": "plan",
+            "alias": "fast",
+            "model": "groq/openai/gpt-oss-20b",
+            "prompt_tokens": 1575,
+            "completion_tokens": 846,
+            "cost_usd": null,
+            "seconds": 1.467
+          }
+        ],
+        "timings": {
+          "plan": 1.47
+        }
+      },
+      "plan": {
+        "intent": "financial_figure",
+        "period": {
+          "kind": "year",
+          "year": 2026,
+          "end_year": null,
+          "as_of": null
+        },
+        "metric": "profit_before_tax",
+        "ownership_focus": null,
+        "answerable_in_principle": false,
+        "unanswerable_reason": "The profit before tax for 2026 is not yet reported because the year has not concluded."
+      }
+    },
+    {
+      "id": "bakery-turnover-2025",
+      "error": "LLMError: All models for 'fast' failed. groq/openai/gpt-oss-20b: RateLimitError: litellm.RateLimitError: RateLimitError: GroqException - {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m52hwjmkexbr62v8s3s0yn1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7662, Requested 2281. Please try again in 14.5725s. Ne; gemini/gemini-3.5-flash: ServiceUnavailableError: litellm.ServiceUnavailableError: GeminiException - { \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\", \"status\": \"UNAVAILABLE\" } }; gemini/gemini-3.5-flash: ServiceUnavailableError: litellm.ServiceUnavailableError: GeminiException - { \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\", \"status\": \"UNAVAILABLE\" } }",
+      "passed": false
+    },
+    {
+      "id": "cyberteq-pbt-2025",
+      "error": "LLMError: All models for 'fast' failed. groq/openai/gpt-oss-20b: RateLimitError: litellm.RateLimitError: RateLimitError: GroqException - {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m52hwjmkexbr62v8s3s0yn1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7183, Requested 2140. Please try again in 9.9225s. Nee; gemini/gemini-3.5-flash: ServiceUnavailableError: litellm.ServiceUnavailableError: GeminiException - { \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\", \"status\": \"UNAVAILABLE\" } }; gemini/gemini-3.5-flash: ServiceUnavailableError: litellm.ServiceUnavailableError: GeminiException - { \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\", \"status\": \"UNAVAILABLE\" } }",
+      "passed": false
+    },
+    {
+      "id": "fidessa-turnover-2024",
+      "error": "LLMError: All models for 'fast' failed. groq/openai/gpt-oss-20b: RateLimitError: litellm.RateLimitError: RateLimitError: GroqException - {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m52hwjmkexbr62v8s3s0yn1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6691, Requested 2343. Please try again in 7.755s. Need; gemini/gemini-3.5-flash: ServiceUnavailableError: litellm.ServiceUnavailableError: GeminiException - { \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\", \"status\": \"UNAVAILABLE\" } }; gemini/gemini-3.5-flash: ServiceUnavailableError: litellm.ServiceUnavailableError: GeminiException - { \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\", \"status\": \"UNAVAILABLE\" } }",
+      "passed": false
+    },
+    {
+      "id": "fidessa-employees-2024",
+      "error": "LLMError: All models for 'fast' failed. groq/openai/gpt-oss-20b: RateLimitError: litellm.RateLimitError: RateLimitError: GroqException - {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m52hwjmkexbr62v8s3s0yn1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6084, Requested 2286. Please try again in 2.775s. Need; gemini/gemini-3.5-flash: ServiceUnavailableError: litellm.ServiceUnavailableError: GeminiException - { \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\", \"status\": \"UNAVAILABLE\" } }; gemini/gemini-3.5-flash: RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usag",
+      "passed": false
+    },
+    {
+      "id": "fidessa-parent-2024",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "method": true,
+        "contains Bessel Capital": true,
+        "cites accounts to 2024-12-31 p[39]": true
+      },
+      "seconds": 51.4,
+      "answer": {
+        "status": "answered",
+        "text": "The ultimate parent company in 2024 was Bessel Capital S a r I, a company incorporated in Luxembourg.",
+        "citations": [
+          {
+            "source_id": "S2",
+            "kind": "page",
+            "label": "Amended accounts made up to 31 December 2024, page 39",
+            "transaction_id": "MzQ5MDU3NzkxMmFkaXF6a2N4",
+            "document_id": "dw3wsenUjhtSN3o9BZhPZf4ZB295r30KoID1SG7B-dY",
+            "page": 39,
+            "quote": "The Company's ultimate parent undertaking and controlling party is Bessel Capital S a r I , a Company incorporated in Luxembourg",
+            "verified": true
+          }
+        ],
+        "facts": [],
+        "caveats": [],
+        "method": "pdf",
+        "filings_read": [
+          {
+            "transaction_id": "MzQ5MDU3NzkxMmFkaXF6a2N4",
+            "as_at": "2024-12-31",
+            "method": "pdf",
+            "pages": [
+              38,
+              39
+            ],
+            "note": null
+          }
+        ],
+        "llm_calls": [
+          {
+            "step": "plan",
+            "alias": "fast",
+            "model": "groq/openai/gpt-oss-20b",
+            "prompt_tokens": 1575,
+            "completion_tokens": 323,
+            "cost_usd": null,
+            "seconds": 0.639
+          },
+          {
+            "step": "answer",
+            "alias": "smart",
+            "model": "groq/openai/gpt-oss-120b",
+            "prompt_tokens": 1533,
+            "completion_tokens": 296,
+            "cost_usd": null,
+            "seconds": 0.803
+          }
+        ],
+        "timings": {
+          "plan": 0.641,
+          "route": 0.001,
+          "select": 0.002,
+          "triage": 23.536,
+          "extract": 26.413,
+          "answer": 0.806
+        }
+      },
+      "plan": {
+        "intent": "ownership",
+        "period": {
+          "kind": "year",
+          "year": 2024,
+          "end_year": null,
+          "as_of": null
+        },
+        "metric": null,
+        "ownership_focus": "ultimate_parent",
+        "answerable_in_principle": true,
+        "unanswerable_reason": null
+      }
+    },
+    {
+      "id": "tesco-turnover-2026",
+      "passed": false,
+      "checks": {
+        "status": false,
+        "method": false,
+        "contains 73,712": false,
+        "cites accounts to 2026-02-28 p[123]": false
+      },
+      "seconds": 1.5,
+      "answer": {
+        "status": "not_answerable",
+        "text": "There are no company accounts available for 2026 as it is a future year.",
+        "citations": [],
+        "facts": [],
+        "caveats": [],
+        "method": null,
+        "filings_read": [],
+        "llm_calls": [
+          {
+            "step": "plan",
+            "alias": "fast",
+            "model": "groq/openai/gpt-oss-20b",
+            "prompt_tokens": 1573,
+            "completion_tokens": 820,
+            "cost_usd": null,
+            "seconds": 1.463
+          }
+        ],
+        "timings": {
+          "plan": 1.464
+        }
+      },
+      "plan": {
+        "intent": "financial_figure",
+        "period": {
+          "kind": "year",
+          "year": 2026,
+          "end_year": null,
+          "as_of": null
+        },
+        "metric": "turnover",
+        "ownership_focus": null,
+        "answerable_in_principle": false,
+        "unanswerable_reason": "There are no company accounts available for 2026 as it is a future year."
+      }
+    },
+    {
+      "id": "tesco-officers-2014",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "method": true,
+        "contains 12 officers in office on 2014-03-01": true
+      },
+      "seconds": 1.9,
+      "answer": {
+        "status": "answered",
+        "text": "12 officers in office on 2014-03-01: 11 directors, 1 secretary.",
+        "citations": [
+          {
+            "source_id": "R1",
+            "kind": "register",
+            "label": "Companies House officers register",
+            "transaction_id": null,
+            "document_id": null,
+            "page": null,
+            "quote": null,
+            "verified": true
+          }
+        ],
+        "facts": [
+          "CLARKE, Philip Andrew \u2014 director, appointed 1998-11-16, resigned 2014-09-01",
+          "LLOYD, Jonathan Mark \u2014 secretary, appointed 2006-12-14, resigned 2015-01-12",
+          "TAMMENOMS BAKKER, Jacqueline Anne \u2014 director, appointed 2009-01-01, resigned 2015-02-28",
+          "MCILWEE, Laurence Patrick \u2014 director, appointed 2009-01-27, resigned 2014-04-04",
+          "CESCAU, Patrick Jean Pierre \u2014 director, appointed 2009-02-01, resigned 2015-04-07",
+          "HANNA, Kenneth George \u2014 director, appointed 2009-04-01, resigned 2015-06-26",
+          "BULLOCK, Gareth Richard \u2014 director, appointed 2010-07-02, resigned 2015-03-05",
+          "CHAMBERS, Stuart John \u2014 director, appointed 2010-07-02, resigned 2015-06-26",
+          "BROADBENT, Richard John, Sir \u2014 director, appointed 2011-07-02, resigned 2015-03-01",
+          "OPPENHEIMER, Deanna Watson \u2014 director, appointed 2012-03-01, resigned 2021-06-25",
+          "GARFIELD, Olivia \u2014 director, appointed 2013-04-01, resigned 2015-02-28",
+          "ARMOUR, Mark Henry \u2014 director, appointed 2013-09-02, resigned 2021-06-25"
+        ],
+        "caveats": [],
+        "method": "register",
+        "filings_read": [],
+        "llm_calls": [
+          {
+            "step": "plan",
+            "alias": "fast",
+            "model": "groq/openai/gpt-oss-20b",
+            "prompt_tokens": 1576,
+            "completion_tokens": 287,
+            "cost_usd": null,
+            "seconds": 1.936
+          }
+        ],
+        "timings": {
+          "plan": 1.937,
+          "route": 0.002
+        }
+      },
+      "plan": {
+        "intent": "officers",
+        "period": {
+          "kind": "date",
+          "year": null,
+          "end_year": null,
+          "as_of": "2014-03-01"
+        },
+        "metric": null,
+        "ownership_focus": null,
+        "answerable_in_principle": true,
+        "unanswerable_reason": null
+      }
+    },
+    {
+      "id": "quarterly-turnover",
+      "passed": true,
+      "checks": {
+        "status": true
+      },
+      "seconds": 0.7,
+      "answer": {
+        "status": "not_answerable",
+        "text": "Quarterly turnover figures are not available in UK company accounts, which report annual figures only.",
+        "citations": [],
+        "facts": [],
+        "caveats": [],
+        "method": null,
+        "filings_read": [],
+        "llm_calls": [
+          {
+            "step": "plan",
+            "alias": "fast",
+            "model": "groq/openai/gpt-oss-20b",
+            "prompt_tokens": 1577,
+            "completion_tokens": 248,
+            "cost_usd": null,
+            "seconds": 0.73
+          }
+        ],
+        "timings": {
+          "plan": 0.731
+        }
+      },
+      "plan": {
+        "intent": "financial_figure",
+        "period": {
+          "kind": "year",
+          "year": 2024,
+          "end_year": null,
+          "as_of": null
+        },
+        "metric": "turnover",
+        "ownership_focus": null,
+        "answerable_in_principle": false,
+        "unanswerable_reason": "Quarterly turnover figures are not available in UK company accounts, which report annual figures only."
+      }
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import os
+import threading
 from pathlib import Path
 
 import pypdfium2 as pdfium
@@ -6,6 +7,7 @@ import pytest
 
 from corpgraph.jobs import JobFailedError, JobQueue
 from corpgraph.models.extract import ExtractedPage, ExtractedTable
+from corpgraph.qa.cancel import Cancelled
 from corpgraph.qa.extract import (
     PageStore,
     extract_pages,
@@ -184,6 +186,30 @@ def test_a_chunk_is_cached_as_soon_as_it_is_read(pdf, store):
     retry = extract_pages(pdf, "doc-1", [1, 2, 3, 4], extractor=FakeExtractor(), store=store)
     assert retry.cached_pages == [1, 2]
     assert retry.converted_pages == [3, 4]
+
+
+def test_a_cancelled_extraction_stops_between_chunks_and_keeps_what_it_read(pdf, store):
+    cancel = threading.Event()
+
+    class CancelsAfterFirstChunk(FakeExtractor):
+        def extract(self, pdf_path):
+            pages = super().extract(pdf_path)
+            cancel.set()
+            return pages
+
+    extractor = CancelsAfterFirstChunk()
+    with pytest.raises(Cancelled):
+        extract_pages(
+            pdf,
+            "doc-1",
+            [1, 2, 3, 4, 5, 6],
+            extractor=extractor,
+            store=store,
+            chunk_pages=2,
+            cancel=cancel,
+        )
+    assert len(extractor.calls) == 1  # the second chunk never started
+    assert store.count("doc-1") == 2  # the first stays cached for the next question
 
 
 def test_pages_the_extractor_returns_nothing_for_are_missing_and_not_cached(pdf, store):

@@ -16,8 +16,8 @@
 
 ## Status
 
-- **Current phase:** 6 (complete); next phase 7
-- **Last completed feature:** 6.4 iXBRL fast path (next: 7.1 Answer generation)
+- **Current phase:** 7 (complete); next phase 8
+- **Last completed feature:** 7.2 Q&A API + UI (next: 8.1 Eval dataset)
 - **Notes / decisions:** LangSmith account is in the APAC region (`CORPGRAPH_LANGSMITH_ENDPOINT=https://apac.api.smith.langchain.com`, project `corpgraph`). Python 3.11 only (local and Docker). Docker image build not yet verified. Commits are made by the user; Claude only supplies the message in chat.
 
 ---
@@ -181,9 +181,9 @@ corpgraph/
 
 ## Phase 7 — Answers
 
-- [ ] **7.1 Answer generation.** Pass only the extracted chunks and tables, plus structured data, to the LLM. The answer includes **citations to the filing and page**, which open the PDF viewer at that page. It clearly states when information is not in the filings (e.g. micro-entity accounts with no P&L) instead of guessing.
+- [x] **7.1 Answer generation.** Pass only the extracted chunks and tables, plus structured data, to the LLM. The answer includes **citations to the filing and page**, which open the PDF viewer at that page. It clearly states when information is not in the filings (e.g. micro-entity accounts with no P&L) instead of guessing.
   - *Done when:* 10 questions are answered end to end with correct citations.
-- [ ] **7.2 Q&A API + UI.** `POST /companies/{number}/ask` streams progress events (plan → route → filings chosen → pages chosen → extracting → answer) over SSE. The UI shows each step live, then the answer with clickable citations.
+- [x] **7.2 Q&A API + UI.** `POST /companies/{number}/ask` streams progress events (plan → route → filings chosen → pages chosen → extracting → answer) over SSE. The UI shows each step live, then the answer with clickable citations.
   - *Done when:* a visitor can watch the pipeline work for an example question locally.
 
 ## Phase 8 — Evals

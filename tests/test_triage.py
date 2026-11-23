@@ -7,6 +7,7 @@ rendered pixels and returning the lines the page was drawn from, so what is test
 end runs the real RapidOCR on a scanned page.
 """
 
+import threading
 from dataclasses import dataclass, field
 
 import pypdfium2 as pdfium
@@ -15,6 +16,7 @@ from pdf_builders import build_pdf
 
 from corpgraph.filings.inventory import inventory_pdf
 from corpgraph.models.qa import Period, QuestionPlan
+from corpgraph.qa.cancel import Cancelled
 from corpgraph.qa.ocr import crop_header, lines_from_boxes, render_page
 from corpgraph.qa.targets import collapse, score_text, target_for
 from corpgraph.qa.triage import (
@@ -376,6 +378,42 @@ def test_ocr_stops_at_the_page_budget_and_says_how_much_was_left_unread(tmp_path
     run = OcrStrategy().rank(context(path, OWNERSHIP, engine, max_ocr_pages=4))
     assert engine.reads == 4 and not run.confident
     assert any("budget of 4" in note for note in run.notes)
+
+
+def test_a_cancelled_triage_stops_before_the_next_ocr_page(tmp_path):
+    path, engine = make(tmp_path, [filler(n) for n in range(1, 11)], scan=range(1, 11))
+    cancel = threading.Event()
+
+    class CancelsAfterThreeReads:
+        def read(self, image):
+            text = engine.read(image)
+            if engine.reads == 3:
+                cancel.set()  # the question was cancelled while the third page was being read
+            return text
+
+    inventory = inventory_pdf(path)
+    reader = PageReader(path, inventory, CancelsAfterThreeReads(), cancel=cancel)
+    ctx = TriageContext(inventory, reader, OWNERSHIP)
+    with pytest.raises(Cancelled):
+        OcrStrategy().rank(ctx)
+    assert engine.reads == 3  # the page under way finished; nothing new was started
+
+
+def test_a_cancelled_header_scan_stops_too(tmp_path):
+    path, engine = make(tmp_path, [filler(n) for n in range(1, 4)], scan=range(1, 4))
+    cancel = threading.Event()
+    cancel.set()
+    inventory = inventory_pdf(path)
+    reader = PageReader(path, inventory, engine, cancel=cancel)
+    with pytest.raises(Cancelled):
+        reader.header(1)
+    assert engine.strip_reads == 0
+
+
+def test_triage_without_a_cancel_event_runs_as_before(tmp_path):
+    path, engine = make(tmp_path, [filler(1), OWNERSHIP_NOTE], scan={2})
+    outcome = triage_pdf(path, OWNERSHIP, engine=engine)
+    assert outcome.found
 
 
 def test_a_page_read_once_is_not_read_again(tmp_path):

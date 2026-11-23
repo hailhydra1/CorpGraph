@@ -79,6 +79,12 @@ _PROFIT_AND_LOSS = {
 }
 
 
+def metric_label(metric: str | None) -> str:
+    """The words for a planner metric, e.g. 'profit_before_tax' -> 'profit before tax'."""
+    spec = _SPECS.get(metric or "")
+    return spec.label if spec else "the figure"
+
+
 def _known_taxonomy(uri: str) -> bool:
     """FRC's UK taxonomy ('.../fr/<date>/core') or IFRS ('.../ifrs-full'). A concept with the same
     local name in a company's own extension namespace could mean anything, so it is not used."""

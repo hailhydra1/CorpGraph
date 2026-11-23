@@ -4,9 +4,11 @@ from pathlib import Path
 from typing import Annotated, Literal
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
+from pydantic import BaseModel
 
 from corpgraph import __version__
+from corpgraph.api.sse import stream_answer
 from corpgraph.ch import (
     CompaniesHouseClient,
     CompaniesHouseError,
@@ -23,6 +25,7 @@ from corpgraph.filings import (
     fetch_filing_document,
     fetch_filing_page,
 )
+from corpgraph.llm import LLM, LLMConfigError, get_llm
 from corpgraph.lookup import lookup_company, normalise_company_number
 from corpgraph.models import (
     CompanySnapshot,
@@ -32,6 +35,8 @@ from corpgraph.models import (
     OwnershipChain,
 )
 from corpgraph.ownership import DEFAULT_MAX_DEPTH, build_ownership_chain
+from corpgraph.qa.pipeline import PipelineTools, answer_question, default_tools
+from corpgraph.qa.planner import MAX_QUESTION_CHARS
 from corpgraph.snapshot import build_snapshot
 
 
@@ -73,6 +78,28 @@ def get_document_store(request: Request) -> DocumentStore:
 
 
 Documents = Annotated[DocumentStore, Depends(get_document_store)]
+
+
+def get_pipeline_tools(request: Request, client: ChClient, store: Documents) -> PipelineTools:
+    """Triage and extraction for questions, built once: the OCR and Docling models load on first
+    use and are then shared by every question."""
+    tools = getattr(request.app.state, "pipeline_tools", None)
+    if tools is None:
+        tools = request.app.state.pipeline_tools = default_tools(client, store)
+    return tools
+
+
+Tools = Annotated[PipelineTools, Depends(get_pipeline_tools)]
+
+
+def get_question_llm() -> LLM:
+    try:
+        return get_llm()
+    except LLMConfigError:
+        raise HTTPException(503, "Server has no language model key configured.") from None
+
+
+Llm = Annotated[LLM, Depends(get_question_llm)]
 
 
 @app.exception_handler(CompaniesHouseError)
@@ -219,3 +246,44 @@ async def _filing_document(
         ) from None
     except NoDocumentError as exc:
         raise HTTPException(404, str(exc)) from None
+
+
+class AskRequest(BaseModel):
+    question: str
+
+
+@app.post("/companies/{company_number}/ask")
+async def ask_company(
+    company_number: str,
+    body: AskRequest,
+    client: ChClient,
+    store: Documents,
+    tools: Tools,
+    llm: Llm,
+) -> StreamingResponse:
+    """Answer a question about the company, streaming each step as server-sent events.
+
+    `step` events report the pipeline as it goes (plan, route, select, figures, triage, extract,
+    answer); the last event is `answer` (the Answer with its citations) or `error`. A scanned
+    filing can take minutes, so read the stream, do not wait for one response. A bad number or
+    question is a normal 422 before the stream starts; anything that goes wrong after that
+    arrives as an `error` event, since the status line has already been sent.
+    """
+    number = valid_company_number(company_number)
+    question = " ".join(body.question.split())
+    if not question:
+        raise HTTPException(422, "The question is empty.")
+    if len(question) > MAX_QUESTION_CHARS:
+        raise HTTPException(422, f"The question is longer than {MAX_QUESTION_CHARS} characters.")
+
+    def run(on_event):  # type: ignore[no-untyped-def]
+        return answer_question(
+            client, number, question, store=store, tools=tools, llm=llm, on_event=on_event
+        )
+
+    return StreamingResponse(
+        stream_answer(run),
+        media_type="text/event-stream",
+        # No caching, and tell nginx-style proxies not to hold the events back.
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )

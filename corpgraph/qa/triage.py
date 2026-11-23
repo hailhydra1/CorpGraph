@@ -23,6 +23,7 @@ at most `max_ocr_pages` pages and stops at the first strong hit.
 import argparse
 import asyncio
 import sys
+import threading
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -39,6 +40,7 @@ from corpgraph.filings.inventory import (
 from corpgraph.models.inventory import ContentsEntry, ContentsPage, PageInventory
 from corpgraph.models.qa import Period, QuestionPlan
 from corpgraph.models.triage import PageCandidate, StrategyName, StrategyRun, TriageOutcome
+from corpgraph.qa.cancel import check
 from corpgraph.qa.ocr import OCR_SCALE, OcrEngine, crop_header, default_engine, render_page
 from corpgraph.qa.targets import TriageTarget, collapse, heading_hit, score_page, target_for
 
@@ -79,8 +81,10 @@ class PageReader:
         engine: OcrEngine | None = None,
         *,
         scale: float = OCR_SCALE,
+        cancel: threading.Event | None = None,
     ) -> None:
         self._document = pdfium.PdfDocument(str(path))
+        self._cancel = cancel
         self._inventory = inventory
         self.engine = engine
         self._scale = scale
@@ -114,6 +118,7 @@ class PageReader:
             return self._header[page]
         if self.engine is None:
             return None
+        check(self._cancel)
         started = time.perf_counter()
         strip = crop_header(render_page(self._document, page, self._scale))
         self._header[page] = self.engine.read(strip)
@@ -135,6 +140,7 @@ class PageReader:
             finally:
                 pdf_page.close()
         elif self.engine is not None:
+            check(self._cancel)
             started = time.perf_counter()
             text = self.engine.read(render_page(self._document, page, self._scale))
             self.ocr_seconds[page] = time.perf_counter() - started
@@ -526,11 +532,13 @@ def triage_pdf(
     max_ocr_pages: int = DEFAULT_MAX_OCR_PAGES,
     top_pages: int = 3,
     neighbours: int = 1,
+    cancel: threading.Event | None = None,
 ) -> TriageOutcome:
     """The pages of the PDF at `path` to extract for `target`.
 
     `engine` is the OCR engine (the shared RapidOCR one if not given); `use_ocr=False` forbids
     OCR altogether. `strategies` replaces the chain, e.g. a single one for the 8.3 ablation.
+    Setting `cancel` stops it before the next OCR'd page (raises `Cancelled`).
     """
     started = time.perf_counter()
     inventory = inventory or inventory_pdf(path)
@@ -539,7 +547,7 @@ def triage_pdf(
     if not use_ocr:
         engine = None
     outcome = TriageOutcome()
-    with PageReader(path, inventory, engine) as reader:
+    with PageReader(path, inventory, engine, cancel=cancel) as reader:
         ctx = TriageContext(inventory, reader, target, max_ocr_pages=max_ocr_pages)
         if use_ocr and engine is None and inventory.image_only_pages:
             outcome.notes.append("OCR is not installed, so image-only pages cannot be read.")

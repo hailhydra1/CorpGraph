@@ -194,3 +194,52 @@ export interface FilingDocument {
   filing: FilingItem;
   document: DocumentInfo;
 }
+
+// --- questions (7.2) -------------------------------------------------------------------------
+
+export type PipelineStep =
+  | "plan"
+  | "route"
+  | "select"
+  | "figures"
+  | "triage"
+  | "extract"
+  | "answer"
+  | "done";
+
+/** One progress event of the Q&A pipeline, as streamed by POST /companies/{n}/ask. */
+export interface PipelineEvent {
+  step: PipelineStep;
+  message: string;
+  data: Record<string, unknown>;
+}
+
+export type AnswerStatus =
+  | "answered"
+  | "not_in_filing"
+  | "not_found"
+  | "unverified"
+  | "not_answerable"
+  | "refused";
+
+export interface Citation {
+  source_id: string;
+  kind: "register" | "ixbrl" | "page";
+  label: string;
+  transaction_id: string | null;
+  document_id: string | null;
+  /** A position in the PDF (what the viewer counts), not the number printed on the page. */
+  page: number | null;
+  quote: string | null;
+  verified: boolean;
+}
+
+export interface Answer {
+  status: AnswerStatus;
+  text: string;
+  citations: Citation[];
+  facts: string[];
+  caveats: string[];
+  method: "register" | "ixbrl" | "pdf" | null;
+  timings: Record<string, number>;
+}

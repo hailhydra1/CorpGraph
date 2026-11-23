@@ -5,6 +5,7 @@ company existed in the year asked about, or filed a profit and loss account, is 
 (5.3) and filing selection (5.4) to find out from real data.
 """
 
+import re
 from datetime import date
 
 from corpgraph.llm import LLM, Messages, Structured, get_llm
@@ -62,6 +63,9 @@ accounts are annual), the future or forecasts, share prices, opinions or advice 
 investment"), competitors, a named person's other companies or personal details, and anything \
 unrelated to the company. Still fill in intent, period and metric as best you can when the \
 question is about a company topic.
+The future means after today's date, and a forecast or a "will" question is about it. This year \
+and every earlier year are NOT the future, however recent: never mark a question unanswerable \
+because of its year (whether accounts exist for it is checked later, not by you).
 
 ## Examples (not exhaustive)
 Q: Which company is the direct holding company of this firm?
@@ -82,6 +86,8 @@ Q: Where is the firm based?
 -> address, current, answerable.
 Q: What were sales in November 2013?
 -> financial_figure, year 2013, turnover, answerable (the figure is the 2013 annual one).
+Q: What was the cash balance for the year to 30 June 2025?
+-> financial_figure, year 2025, cash, answerable (a past year).
 Q: What do you think of the management team?
 -> other, period none, NOT answerable (an opinion).
 """
@@ -109,9 +115,46 @@ async def plan_question(
         raise ValueError("The question is empty.")
     if len(question) > MAX_QUESTION_CHARS:
         raise ValueError(f"The question is longer than {MAX_QUESTION_CHARS} characters.")
-    return await (llm or get_llm()).structured(
-        alias,
-        build_messages(question, today or date.today()),
-        QuestionPlan,
-        max_tokens=MAX_TOKENS,
+    llm = llm or get_llm()
+    today = today or date.today()
+    result = await llm.structured(
+        alias, build_messages(question, today), QuestionPlan, max_tokens=MAX_TOKENS
     )
+    if _wrongly_called_future(result.data, question, today):
+        # Both the small and the large model sometimes call a year that has started "the future"
+        # (seen: "turnover in 2026" in November 2026, from either). The dates settle that, not
+        # a model, so the claim is withdrawn; if no accounts exist yet, filing selection says so.
+        result.data = result.data.model_copy(
+            update={"answerable_in_principle": True, "unanswerable_reason": None}
+        )
+    return result
+
+
+_FUTURE_WORDS = re.compile(
+    r"\bfuture\b|\bnot yet\b|\byet to\b|\bhas not (?:ended|completed|concluded)\b",
+    re.IGNORECASE,
+)
+# A question that really asks for a prediction keeps its 'future' verdict.
+_FORECAST_WORDS = re.compile(
+    r"\b(?:will|would|forecast\w*|predict\w*|project(?:ed|ion|ions)|expect\w*|estimat\w*|"
+    r"budget\w*|guidance|outlook|next|going to)\b",
+    re.IGNORECASE,
+)
+
+
+def _wrongly_called_future(plan: QuestionPlan, question: str, today: date) -> bool:
+    """An unanswerable plan whose reason is 'the future' for a period that is not after today.
+
+    A genuine forecast ('what will turnover be in 2027?') has a period after today or forecast
+    wording and is left alone; a quarterly or opinion question gives other reasons."""
+    if plan.answerable_in_principle or not _FUTURE_WORDS.search(plan.unanswerable_reason or ""):
+        return False
+    if _FORECAST_WORDS.search(question):
+        return False
+    period = plan.period
+    if period.kind == "date":
+        return period.as_of is not None and period.as_of <= today
+    if period.kind in ("year", "range"):
+        last = period.end_year if period.kind == "range" else period.year
+        return last is not None and last <= today.year
+    return False  # no dates to check: leave the plan as it is

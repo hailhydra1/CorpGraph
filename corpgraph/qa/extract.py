@@ -36,6 +36,7 @@ import pypdfium2 as pdfium
 
 from corpgraph.jobs import Job, JobQueue, Progress
 from corpgraph.models.extract import ExtractedPage, ExtractedTable, ExtractionResult
+from corpgraph.qa.cancel import check
 
 log = logging.getLogger(__name__)
 
@@ -228,8 +229,11 @@ def extract_pages(
     progress: ProgressFn | None = None,
     chunk_pages: int = DEFAULT_CHUNK_PAGES,
     max_pages: int = MAX_PAGES,
+    cancel: threading.Event | None = None,
 ) -> ExtractionResult:
     """The content of `pages` (1-based, of the PDF at `path`), reading only what is not cached.
+    Setting `cancel` stops it before the next chunk (raises `Cancelled`); chunks already read stay
+    cached.
 
     `progress(stage, message, done, total)` is called as it goes (`total` is the number of
     pages to convert, so the caller can draw a bar). Blocking; run it off the event loop.
@@ -269,6 +273,7 @@ def extract_pages(
 
     done = 0
     for chunk in _chunks(todo, chunk_pages):
+        check(cancel)
         with tempfile.TemporaryDirectory(prefix="corpgraph-") as tmp:
             report("split", f"Copying pages {_span(chunk)} to a sub-PDF", done, len(todo))
             part = split_pdf(path, chunk, Path(tmp) / "pages.pdf")

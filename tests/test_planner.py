@@ -175,6 +175,63 @@ async def test_a_reply_that_is_not_json_is_a_failure_too():
     assert result.call.model == GEMINI
 
 
+def future_plan(year: int, reason: str = "The question is about a future year.") -> dict:
+    return plan_json(
+        intent="financial_figure",
+        period={"kind": "year", "year": year, "end_year": None, "as_of": None},
+        metric="turnover",
+        ownership_focus=None,
+        answerable_in_principle=False,
+        unanswerable_reason=reason,
+    )
+
+
+@pytest.mark.parametrize(
+    "reason",
+    [
+        "The question is about a future year.",
+        "Profit before tax for 2026 is not yet available as the year has not completed.",
+    ],
+)
+async def test_a_year_that_has_started_called_future_is_made_answerable_by_the_dates(reason):
+    llm, provider = make_llm({GROQ: [reply(future_plan(2026, reason))]})
+    result = await plan_question("What was the turnover in 2026?", today=TODAY, llm=llm)
+    assert result.data.answerable_in_principle and result.data.unanswerable_reason is None
+    assert result.data.period.year == 2026 and result.data.metric == "turnover"
+    assert len(provider.calls) == 1  # no second model call: the dates decide
+
+
+async def test_a_past_date_called_future_is_made_answerable_too():
+    plan = future_plan(2026)
+    plan["period"] = {"kind": "date", "year": None, "end_year": None, "as_of": "2026-02-28"}
+    llm, _ = make_llm({GROQ: [reply(plan)]})
+    result = await plan_question("What was cash at 28 February 2026?", today=TODAY, llm=llm)
+    assert result.data.answerable_in_principle
+
+
+async def test_a_year_after_today_stays_unanswerable():
+    llm, _ = make_llm({GROQ: [reply(future_plan(2027))]})
+    result = await plan_question("What was the turnover in 2027?", today=TODAY, llm=llm)
+    assert not result.data.answerable_in_principle
+
+
+@pytest.mark.parametrize(
+    "question",
+    ["What will turnover be in 2026?", "Forecast profit for 2026", "Expected sales 2026"],
+)
+async def test_a_forecast_for_this_year_stays_unanswerable(question):
+    llm, _ = make_llm({GROQ: [reply(future_plan(2026))]})
+    result = await plan_question(question, today=TODAY, llm=llm)
+    assert not result.data.answerable_in_principle
+
+
+async def test_other_reasons_for_unanswerable_are_left_alone():
+    llm, _ = make_llm({GROQ: [reply(future_plan(2024, "UK accounts are annual, not quarterly."))]})
+    result = await plan_question("What was turnover in Q3 2024?", today=TODAY, llm=llm)
+    assert not result.data.answerable_in_principle
+    assert result.data.unanswerable_reason == "UK accounts are annual, not quarterly."
+
+
 @pytest.mark.parametrize("question", ["", "   \n ", "x" * (MAX_QUESTION_CHARS + 1)])
 async def test_empty_or_oversized_questions_are_refused_before_any_model_call(question):
     llm, provider = make_llm({GROQ: [reply(plan_json())]})
