@@ -16,9 +16,9 @@
 
 ## Status
 
-- **Current phase:** 7 (complete); next phase 8
-- **Last completed feature:** 7.2 Q&A API + UI (next: 8.1 Eval dataset)
-- **Notes / decisions:** LangSmith account is in the APAC region (`CORPGRAPH_LANGSMITH_ENDPOINT=https://apac.api.smith.langchain.com`, project `corpgraph`). Python 3.11 only (local and Docker). Docker image build not yet verified. Commits are made by the user; Claude only supplies the message in chat.
+- **Current phase:** 8 (in progress)
+- **Last completed feature:** 8.1 Eval dataset (next: 8.2 Component metrics)
+- **Notes / decisions:** LangSmith account is in the APAC region (`CORPGRAPH_LANGSMITH_ENDPOINT=https://apac.api.smith.langchain.com`, project `corpgraph`). Python 3.11 only (local and Docker). Docker image build not yet verified. Commits are made by the user; Claude only supplies the message in chat. The 8.1 labels were made by Claude reading page images and no person has checked them yet (see EVALS.md 8.1 caveats); `dev` cases may be tuned on, `test` cases may not.
 
 ---
 
@@ -188,7 +188,7 @@ corpgraph/
 
 ## Phase 8 — Evals
 
-- [ ] **8.1 Eval dataset.** 100–150 questions across ~20 companies, each verified by hand against the actual filing page.
+- [x] **8.1 Eval dataset.** 100–150 questions across ~20 companies, each verified by hand against the actual filing page.
   - Types: current ownership, historical ownership (pre-2016), financial figure for a year, officers at a date, status events, and unanswerable (quarterly, no P&L filed, before incorporation).
   - Store the expected answer **and** the expected filing + page.
   - *Done when:* `corpgraph/evals/dataset.jsonl` is complete and its method is described in `EVALS.md`.

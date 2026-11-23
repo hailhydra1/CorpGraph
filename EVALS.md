@@ -146,3 +146,47 @@ Final run by path: 4 figures read from iXBRL tags (1-2 s each, no OCR), 1 "not d
 - Answers on page text come from `gpt-oss-120b` (Groq) and, when that is rate limited, Gemini; the model is recorded per call in the results file. Gemini names are not pinned (see 5.1), so a re-run on a later day may use a different model.
 - One Fidessa citation (an extra table-row quote) was marked unverified because a quote of 6 digits is too short to prove anything; the answer still has a verified citation of the same page and says so in a caveat.
 - Citations to iXBRL tags and registers have no page: they point at the filing, not a place in it.
+
+
+## 8.1 Eval dataset
+
+**File:** `corpgraph/evals/dataset.jsonl`, one labelled question per line. **Checks:** `python -m corpgraph.evals.dataset [--live] [--text]` (schema in `corpgraph/models/dataset.py`; `--live` confirms with Companies House that every cited filing exists, is made up to the stated date and is long enough to hold the cited page; `--text` looks for the expected values in each cited page's own text). **Labelling helper:** `python -m corpgraph.evals.label accounts|find|render`.
+
+**Size:** 112 questions over 21 companies (the plan asks for 100-150 over about 20). 98 are answerable and 14 are not.
+
+| Type | Questions | | Expected verdict | Questions |
+|---|---|---|---|---|
+| financial figure | 40 | | answered | 98 |
+| historical ownership | 26 | | not_answerable | 6 |
+| status event | 16 | | refused | 5 |
+| current ownership | 10 | | not_in_filing | 3 |
+| officers at a date | 6 | | | |
+| unanswerable | 14 | | | |
+
+Unanswerable by reason: quarterly or monthly 4, before incorporation 3, no profit and loss account delivered (dormant or s.444) 3, a person's other roles or address 2, future 2.
+
+**Method.** Each case holds the question, its type, the verdict a correct system gives (`expected_status`), strings the answer must contain, and the **evidence**: for a filing, the transaction id, the date the accounts are made up to, the PDF page (a position in the PDF, not the printed page number) and a quote copied from it. A figure or a parent was labelled only after the page was rendered to an image and read; `find` (OCR) was used only to point at where to look, so no label comes from the pipeline being evaluated. 69 cited pages in 22 filings. Every case says how it was verified, because the methods are not equal:
+- `page_image` (69 cases): read off the rendered page. The only kind with a page, so the only kind page recall (8.2) can use.
+- `register` (32): compared with the Companies House register on 2026-11-23. This checks the router's logic, not the data, since the pipeline reads the same API; these will drift as registers change.
+- `by_definition` (11): no filing could answer it (a quarterly figure, a period before incorporation, a forecast) or policy forbids it (PLAN rule 7).
+
+Filings are Companies House PDFs from 1999-2026; most large-company cases are scans of 2012-2015 accounts, the case the page triage exists for, and the small-company cases are mostly iXBRL filers.
+
+**Split.** `dev` cases may be used to tune prompts and rules; `test` cases may not. A company the pipeline was already tuned on (Fidessa, Tesco PLC and Tesco Stores, the 6.4 iXBRL fixtures) is `dev` only. **dev: 37 questions over 11 companies. test: 75 questions over 10 companies** that no prompt or rule was tuned on (Vodafone, Boots UK, Asda Stores, Jaguar Land Rover, Sainsbury's Supermarkets, J Sainsbury plc, Argos, Sky UK, Oranje-Nassau Energie Hanze (UK), Rand & Allen). Test mix: 28 figures, 19 historical ownership, 10 status events, 8 unanswerable, 7 current ownership, 3 officers. The planner (5.2) and triage (6.2) were tuned on cases that are not in this dataset, so their scores are re-measured here in 8.2.
+
+**Hard cases on purpose** (each is flagged in its `note`):
+- Wrong sign: Cyberteq's profit before tax and net assets are printed in brackets (a loss, net liabilities) while the iXBRL tags drop the sign; the OCR text of the net assets page also lost the brackets.
+- Wrong period or currency: Boots UK's 2015 accounts cover 17 months; Oranje-Nassau reports in US dollars; Dadex in euros; March, June and 52-week year-ends (Argos, Vodafone, Sky, Sainsbury's) must be matched to a year by the made-up date.
+- Ownership that changed: Boots (AB Acquisitions to Walgreens Boots Alliance), Asda (Wal-Mart Stores, Inc. to Walmart Inc.), Oranje-Nassau (a 2013 sale stated in the 2012 accounts), Fidessa (to ITT S.a r.l. in 2018), Sainsbury's Supermarkets (J Sainsbury plc, now a new holding company).
+- Look-alike numbers: Sainsbury's Supermarkets shows "underlying profit before tax" (646) beside profit before tax (810); the 2013 comparative in Jaguar Land Rover's accounts is restated.
+- Renamed companies: the 2013 Sky accounts are headed "British Sky Broadcasting Limited".
+- A filing that says nothing: three companies chose not to deliver a profit and loss account, or are dormant, so turnover is `not_in_filing`.
+
+**What the independent check found (`--text`, 66 cited pages compared).** 4 warnings, all OCR slips on poor scans, not label errors: Argos's profit before tax reads 43,991 in the OCR text but the page prints 43,992 (and 60,773 minus 16,781 is 43,992); two Argos parent names and one Boots parent name are garbled in the OCR but plain in the page image. The page images are the source of truth. Reading the images also overturned the OCR text twice (Cyberteq's net liabilities, Argos's profit), which is why `find` is never used as the label.
+
+**Caveats (read before quoting anything):**
+- **The labels were made by a model reading page images; no person has checked any of them** (`human_spot_checked` is false on all 112). Do not describe the dataset as hand-verified until a person has opened the cited pages. Checking a sample of 20 cited pages takes about 30 minutes: `python -m corpgraph.evals.label render <company> <transaction_id> --pages N --out DIR`.
+- Register-based labels (32) were read from the live registers on 2026-11-23 and will drift; they test the logic, not the data.
+- `expected_values` are matched on letters and digits, so they cannot check a sign (a loss reads as the same digits) or that an answer lists *only* the right people; where that matters the `note` says "read the answer". A date written in words ("4 March 2019") will not match "2019-03-04", which is how the router writes dates.
+- Large-company cases are mostly one filing per company (two for Boots and Asda): 112 questions is not 112 independent samples, and one percentage point is about one case.
+- Officer names are used only for two listed-company boards (Tesco PLC, J Sainsbury plc), whose directors are public figures and already in the repo's fixtures; no private individual is named (a small company's two private controlling parties were deliberately left out, PLAN rule 7).
