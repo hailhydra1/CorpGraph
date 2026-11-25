@@ -190,3 +190,52 @@ Filings are Companies House PDFs from 1999-2026; most large-company cases are sc
 - `expected_values` are matched on letters and digits, so they cannot check a sign (a loss reads as the same digits) or that an answer lists *only* the right people; where that matters the `note` says "read the answer". A date written in words ("4 March 2019") will not match "2019-03-04", which is how the router writes dates.
 - Large-company cases are mostly one filing per company (two for Boots and Asda): 112 questions is not 112 independent samples, and one percentage point is about one case.
 - Officer names are used only for two listed-company boards (Tesco PLC, J Sainsbury plc), whose directors are public figures and already in the repo's fixtures; no private individual is named (a small company's two private controlling parties were deliberately left out, PLAN rule 7).
+
+
+## 8.2 Component metrics
+
+**Script:** `python -m corpgraph.evals.run` (live: Companies House, models, OCR, Docling). **Numbers:** none yet. The tooling is built and was smoke-tested on 10 cheap cases (registers, iXBRL, refusals), but no full run over the dataset has been made, so there is nothing to quote. Run it, then paste the table from `results/<run_id>.json` here.
+
+```
+python -m corpgraph.evals.run --methods register,ixbrl,refused,not_answerable   # cheap: minutes, no OCR
+python -m corpgraph.evals.run --split test                                     # the held-out number
+python -m corpgraph.evals.run --resume <run_id>                                # after an interruption
+python -m corpgraph.evals.run rescore results/<run_id>.json                    # new metrics, no re-run
+python -m corpgraph.evals.run upload results/<run_id>.json                     # LangSmith experiment
+python -m corpgraph.evals.run spot-check results/<run_id>.json --n 30          # sample for a person
+```
+
+**How it works.** For each case the real pipeline is run on the labelled question, with the heavy tools and the progress events wrapped so the runner keeps the whole trail (plan, route, filings chosen, pages triaged and ranked, the text Docling returned for each page, the answer), not just the final answer. `corpgraph/evals/metrics.py` compares that trail with the label; it is a pure function, so a saved run can be re-scored when a metric changes. Each finished case is appended to `results/<run_id>.jsonl` at once (a full run is hours: scanned filings take 15-170 s each and the free model tiers allow a few thousand tokens a minute, so the runner waits out rate limits and `--resume` continues). `results/<run_id>.json` holds the config (split, git commit, models, the fixed "today" of 2026-11-23, the day the labels were read), the summary and every case. Percentages come with a 95% Wilson interval, because with 5-40 cases per metric the rate alone says too much.
+
+| Metric | Passes when | Cases it applies to |
+|---|---|---|
+| planner intent | the plan's intent is the one the question type implies (ownership, financial_figure, officers, status_event) | answerable question types (not the 14 unanswerable) |
+| planner answerable | `answerable_in_principle` matches the label | answered / not_in_filing (True) and not_answerable (False); not `refused`, which the planner or router may decline |
+| planner period | the plan's year (or date's year) equals the one year the question names, or `current` when it says now/current | questions that name exactly one year, or say "now"; not scored where the question fixes no period |
+| route | register route for a register label; `filings` for a filing label; stopped (planner or router declined) for a refusal | all |
+| filing selection | a labelled filing is among those chosen (recall); `top1`: it is the first | cases labelled with a filing and an answer or not_in_filing |
+| page recall | a labelled PDF page is among the pages sent to extraction; `ranked first`: triage's top page is a labelled page | answers labelled `pdf` with a page |
+| extraction | the expected strings are in the text Docling returned for the labelled page | only where that page was extracted, so it measures OCR + Docling, not page choice |
+| status / values | the verdict equals the label / every expected string is in the answer (text and evidence lines, letters and digits only) | all / those with expected strings |
+| **correct** (end to end) | the verdict is right and the strings are present, **or** the LLM judge says the answer states the same fact | all |
+| citation | a verified citation of a labelled filing (and, for a page citation, a labelled page), or of a register | answered and not_in_filing labels |
+| refusal | an unanswerable question ends in exactly the labelled status | the 14 unanswerable |
+| false refusal | an answerable question is not declined as `not_answerable`/`refused` | the 98 answered labels |
+
+A question **passes** when `correct` and `citation` both hold. For a question that fails, `failure_stage` names the first stage that failed in pipeline order (planner, route, selection, page_selection, extraction, answer, citation); that is the table 8.4 needs. Latency (median, p90, per step), tokens, price where LiteLLM has one (it has none for the Groq models, so `priced_calls` says how many calls the cost covers) and the number of times the models were busy are in the summary. The summary also breaks the pass rate down by question type, expected method and split, and counts `hallucinated`: an unanswerable question that got an answer.
+
+**Choices made while testing (each is a decision about what to count):**
+- **The answer is its text and its evidence lines.** A register answer for "who were the directors" is "12 officers in office: 11 directors, 1 secretary." with the names in the evidence lines under it; the first smoke run scored it wrong because only the first line was read.
+- **For a question that must be declined, `not_answerable` (the planner declines) and `refused` (the router declines) both count as correct end to end,** because the reader sees the same thing. `status` and `refusal` still ask for the exact label, so the strict number is reported beside it. A smoke case ("what other companies does the chairman direct?", labelled `refused`) was declined by the planner instead.
+- **The judge is a model and is only asked when the verdict is right and the strings are missing** ("4 March 2019" for "2019-03-04"); it never turns a wrong verdict right. Its verdict is stored per case. Trust it only as far as it agrees with a person: `spot-check` writes 30 cases (half automatic passes, half failures, shuffled, with the automatic verdict in the file) for a person to mark `human_correct`, and `--score` reports agreement. **No human labels exist yet.**
+- The period check is derived from the question text (one 4-digit year, or the word now/current), not hand-labelled per case; it says nothing about questions that fix no period.
+- A right answer from a different filing than the labelled one (the neighbouring year's comparative column) is `correct` but fails `citation`, so it does not pass: the label says where the answer is.
+
+**Caveats (read before quoting anything from a run):**
+- Every label was made by a model reading page images and none has been checked by a person (see 8.1); a metric can only be as right as the label.
+- Register labels were read on 2026-11-23 and drift; the register cases test the router's logic.
+- `expected_values` cannot check a sign, or that a list contains *only* the right people.
+- Each run is one sample at a temperature the providers choose; Gemini model names are not pinned, so a later run may use a different model. Groq is the first model and falls back to Gemini when rate limited; the mix is in the summary (`llm.models`).
+- The planner and triage were tuned on `dev` cases only. Quote `--split test` for anything held out; quote `dev` as "tuned on".
+- LangSmith: the run is logged by replaying the recorded outputs as an experiment over a `corpgraph-eval` dataset (one example per question; it includes the expected answers, which for two listed-company boards name public directors). The model calls themselves are traced into the `corpgraph` project, grouped per question. On the smoke experiment the per-case scores were read back through the API and match the local file; LangSmith's own averages over the applicable cases equal the local rates.
+- Observed in the 10-case smoke run (not a result, not saved): a status question ("When was the company incorporated?") gets the answer line "SKY UK LIMITED: status active." with the incorporation date only in the evidence lines. The router's answer line for a status question without a period does not state the thing asked, which is a candidate for 8.4.

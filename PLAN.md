@@ -17,8 +17,8 @@
 ## Status
 
 - **Current phase:** 8 (in progress)
-- **Last completed feature:** 8.1 Eval dataset (next: 8.2 Component metrics)
-- **Notes / decisions:** LangSmith account is in the APAC region (`CORPGRAPH_LANGSMITH_ENDPOINT=https://apac.api.smith.langchain.com`, project `corpgraph`). Python 3.11 only (local and Docker). Docker image build not yet verified. Commits are made by the user; Claude only supplies the message in chat. The 8.1 labels were made by Claude reading page images and no person has checked them yet (see EVALS.md 8.1 caveats); `dev` cases may be tuned on, `test` cases may not.
+- **Last completed feature:** 8.2 Component metrics, tooling only (next: 8.3 Triage ablation; first make the full 8.2 run, see Notes)
+- **Notes / decisions:** LangSmith account is in the APAC region (`CORPGRAPH_LANGSMITH_ENDPOINT=https://apac.api.smith.langchain.com`, project `corpgraph`). Python 3.11 only (local and Docker). Docker image build not yet verified. Commits are made by the user; Claude only supplies the message in chat. The 8.1 labels were made by Claude reading page images and no person has checked them yet (see EVALS.md 8.1 caveats); `dev` cases may be tuned on, `test` cases may not. 8.2's runner is built, tested offline and smoke-tested live, but NO full run has been made (hours: OCR on scans, free-tier rate limits), so EVALS.md 8.2 has no numbers yet and the 30 human spot-check labels do not exist; run `python -m corpgraph.evals.run --split test` and `... spot-check` before quoting anything.
 
 ---
 
@@ -192,7 +192,7 @@ corpgraph/
   - Types: current ownership, historical ownership (pre-2016), financial figure for a year, officers at a date, status events, and unanswerable (quarterly, no P&L filed, before incorporation).
   - Store the expected answer **and** the expected filing + page.
   - *Done when:* `corpgraph/evals/dataset.jsonl` is complete and its method is described in `EVALS.md`.
-- [ ] **8.2 Component metrics.** Planner accuracy, route accuracy, filing-selection accuracy, **page-selection recall** (whether the answer page was among those processed), extraction accuracy for figures, end-to-end correctness (exact or normalised match where possible, LLM-as-judge otherwise, spot-checked against 30 human labels), citation accuracy, correct refusals, latency and cost.
+- [x] **8.2 Component metrics.** Planner accuracy, route accuracy, filing-selection accuracy, **page-selection recall** (whether the answer page was among those processed), extraction accuracy for figures, end-to-end correctness (exact or normalised match where possible, LLM-as-judge otherwise, spot-checked against 30 human labels), citation accuracy, correct refusals, latency and cost.
   - *Done when:* the runner writes `results/<run_id>.json`, and the metrics are logged to LangSmith experiments.
 - [ ] **8.3 Triage ablation (headline result).** Compare full-document Docling vs. each triage strategy and the combined chain, on processing time, pages OCR'd, page recall and answer correctness.
   - *Done when:* the table is in `EVALS.md`, with the chosen default justified.
