@@ -307,6 +307,49 @@ def test_the_report_holds_config_summary_and_every_case(tmp_path, monkeypatch):
     assert CaseResult.model_validate(report["cases"][0]).id == "a"
 
 
+def result_with_page_text(case_id: str = "a") -> CaseResult:
+    result = result_for(make_case(id=case_id), good_observed())
+    assert result.observed.extracted and all(p.text for p in result.observed.extracted)
+    return result
+
+
+def test_the_report_leaves_out_page_text_and_the_trail_in_memory_keeps_it(tmp_path, monkeypatch):
+    monkeypatch.setattr(run, "RESULTS", tmp_path)
+    result = result_with_page_text()
+    text = result.observed.extracted[0].text
+    target = run.write_report("eval-x", {}, [result])
+
+    saved = CaseResult.model_validate(json.loads(target.read_text(encoding="utf-8"))["cases"][0])
+    assert [p.text for p in saved.observed.extracted] == [""] * len(result.observed.extracted)
+    assert [p.page for p in saved.observed.extracted] == [p.page for p in result.observed.extracted]
+    assert saved.score == result.score
+    assert result.observed.extracted[0].text == text
+
+
+def test_page_text_is_restored_from_the_trail_file(tmp_path):
+    result = result_with_page_text()
+    partial = tmp_path / "eval-x.jsonl"
+    partial.write_text(result.model_dump_json() + "\n", encoding="utf-8")
+    saved = CaseResult.model_validate(run.report_case(result))
+
+    assert run.restore_page_text([saved], partial) == []
+    assert saved.observed.extracted == result.observed.extracted
+
+
+def test_missing_page_text_is_reported_not_scored_as_empty(tmp_path):
+    saved = CaseResult.model_validate(run.report_case(result_with_page_text()))
+    assert run.restore_page_text([saved], tmp_path / "gone.jsonl") == ["a"]
+
+
+async def test_rescore_refuses_a_report_whose_page_text_is_gone(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(run, "RESULTS", tmp_path)
+    target = run.write_report("eval-x", {}, [result_with_page_text()])
+
+    assert await run.rescore(target, no_judge=True) == 1
+    assert "keep that file" in capsys.readouterr().out
+    assert not (tmp_path / "eval-x-rescored.json").exists()
+
+
 def test_finished_cases_are_read_back_for_a_resume(tmp_path):
     partial = tmp_path / "r.jsonl"
     assert run.load_partial(partial) == []

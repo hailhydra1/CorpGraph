@@ -17,8 +17,8 @@
 ## Status
 
 - **Current phase:** 8 (in progress)
-- **Last completed feature:** 8.2 Component metrics, tooling only (next: 8.3 Triage ablation; first make the full 8.2 run, see Notes)
-- **Notes / decisions:** LangSmith account is in the APAC region (`CORPGRAPH_LANGSMITH_ENDPOINT=https://apac.api.smith.langchain.com`, project `corpgraph`). Python 3.11 only (local and Docker). Docker image build not yet verified. Commits are made by the user; Claude only supplies the message in chat. The 8.1 labels were made by Claude reading page images and no person has checked them yet (see EVALS.md 8.1 caveats); `dev` cases may be tuned on, `test` cases may not. 8.2's runner is built, tested offline and smoke-tested live, but NO full run has been made (hours: OCR on scans, free-tier rate limits), so EVALS.md 8.2 has no numbers yet and the 30 human spot-check labels do not exist; run `python -m corpgraph.evals.run --split test` and `... spot-check` before quoting anything.
+- **Last completed feature:** 8.2 Component metrics, with the held-out `test` run (next: 8.3 Triage ablation)
+- **Notes / decisions:** LangSmith account is in the APAC region (`CORPGRAPH_LANGSMITH_ENDPOINT=https://apac.api.smith.langchain.com`, project `corpgraph`). Python 3.11 only (local and Docker). Docker image build not yet verified. Commits are made by the user; Claude only supplies the message in chat. The 8.1 labels were made by Claude reading page images and no person has checked them yet (see EVALS.md 8.1 caveats); `dev` cases may be tuned on, `test` cases may not. 8.2 `test` run made on 2026-11-30 (64/75 end to end, page recall 37/47; EVALS.md 8.2); `dev` not run. The 30 human spot-check labels are still missing (`results/eval-20261130-132406-human.jsonl`, then `spot-check ... --score`), so do not quote the numbers publicly yet. The `test` failures have now been read: tune only on `dev`, and a held-out claim for a later fix needs new companies.
 
 ---
 

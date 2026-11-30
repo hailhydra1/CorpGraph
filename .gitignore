@@ -8,3 +8,7 @@ __pycache__/
 node_modules/
 dist/
 .claude/
+# Eval trails hold the full text of filing pages, which can name people (PLAN rule 7).
+# The human spot-check files hold answers only and are kept.
+results/*.jsonl
+!results/*-human.jsonl

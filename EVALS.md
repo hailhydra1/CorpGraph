@@ -194,7 +194,79 @@ Filings are Companies House PDFs from 1999-2026; most large-company cases are sc
 
 ## 8.2 Component metrics
 
-**Script:** `python -m corpgraph.evals.run` (live: Companies House, models, OCR, Docling). **Numbers:** none yet. The tooling is built and was smoke-tested on 10 cheap cases (registers, iXBRL, refusals), but no full run over the dataset has been made, so there is nothing to quote. Run it, then paste the table from `results/<run_id>.json` here.
+**Script:** `python -m corpgraph.evals.run` (live: Companies House, models, OCR, Docling).
+
+### Held-out `test` run, 2026-11-30
+
+`results/eval-20261130-132406.json`: all 75 `test` cases (10 companies that no prompt or rule had been tuned on), pipeline code at commit `8d30f14`, unchanged during the run. Started as the 28 register and refusal cases (`--split test --methods register,ixbrl,refused,not_answerable`; none of them is iXBRL), then completed with `--split test --resume eval-20261130-132406 --langsmith`. LangSmith experiment `eval-20261130-132406-940ba137`; its feedback, read back through the API, matches the local counts on all 15 metrics and on passes. The `dev` split was not run.
+
+**64 of 75 passed end to end (85.3%, 95% CI 75.6-91.6%): the answer is correct and the citation is of the labelled filing and page. No case raised an error.** A question that must be declined needs no citation.
+
+| Metric | Result | Rate | 95% CI |
+|---|---|---|---|
+| planner intent | 67/67 | 100% | 94.6-100 |
+| planner answerable | 72/72 | 100% | 94.9-100 |
+| planner period | 57/57 | 100% | 93.7-100 |
+| route | 75/75 | 100% | 95.1-100 |
+| filing selection (also first choice) | 47/47 | 100% | 92.4-100 |
+| **page recall** | **37/47** | **78.7%** | 65.1-88.0 |
+| labelled page ranked first | 29/47 | 61.7% | 47.4-74.2 |
+| extraction (only where the labelled page was read) | 36/37 | 97.3% | 86.2-99.5 |
+| status | 70/75 | 93.3% | 85.3-97.1 |
+| values | 61/67 | 91.0% | 81.8-95.8 |
+| **correct, end to end** | **68/75** | **90.7%** | 82.0-95.4 |
+| citation | 56/67 | 83.6% | 72.9-90.6 |
+| refusal, exact label | 7/8 | 87.5% | 52.9-97.8 |
+| answerable questions not refused | 67/67 | 100% | 94.6-100 |
+
+| By expected method | Passed | | By question type | Passed |
+|---|---|---|---|---|
+| register | 20/20 | | financial figure | 23/28 |
+| not answerable / refused | 8/8 | | historical ownership | 13/19 |
+| **PDF** | **36/47** | | current ownership | 7/7 |
+| | | | officers at a date | 3/3 |
+| | | | status event | 10/10 |
+| | | | unanswerable | 8/8 |
+
+No case in `test` is expected to be answered from iXBRL, so this run says nothing about that path (see 6.4).
+
+**Latency and cost** (one laptop, CPU, one question at a time):
+
+| Questions | n | Median | p90 | Max |
+|---|---|---|---|---|
+| no PDF read | 28 | 1.9 s | 29.8 s | 64.0 s |
+| PDF read | 47 | 74.5 s | 298.2 s | 789.5 s |
+| PDF read, some pages new to Docling | 24 | 134.6 s | 332.9 s | 789.5 s |
+| PDF read, every page already cached | 23 | 35.3 s | 244.9 s | 380.3 s |
+
+Median per step where it ran: triage 52.8 s, extract 9.0 s, answer 1.4 s, plan 0.8 s. **The all-PDF latency is lower than a first-time question would take:** the 111 distinct pages extracted were all new at the start of the run, but later questions on the same filing reused them (23 of 47 PDF questions ran Docling on nothing). Triage OCR is not cached on disk, so it was paid every time. 130 pipeline model calls, 264,404 prompt and 37,921 completion tokens (gpt-oss-20b 62, gpt-oss-120b 55, Gemini 13), plus 3 judge calls. LiteLLM has no price for the Groq models, so the recorded cost ($0.027) covers only the 13 Gemini calls and is not the cost of the run.
+
+**The 11 failures.** The "first failing stage" is `page_selection` for 10 and `answer` for 1, but the first stage hides differences that matter:
+
+| What the reader got | n | Cases |
+|---|---|---|
+| **A wrong answer shown as answered** | 3 | Boots immediate parent 2015, Asda ultimate parent 2017, Argos immediate parent 2014 |
+| A correct answer cited to a page or filing other than the labelled one | 4 | Boots ultimate parent 2015 (right filing, page 11 not 21); Asda turnover and profit before tax 2017 (the 2018 accounts' comparative column); Argos ultimate parent 2014 (another filing) |
+| "I did not find it" | 3 | Jaguar Land Rover turnover, profit before tax and profit for the year, 2014 |
+| The labelled answer, marked `unverified` | 1 | Vodafone ultimate parent 2013 |
+
+- **The three wrong answers fail twice.** Triage missed the labelled page, and then the answer step accepted a quote that is on the page but does not state what was asked: "wholly owned subsidiary of ASDA Group Limited" was given as Asda's *ultimate* parent; a sentence calling Home Retail Group (UK) Limited "an intermediate parent", about a credit facility, as Argos's *immediate* parent; a sentence naming Walgreens Boots Alliance "the Company's new ultimate parent" as Boots's *immediate* parent. The quote check proves a quote is on the page, not that it supports the claim. `hallucinated: 0` in the summary counts only unanswerable questions that got an answer, not these.
+- **Vodafone is the quote check working.** The model's quote left out a clause from the middle of the page's sentence, so it was not on the page as written.
+- **The one extraction miss still passed.** Docling's OCR read "BSkyB Group" as "BSkyß Group" (Sky ultimate parent 2013); the model answered with the right spelling.
+- **The contents-page strategy did much worse than the OCR scan.** On the labelled filing, the labelled page was among the pages sent on in 5 of 12 triage calls decided by `outline` and 32 of 35 decided by `fast_ocr`. This is not a head-to-head comparison (the chain decides which strategy gets which document; 8.3 is the comparison). In the Jaguar Land Rover 2014 and Asda 2017 figure cases `outline` stopped one page short of the labelled page, was "confident", and the OCR scan never ran. A possible cause, **not confirmed** (the trail does not keep each strategy's notes): the printed-to-PDF page offset is found by looking for the section title in a page's first lines, which an auditor's report that names the statements can also satisfy.
+
+**Read by hand (by Claude, not by a person):** every passing answer was read beside its label and none contradicted it, including the three losses, the US dollar figures and the 17-month Boots period. Several pass more easily than a reader would like: for "When was the company incorporated?", "When was it dissolved?" and "When did it stop being called ...?" the headline says only the status and the date is in the evidence lines below; for "Who was appointed / resigned in 2013 / 2014?" the headline gives counts and the evidence lines list the whole board with dates, without singling out the people asked about.
+
+**What this number does and does not show:**
+- Labels were made by a model reading page images and **no person has checked them** (8.1), and the judge and string checks have **not yet been compared with human labels**. A 30-case sample is in `results/eval-20261130-132406-human.jsonl`.
+- 75 questions over 10 companies, mostly one or two filings each: they are not independent samples, so the confidence intervals are narrower than the real uncertainty.
+- Planner 100% is not comparable with the 92.5% of 5.2: these questions are fewer in kind and phrased more regularly. Two name-change questions passed only because `gpt-oss-20b`'s invalid plan fell back to Gemini.
+- Filing selection 47/47 is on questions that name a year and companies with ordinary annual accounts.
+- **After this run, `test` is no longer unseen for page selection and the answer step:** its failures have now been read in detail. The 64/75 above was measured before that. A later change informed by these failures, even one tuned only on `dev`, makes a new `test` score weaker evidence; a fresh held-out set (new companies) would be needed to claim a held-out improvement.
+
+### Running it
+
+The report in `results/` leaves out the text of the extracted pages, which can name people (PLAN rule 7). The full trail is in `results/<run_id>.jsonl`, which git ignores; `rescore` needs it and says so if it is gone.
 
 ```
 python -m corpgraph.evals.run --methods register,ixbrl,refused,not_answerable   # cheap: minutes, no OCR

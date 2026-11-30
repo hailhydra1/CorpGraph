@@ -14,7 +14,9 @@ route, the filings chosen, the pages triaged, the text extracted from them and t
 written there). A full run is hours, mostly OCR of scanned filings and the free model tiers' rate
 limits, so every finished case is appended to `results/<run_id>.jsonl` at once and `--resume`
 continues an interrupted run. When the run ends `results/<run_id>.json` holds the config, the
-summary and every case, and `--langsmith` also logs it as a LangSmith experiment.
+summary and every case, and `--langsmith` also logs it as a LangSmith experiment. The report
+leaves out the text of the extracted pages, which can name people: only the `.jsonl` (ignored by
+git) has it.
 
 `rescore` applies the current metrics to a saved run without running anything, so a change to a
 metric never means re-running the pipeline.
@@ -276,6 +278,37 @@ def describe(result: CaseResult) -> str:
     return "\n".join(lines)
 
 
+def report_case(result: CaseResult) -> dict:
+    """A case as the report holds it: everything but the text of the extracted pages.
+
+    The report is committed, and accounts pages can name private individuals (signatures,
+    directors' reports), which PLAN rule 7 keeps out of the repo. The full text stays in the
+    run's `.jsonl`, which git ignores."""
+    data = result.model_dump(mode="json")
+    for page in data["observed"]["extracted"]:
+        page["text"] = ""
+    return data
+
+
+def restore_page_text(results: list[CaseResult], partial: Path) -> list[str]:
+    """Put the page text back into cases read from a report, from the run's `.jsonl`. Returns
+    the ids of cases whose text could not be restored: the extraction metric cannot be scored
+    without it."""
+    full = {r.id: r.observed.extracted for r in load_partial(partial)}
+    missing = []
+    for result in results:
+        pages = result.observed.extracted
+        if all(p.text for p in pages):
+            continue
+        texts = {(p.transaction_id, p.page): p.text for p in full.get(result.id, [])}
+        if any((p.transaction_id, p.page) not in texts for p in pages):
+            missing.append(result.id)
+            continue
+        for page in pages:
+            page.text = texts[(page.transaction_id, page.page)]
+    return missing
+
+
 def write_report(run_id: str, config: dict, results: list[CaseResult]) -> Path:
     RESULTS.mkdir(exist_ok=True)
     target = RESULTS / f"{run_id}.json"
@@ -283,7 +316,7 @@ def write_report(run_id: str, config: dict, results: list[CaseResult]) -> Path:
         "run_id": run_id,
         "config": config,
         "summary": summarise(results),
-        "cases": [r.model_dump(mode="json") for r in results],
+        "cases": [report_case(r) for r in results],
     }
     target.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
     return target
@@ -364,10 +397,17 @@ async def run(args: argparse.Namespace) -> int:
 async def rescore(path: Path, no_judge: bool) -> int:
     report = json.loads(path.read_text(encoding="utf-8"))
     by_id = {c.id: c for c in load_dataset()}
+    saved = [CaseResult.model_validate(raw) for raw in report["cases"]]
+    partial = path.with_name(f"{report['run_id']}.jsonl")
+    if missing := restore_page_text(saved, partial):
+        print(
+            f"The report leaves out page text, and {partial} does not have it for "
+            f"{len(missing)} cases ({', '.join(missing[:5])}); keep that file next to the report."
+        )
+        return 1
     llm = None if no_judge else get_llm()
     results = []
-    for raw in report["cases"]:
-        old = CaseResult.model_validate(raw)
+    for old in saved:
         case = by_id.get(old.id)
         if case is None:
             print(f"skipped {old.id}: no longer in the dataset")
@@ -375,7 +415,7 @@ async def rescore(path: Path, no_judge: bool) -> int:
         results.append(await score_with_judge(case, old.observed, llm, prior=old.score.judge))
     target = path.with_name(path.stem + "-rescored.json")
     report["summary"] = summarise(results)
-    report["cases"] = [r.model_dump(mode="json") for r in results]
+    report["cases"] = [report_case(r) for r in results]
     target.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
     print_summary(report["summary"])
     print(f"Written to {target}")
