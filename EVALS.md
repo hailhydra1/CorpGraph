@@ -1,6 +1,6 @@
 # EVALS
 
-Every number quoted in the README or on a resume comes from a run recorded here, produced by a script in this repo.
+Every number quoted in the README or elsewhere comes from a run recorded here, produced by a script in this repo.
 
 ## 5.2 Question planner
 
@@ -185,7 +185,7 @@ Filings are Companies House PDFs from 1999-2026; most large-company cases are sc
 **What the independent check found (`--text`, 66 cited pages compared).** 4 warnings, all OCR slips on poor scans, not label errors: Argos's profit before tax reads 43,991 in the OCR text but the page prints 43,992 (and 60,773 minus 16,781 is 43,992); two Argos parent names and one Boots parent name are garbled in the OCR but plain in the page image. The page images are the source of truth. Reading the images also overturned the OCR text twice (Cyberteq's net liabilities, Argos's profit), which is why `find` is never used as the label.
 
 **Caveats (read before quoting anything):**
-- **The labels were made by a model reading page images; no person has checked any of them** (`human_spot_checked` is false on all 112). Do not describe the dataset as hand-verified until a person has opened the cited pages. Checking a sample of 20 cited pages takes about 30 minutes: `python -m corpgraph.evals.label render <company> <transaction_id> --pages N --out DIR`.
+- **The labels were made by a model reading page images; a person has checked 20 of the 112** (`human_spot_checked`). On 2026-12-01 they agreed with all 20, and no label changed. The 20 were drawn from the 69 labels that cite a page: at random with a fixed seed, with set numbers per type (11 financial figures, 7 historical ownership, 2 not in filing) and spread over companies (17 companies, 20 filings; 11 `test`, 9 `dev`). The check was not blind: each page was shown beside the expected answer and quote. The other 92, including every register label, are unchecked, so do not describe the dataset as hand-verified.
 - Register-based labels (32) were read from the live registers on 2026-11-23 and will drift; they test the logic, not the data.
 - `expected_values` are matched on letters and digits, so they cannot check a sign (a loss reads as the same digits) or that an answer lists *only* the right people; where that matters the `note` says "read the answer". A date written in words ("4 March 2019") will not match "2019-03-04", which is how the router writes dates.
 - Large-company cases are mostly one filing per company (two for Boots and Asda): 112 questions is not 112 independent samples, and one percentage point is about one case.
@@ -257,8 +257,28 @@ Median per step where it ran: triage 52.8 s, extract 9.0 s, answer 1.4 s, plan 0
 
 **Read by hand (by Claude, not by a person):** every passing answer was read beside its label and none contradicted it, including the three losses, the US dollar figures and the 17-month Boots period. Several pass more easily than a reader would like: for "When was the company incorporated?", "When was it dissolved?" and "When did it stop being called ...?" the headline says only the status and the date is in the evidence lines below; for "Who was appointed / resigned in 2013 / 2014?" the headline gives counts and the evidence lines list the whole board with dates, without singling out the people asked about.
 
+### Human spot-check of the automatic scoring, 2026-12-01
+
+A person marked 30 answers of this run correct or incorrect (`results/eval-20261130-132406-human.jsonl`): all 7 automatic failures and 23 of the 68 automatic passes. This compares "correct", not the citation. **They agreed with the automatic score on 28 of 30.**
+
+| | n |
+|---|---|
+| automatic pass, person says incorrect | 0 of 23 |
+| automatic fail, person says correct | 2 of 7 |
+| agreement on the answers the model judge decided | 2 of 3 |
+
+The two disagreements:
+- **Vodafone ultimate parent 2013.** The answer names the expected company but is marked `unverified`, which the automatic score counts as wrong whatever the text says.
+- **Boots immediate parent 2015** (decided by the model judge). The answer names Walgreens Boots Alliance, Inc. The person marked it correct and kept that verdict when asked; no reason was recorded. Claude then re-read the cited page: note 25 on PDF page 21 says the immediate parent was Alliance Boots Holdings Limited and the ultimate parent Walgreens Boots Alliance, Inc. That supports the label and the automatic fail. The table counts the person's verdict as given, and the answer stays listed above as wrong.
+
+**How it was done, and why it is weaker than a blind check:**
+- Each answer was shown on a local page beside the expected answer, with the labelled filing page (17 answers) or a link to the live register (10); 3 had no source. The automatic score was not shown and the order was new.
+- **Not blind:** before labelling, Claude had told the person which 7 answers were automatic failures.
+- **6 verdicts were changed after a question from Claude.** The person first marked 6 register answers incorrect (two incorporation dates, one dissolution date, two former names, one list of directors) whose first line does not give the dates or names asked for; the lines under it do. Claude asked about those six, saying where the facts were, and the person changed all six to correct. All six had been disagreements with the automatic score: **with the first verdicts, agreement was 22 of 30.** The first verdicts support the point under "Read by hand": these answers are hard to read.
+- 30 answers, chosen to include every failure, from one labeller. 28 of 30 is not an agreement rate for all 75.
+
 **What this number does and does not show:**
-- Labels were made by a model reading page images and **no person has checked them** (8.1), and the judge and string checks have **not yet been compared with human labels**. A 30-case sample is in `results/eval-20261130-132406-human.jsonl`.
+- Labels were made by a model reading page images; **a person has checked only 20 of 112** (8.1; after this run, no label changed). The automatic scoring has had only the limited human check above.
 - 75 questions over 10 companies, mostly one or two filings each: they are not independent samples, so the confidence intervals are narrower than the real uncertainty.
 - Planner 100% is not comparable with the 92.5% of 5.2: these questions are fewer in kind and phrased more regularly. Two name-change questions passed only because `gpt-oss-20b`'s invalid plan fell back to Gemini.
 - Filing selection 47/47 is on questions that name a year and companies with ordinary annual accounts.
@@ -299,15 +319,115 @@ A question **passes** when `correct` and `citation` both hold. For a question th
 **Choices made while testing (each is a decision about what to count):**
 - **The answer is its text and its evidence lines.** A register answer for "who were the directors" is "12 officers in office: 11 directors, 1 secretary." with the names in the evidence lines under it; the first smoke run scored it wrong because only the first line was read.
 - **For a question that must be declined, `not_answerable` (the planner declines) and `refused` (the router declines) both count as correct end to end,** because the reader sees the same thing. `status` and `refusal` still ask for the exact label, so the strict number is reported beside it. A smoke case ("what other companies does the chairman direct?", labelled `refused`) was declined by the planner instead.
-- **The judge is a model and is only asked when the verdict is right and the strings are missing** ("4 March 2019" for "2019-03-04"); it never turns a wrong verdict right. Its verdict is stored per case. Trust it only as far as it agrees with a person: `spot-check` writes 30 cases (half automatic passes, half failures, shuffled, with the automatic verdict in the file) for a person to mark `human_correct`, and `--score` reports agreement. **No human labels exist yet.**
+- **The judge is a model and is only asked when the verdict is right and the strings are missing** ("4 March 2019" for "2019-03-04"); it never turns a wrong verdict right. Its verdict is stored per case. Trust it only as far as it agrees with a person: `spot-check` writes 30 cases (up to half of them automatic failures, as many as the run has, the rest passes; shuffled, with the automatic verdict in the file) for a person to mark `human_correct`, and `--score` reports agreement. One set of 30 has been labelled (see "Human spot-check" under the `test` run).
 - The period check is derived from the question text (one 4-digit year, or the word now/current), not hand-labelled per case; it says nothing about questions that fix no period.
 - A right answer from a different filing than the labelled one (the neighbouring year's comparative column) is `correct` but fails `citation`, so it does not pass: the label says where the answer is.
 
 **Caveats (read before quoting anything from a run):**
-- Every label was made by a model reading page images and none has been checked by a person (see 8.1); a metric can only be as right as the label.
+- Every label was made by a model reading page images, and a person has checked only 20 of 112 (see 8.1); a metric can only be as right as the label.
 - Register labels were read on 2026-11-23 and drift; the register cases test the router's logic.
 - `expected_values` cannot check a sign, or that a list contains *only* the right people.
 - Each run is one sample at a temperature the providers choose; Gemini model names are not pinned, so a later run may use a different model. Groq is the first model and falls back to Gemini when rate limited; the mix is in the summary (`llm.models`).
 - The planner and triage were tuned on `dev` cases only. Quote `--split test` for anything held out; quote `dev` as "tuned on".
 - LangSmith: the run is logged by replaying the recorded outputs as an experiment over a `corpgraph-eval` dataset (one example per question; it includes the expected answers, which for two listed-company boards name public directors). The model calls themselves are traced into the `corpgraph` project, grouped per question. On the smoke experiment the per-case scores were read back through the API and match the local file; LangSmith's own averages over the applicable cases equal the local rates.
 - Observed in the 10-case smoke run (not a result, not saved): a status question ("When was the company incorporated?") gets the answer line "SKY UK LIMITED: status active." with the incorporation date only in the evidence lines. The router's answer line for a status question without a period does not state the thing asked, which is a candidate for 8.4.
+
+## 8.3 Triage ablation
+
+**Script:** `python -m corpgraph.evals.ablation` (live: Companies House, models, OCR, Docling; saved work under `.cache/ablation/`).
+
+> **Not finished.** Page recall and processing time are complete for both splits, and answers are complete for `dev`. On `test`, only 19 of 47 questions are scored for every method (at most 88 answer calls left; the free daily model quota ran out). `test` answer scores are left out until they are complete.
+
+**What is compared.** The 66 questions whose label says "answered" and names a filing and PDF page: 19 `dev` (10 filings, 204 pages) and 47 `test` (11 filings, 436 pages). The labelled filing is **given**, so this measures page choice and what follows from it, not filing selection. **All 21 filings are scans with no bookmarks.**
+
+| Method | What it does |
+|---|---|
+| `full` | Docling on every page, then triage's keyword score on Docling's text picks the top 3 pages and their neighbours |
+| `outline` | triage's contents/bookmark strategy alone |
+| `text_layer` | keyword scan of pages with a text layer, alone |
+| `fast_ocr` | low-resolution OCR keyword scan, alone |
+| `chain` | the pipeline's current default: `outline`, then `text_layer`, then `fast_ocr` |
+| `labelled` | the labelled pages and their neighbours; a ceiling for the later steps, not a strategy |
+
+**Processing time** = the method's triage OCR seconds + Docling seconds on the pages it sends on (`full`: Docling on the whole filing). Model loading and model calls are not in it. Each page is OCR'd for triage once and every method is charged the time recorded then; Docling is run from an empty page cache for each distinct set of pages. One laptop, CPU only.
+
+**Rule for the default, written before any result and applied to `dev` only:** keep the methods within 1 question of the best page recall; of those, within 1 of the most correct answers; of those, the one with the lowest median processing time. `test` is reported, not used to choose.
+
+### `dev` (19 questions)
+
+| Method | Page recall | Labelled page ranked first | Correct | Wrong shown as answered | Correct and cited | Median processing time | Median pages OCR'd by triage | Median pages through Docling |
+|---|---|---|---|---|---|---|---|---|
+| `full` | 19/19 | 16/19 | 19/19 | 0 | 18/19 | 131 s | 0 | 15 |
+| `outline` | 7/19 | 5/19 | 7/19 | 0 | 7/19 | 35.3 s | 5 | 3 |
+| `text_layer` | 0/19 | 0/19 | 0/19 | 0 | 0/19 | 0 s | 0 | 0 |
+| **`fast_ocr`** | **19/19** | 17/19 | **19/19** | 0 | 19/19 | **60.4 s** | 5 | 5 |
+| `chain` | 17/19 | 15/19 | 17/19 | 0 | 17/19 | 48.3 s | 5 | 3 |
+| `labelled` | 19/19 | 19/19 | 19/19 | 0 | 19/19 | - | 0 | 3 |
+
+**The rule picks `fast_ocr`.** `full` and `fast_ocr` have the best recall (19/19). `chain`, at 17/19, is one question outside the allowance. Both remaining methods answered 19/19 and `fast_ocr` has the lower median (60.4 s against 131 s). All answers came from one model (`gpt-oss-120b` on Groq), and identical evidence for a question was sent only once.
+
+**How strong that is:** not very, on `dev` alone. `chain` falls out by one question, and both of its `dev` misses are the same filing (Fidessa's 2018 accounts) with the same cause. It was also faster than `fast_ocr` (48.3 s against 60.4 s, a gap smaller than the timing variation below). `test` page recall, not used to choose, points the same way.
+
+### `test` (47 questions): pages and time
+
+| Method | Page recall | Labelled page ranked first | Median processing time | Median pages OCR'd by triage | Median pages through Docling |
+|---|---|---|---|---|---|
+| `full` | 45/47 | 36/47 | 356.3 s | 0 | 42 |
+| `outline` | 7/47 | 3/47 | 47.7 s | 6 | 0 |
+| `text_layer` | 0/47 | 0/47 | 0 s | 0 | 0 |
+| `fast_ocr` | 45/47 | 39/47 | 145.6 s | 2 | 3 |
+| `chain` | 37/47 | 29/47 | 131.6 s | 10 | 4 |
+| `labelled` | 47/47 | 47/47 | - | 0 | 3 |
+
+A method that finds no page runs no Docling, so a low time can mean it did nothing. `fast_ocr` stops at the first page with a strong keyword match (and reads from the back for ownership questions), which is why its median number of pages read in full is small; on long filings it also reads many page title strips.
+
+### Total time when results are reused
+
+The medians are the cost of **one question on a filing not read before**. `full` reads a filing once for every later question on it, while a triage method repeats its work for each different thing asked. Total seconds, counting `full` once per filing and a triage method once per (filing, thing asked):
+
+| Questions | `full` | `fast_ocr` | `chain` |
+|---|---|---|---|
+| `dev` | 2656 s (10 filings) | 2070 s (19 runs) | 1936 s |
+| `test` | 4593 s (11 filings) | 7421 s (46 runs) | 7060 s |
+| all | 7249 s (21 filings) | 9491 s (65 runs) | 8996 s |
+
+So **`fast_ocr` answers a first question sooner, but with about three different things asked per filing, reading every filing in full once took less time in total** on this set. On `dev`, with about two, `fast_ocr` still took less. The triage totals charge every run its Docling pages from an empty cache; the app caches Docling pages, so it would pay less for pages two questions share. It does not save triage OCR.
+
+### Timing variation
+
+Each time above is a single measurement. Two whole-filing Docling runs were repeated after the Docling stage:
+
+| Filing | First run | Repeat |
+|---|---|---|
+| 39 pages | 817 s | 781 s (4% faster) |
+| 42 pages | 354 s | 505 s (43% slower) |
+
+The cause of the second difference is unknown, and two repeats do not measure the spread. The first-question gap between `full` and `fast_ocr` (2.2x on `dev`, 2.4x on `test`) is much larger than this; the gap between `fast_ocr` and `chain` and the difference in totals over all questions (31% more for `fast_ocr`) are not.
+
+### Where pages were missed
+
+All 12 `chain` misses (66 questions), from the saved triage notes:
+
+| Cause | Misses | What happens |
+|---|---|---|
+| "Notes" is the last contents entry and gives no end page | 5 (2 `dev`, 3 `test`) | the code assumes the section is 10 pages (`LAST_SECTION_PAGES`); the parent-company note is after that, and `fast_ocr`, limited to the section, accepts an earlier page |
+| The contents entry is matched to the auditor's report | 5 (`test`) | the printed-to-PDF page offset is found by looking for the section title in a page's first lines, and the report's first lines name the statements; `outline` is confident, so the chain stops. For Jaguar Land Rover it matched PDF page 10; the income statement is on 12 |
+| Contents page numbers not matched, and no keyword found by fast OCR | 2 (`test`, Argos ownership) | `fast_ocr` alone misses these too; Docling's text of the page did match |
+
+This confirms the cause suspected in 8.2. In all seven filings where `outline` reported a 10-page section for an ownership question, "Notes" was the last contents entry with no end page. `outline` alone also misses ownership questions by design when the only matching entry is the whole "Notes" section: it sends the section's first pages. `fast_ocr` alone found the labelled page in 10 of the 12 `chain` misses. `full`'s two misses (Argos figures) are its keyword ranking placing the statement page sixth.
+
+### What this does not show
+
+- **Digital PDFs, mixed PDFs and bookmarks are not tested.** `fast_ocr` reads only image-only pages, so on its own it **finds nothing in a fully digital PDF**; `text_layer`'s 0 here means there was nothing for it to read, not that it is bad. The result is about scanned filings without bookmarks.
+- On a pure scan, a chain of `text_layer` then `fast_ocr` chooses the same pages at the same cost as `fast_ocr` alone, because `text_layer` has nothing to read. The app's default has **not** been changed.
+- The labelled filing is given, only some labels have been checked by a person (8.1), `dev` is 19 questions on 10 filings (7 of them under 20 pages), and questions on one filing are not independent.
+- The `test` misses were read in detail to find the causes above, as the 8.2 failures already were. A fix tuned on `dev` can be made, but a better `test` score afterwards is not a held-out result.
+
+### Running it
+
+```
+python -m corpgraph.evals.ablation --plans results/eval-20261130-132406.json   # everything; hours of OCR and Docling
+python -m corpgraph.evals.ablation --phases answers,report                     # continue the answers after a quota stop
+```
+
+Every stage saves each result as it finishes, so a stopped run continues. The report in `results/` has no page text.

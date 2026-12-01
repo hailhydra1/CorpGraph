@@ -34,6 +34,9 @@ def configure_tracing(settings: Settings) -> bool:
     return os.environ["LANGSMITH_TRACING"].lower() == "true"
 
 
-def traced_step(name: str) -> Callable[[F], F]:
-    """Record a function (sync or async) as a named step in the trace. Free when tracing is off."""
-    return traceable(name=name, run_type="chain")  # type: ignore[return-value]
+def traced_step(name: str, **options: Any) -> Callable[[F], F]:
+    """Record a function (sync or async) as a named step in the trace. Free when tracing is off.
+
+    `options` go to LangSmith's `traceable`; `process_inputs` / `process_outputs` say what a step
+    records when its arguments are not plain data or its result is large."""
+    return traceable(name=name, run_type="chain", **options)  # type: ignore[return-value]

@@ -43,6 +43,7 @@ from corpgraph.models.triage import PageCandidate, StrategyName, StrategyRun, Tr
 from corpgraph.qa.cancel import check
 from corpgraph.qa.ocr import OCR_SCALE, OcrEngine, crop_header, default_engine, render_page
 from corpgraph.qa.targets import TriageTarget, collapse, heading_hit, score_page, target_for
+from corpgraph.tracing import traced_step
 
 DEFAULT_MAX_OCR_PAGES = 40
 # A scan's contents page is looked for by OCR in the first CONTENTS_SCAN_PAGES pages, and in the
@@ -69,10 +70,22 @@ HEADER_STRIPS_PER_PAGE = 6
 MIN_HEADER_BUDGET = 8
 
 
+class OcrCache(Protocol):
+    """OCR results of ONE document saved across triage runs, each with what it cost to make.
+    `kind` is "page" (the whole page) or "strip" (its title strip)."""
+
+    def get(self, kind: str, page: int) -> tuple[str, float] | None: ...
+
+    def put(self, kind: str, page: int, text: str, seconds: float) -> None: ...
+
+
 class PageReader:
     """Text of the pages of one PDF: the text layer where there is one, otherwise OCR (if there
     is an engine). Reads are cached, so a page OCR'd by one strategy is free for the next, and
-    `ocr_seconds` says what OCR cost."""
+    `ocr_seconds` says what OCR cost.
+
+    With a `cache`, a page read in an earlier run is not OCR'd again, and is charged the seconds
+    it took then: the 8.3 ablation compares strategies on the same text at the same cost."""
 
     def __init__(
         self,
@@ -82,9 +95,11 @@ class PageReader:
         *,
         scale: float = OCR_SCALE,
         cancel: threading.Event | None = None,
+        cache: OcrCache | None = None,
     ) -> None:
         self._document = pdfium.PdfDocument(str(path))
         self._cancel = cancel
+        self._cache = cache
         self._inventory = inventory
         self.engine = engine
         self._scale = scale
@@ -118,12 +133,22 @@ class PageReader:
             return self._header[page]
         if self.engine is None:
             return None
-        check(self._cancel)
-        started = time.perf_counter()
-        strip = crop_header(render_page(self._document, page, self._scale))
-        self._header[page] = self.engine.read(strip)
-        self.header_seconds[page] = time.perf_counter() - started
+        self._header[page], self.header_seconds[page] = self._ocr("strip", page)
         return self._header[page]
+
+    def _ocr(self, kind: str, page: int) -> tuple[str, float]:
+        """OCR a page or its title strip: the text and the seconds it took (render included)."""
+        check(self._cancel)
+        if self._cache and (saved := self._cache.get(kind, page)) is not None:
+            return saved
+        assert self.engine is not None
+        started = time.perf_counter()
+        image = render_page(self._document, page, self._scale)
+        text = self.engine.read(crop_header(image) if kind == "strip" else image)
+        seconds = time.perf_counter() - started
+        if self._cache:
+            self._cache.put(kind, page, text, seconds)
+        return text, seconds
 
     def text(self, page: int) -> str | None:
         """The page's text, or None when it has no text layer and there is no OCR engine."""
@@ -140,10 +165,7 @@ class PageReader:
             finally:
                 pdf_page.close()
         elif self.engine is not None:
-            check(self._cancel)
-            started = time.perf_counter()
-            text = self.engine.read(render_page(self._document, page, self._scale))
-            self.ocr_seconds[page] = time.perf_counter() - started
+            text, self.ocr_seconds[page] = self._ocr("page", page)
         else:
             return None
         self._text[page] = text
@@ -288,6 +310,12 @@ class OutlineStrategy:
         offset = self._find_offset(ctx, contents, first_entry)
         verified = offset is not None
         shift = offset or 0
+        if offset is not None:
+            run.notes.append(
+                f"Contents entry '{first_entry.title}' (printed page {first_entry.printed_page}, "
+                f"listed on PDF page {contents.page}) matched to PDF page "
+                f"{first_entry.printed_page + offset}."
+            )
         sections = []
         for i, specific in matched:
             entry = entries[i]
@@ -521,6 +549,22 @@ def with_neighbours(pages: list[int], page_count: int, radius: int) -> list[int]
     return sorted(wanted)
 
 
+def _trace_inputs(inputs: dict) -> dict:
+    strategies = inputs.get("strategies")
+    return {
+        "pdf": Path(inputs["path"]).name,
+        "target": inputs["target"].label,
+        "use_ocr": inputs.get("use_ocr", True),
+        "strategies": [s.name for s in strategies] if strategies else "chain",
+    }
+
+
+def _trace_outputs(outcome: TriageOutcome) -> dict:
+    # Pages, scores and each strategy's notes. An outcome holds no page text.
+    return outcome.model_dump(mode="json")
+
+
+@traced_step("triage-pdf", process_inputs=_trace_inputs, process_outputs=_trace_outputs)
 def triage_pdf(
     path: str | Path,
     target: TriageTarget,
@@ -533,6 +577,7 @@ def triage_pdf(
     top_pages: int = 3,
     neighbours: int = 1,
     cancel: threading.Event | None = None,
+    ocr_cache: OcrCache | None = None,
 ) -> TriageOutcome:
     """The pages of the PDF at `path` to extract for `target`.
 
@@ -547,7 +592,7 @@ def triage_pdf(
     if not use_ocr:
         engine = None
     outcome = TriageOutcome()
-    with PageReader(path, inventory, engine, cancel=cancel) as reader:
+    with PageReader(path, inventory, engine, cancel=cancel, cache=ocr_cache) as reader:
         ctx = TriageContext(inventory, reader, target, max_ocr_pages=max_ocr_pages)
         if use_ocr and engine is None and inventory.image_only_pages:
             outcome.notes.append("OCR is not installed, so image-only pages cannot be read.")

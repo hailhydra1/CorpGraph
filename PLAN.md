@@ -6,9 +6,9 @@
 
 1. Read this file, then the **Status** section, then the last entries in `DEVLOG.md` (create it if missing).
 2. Work on the **first unchecked feature** in the earliest unfinished phase, unless the user names a different one.
-3. For each feature: briefly explain the design → implement it → add/update tests → run tests → walk the user through the key code so they can explain it in an interview.
+3. For each feature: briefly explain the design → implement it → add/update tests → run tests → walk the user through the key code.
 4. A feature is done only when its **Done when** criteria pass. Then tick its box, update **Status**, and append one line to `DEVLOG.md` (`YYYY-MM-DD — feature — what changed — open questions`).
-5. Never invent metrics. Every number in the README or resume must come from a script in this repo and be recorded in `EVALS.md`.
+5. Never invent metrics. Every number in the README or quoted elsewhere must come from a script in this repo and be recorded in `EVALS.md`.
 6. Companies House APIs change. Before implementing an endpoint, check the current official developer docs (endpoints, auth, rate limits — historically 600 requests per 5 minutes per key) and note anything surprising in `DEVLOG.md`.
 7. **Personal data:** officer and PSC records name real people. Show only what Companies House shows for the company being viewed. Do not build person-centric search, profiles or cross-company aggregation of individuals.
 8. Keep the stack below unless the user agrees to change it. Propose changes to this file; update it only after the user agrees.
@@ -18,7 +18,7 @@
 
 - **Current phase:** 8 (in progress)
 - **Last completed feature:** 8.2 Component metrics, with the held-out `test` run (next: 8.3 Triage ablation)
-- **Notes / decisions:** LangSmith account is in the APAC region (`CORPGRAPH_LANGSMITH_ENDPOINT=https://apac.api.smith.langchain.com`, project `corpgraph`). Python 3.11 only (local and Docker). Docker image build not yet verified. Commits are made by the user; Claude only supplies the message in chat. The 8.1 labels were made by Claude reading page images and no person has checked them yet (see EVALS.md 8.1 caveats); `dev` cases may be tuned on, `test` cases may not. 8.2 `test` run made on 2026-11-30 (64/75 end to end, page recall 37/47; EVALS.md 8.2); `dev` not run. The 30 human spot-check labels are still missing (`results/eval-20261130-132406-human.jsonl`, then `spot-check ... --score`), so do not quote the numbers publicly yet. The `test` failures have now been read: tune only on `dev`, and a held-out claim for a later fix needs new companies.
+- **Notes / decisions:** LangSmith account is in the APAC region (`CORPGRAPH_LANGSMITH_ENDPOINT=https://apac.api.smith.langchain.com`, project `corpgraph`). Python 3.11 only (local and Docker). Docker image build not yet verified. Commits are made by the user; Claude only supplies the message in chat. The 8.1 labels were made by Claude reading page images; a person checked a sample of 20 of 112 on 2026-12-01 and agreed with all of them (see EVALS.md 8.1 caveats); `dev` cases may be tuned on, `test` cases may not. 8.2 `test` run made on 2026-11-30 (64/75 end to end, page recall 37/47; EVALS.md 8.2); `dev` not run. The 30-answer human spot-check was done on 2026-12-01: 28/30 agree with the automatic score (22/30 before six verdicts were revised after Claude asked about them; not blind). Read the EVALS.md 8.2 caveats before quoting any number. The `test` failures have now been read: tune only on `dev`, and a held-out claim for a later fix needs new companies.
 
 ---
 
@@ -33,13 +33,11 @@ You give it a UK company: a name, or optionally a company number. It shows every
 
 **Scope:** UK only (Companies House). Other countries are stretch goals.
 
-**Why it exists (resume angle):** it combines:
+**What it combines:**
 - agentic tool use and routing,
 - document AI on messy scanned PDFs,
 - cost- and latency-aware processing (page triage),
 - measured evals.
-
-It's a public, deeper version of the user's AutoGrouper work at ION.
 
 **LLM access:** All LLM calls go through the **LiteLLM Python SDK**, wrapped in one small module (`llm.py`) so nothing else imports provider SDKs directly. Pin an exact LiteLLM version in the lock file, and upgrade only deliberately after reading the release notes. Models and keys come from config, so any provider works, including an OpenAI-compatible endpoint such as the user's own LLM Gateway, if it exists. The project has **no dependency** on any other repo of the user's.
 
@@ -217,9 +215,6 @@ corpgraph/
 
 - [ ] **11.1 README.** In this order: pitch → live demo → GIF → architecture (Mermaid) → **triage ablation table** → eval results → design decisions (API-first routing, made-up date matching, page triage, iXBRL path, caching) → run locally → limitations (UK only, scanned quality, no quarterly data).
 - [ ] **11.2 Demo video** (~2 min). Search a company → ownership chain → ask "who was the ultimate parent in 2012?" → watch the pages get picked → the cited answer opens the PDF page.
-- [ ] **11.3 Resume bullets.** Write 2 bullets using only numbers from `EVALS.md`, plus links.
-- [ ] **11.4 Interview drill.** Claude plays the interviewer and asks 15–20 questions on routing, page triage, OCR trade-offs, eval design and caching; record weak spots in `DEVLOG.md`.
-
 ## Stretch (only after Phase 11)
 
 - [ ] US support via SEC EDGAR behind the same interfaces

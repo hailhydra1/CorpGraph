@@ -10,6 +10,7 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 from corpgraph.models.answer import Answer
+from corpgraph.models.triage import StrategyRun
 
 # Where a wrong answer first went wrong, earliest stage first (the order the pipeline runs in).
 FailureStage = Literal[
@@ -55,6 +56,9 @@ class TriageTrail(BaseModel):
     pages_ocrd: int = 0
     headers_read: int = 0
     seconds: float = 0.0
+    # What each strategy did: its notes, candidates and the pages it OCR'd. Empty in runs saved
+    # before 8.3.
+    runs: list[StrategyRun] = Field(default_factory=list)
 
 
 class Observed(BaseModel):

@@ -25,9 +25,9 @@ from corpgraph.evals import judge, langsmith_upload, run
 from corpgraph.evals.dataset import load_dataset
 from corpgraph.llm import LLMError
 from corpgraph.models.answer import PipelineEvent
-from corpgraph.models.evalrun import CaseResult, JudgeVerdict
+from corpgraph.models.evalrun import CaseResult, JudgeVerdict, TriageTrail
 from corpgraph.models.extract import ExtractedPage, ExtractionResult
-from corpgraph.models.triage import PageCandidate, TriageOutcome
+from corpgraph.models.triage import PageCandidate, StrategyRun, TriageOutcome
 from corpgraph.qa.pipeline import PipelineTools
 
 
@@ -305,6 +305,14 @@ def test_the_report_holds_config_summary_and_every_case(tmp_path, monkeypatch):
     report = json.loads(target.read_text(encoding="utf-8"))
     assert report["run_id"] == "eval-x" and report["summary"]["passed"] == 1
     assert CaseResult.model_validate(report["cases"][0]).id == "a"
+
+
+def test_a_triage_trail_saved_before_8_3_still_loads_and_new_ones_keep_each_strategys_run():
+    old = TriageTrail.model_validate({"transaction_id": "t", "pages": [1]})
+    assert old.runs == []
+    run_of_one = StrategyRun(strategy="outline", notes=["matched to PDF page 10"])
+    new = TriageTrail(transaction_id="t", runs=[run_of_one])
+    assert TriageTrail.model_validate_json(new.model_dump_json()).runs == [run_of_one]
 
 
 def result_with_page_text(case_id: str = "a") -> CaseResult:

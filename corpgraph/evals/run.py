@@ -101,6 +101,7 @@ class Recorder:
                     pages_ocrd=len(outcome.ocr_pages),
                     headers_read=len(outcome.header_pages),
                     seconds=round(outcome.seconds, 2),
+                    runs=list(outcome.runs),
                 )
             )
             return outcome

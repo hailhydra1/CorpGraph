@@ -37,6 +37,7 @@ import pypdfium2 as pdfium
 from corpgraph.jobs import Job, JobQueue, Progress
 from corpgraph.models.extract import ExtractedPage, ExtractedTable, ExtractionResult
 from corpgraph.qa.cancel import check
+from corpgraph.tracing import traced_step
 
 log = logging.getLogger(__name__)
 
@@ -219,6 +220,17 @@ def _chunks(pages: list[int], size: int) -> list[list[int]]:
 # --- extraction ---------------------------------------------------------------------------------
 
 
+def _trace_inputs(inputs: dict) -> dict:
+    return {"document_id": inputs["document_id"], "pages": inputs["pages"]}
+
+
+def _trace_outputs(result: ExtractionResult) -> dict:
+    # Which pages came from where and what it cost. The text itself shows up in the trace of the
+    # answer step that reads it.
+    return result.model_dump(mode="json", exclude={"pages"})
+
+
+@traced_step("extract-pages", process_inputs=_trace_inputs, process_outputs=_trace_outputs)
 def extract_pages(
     path: str | Path,
     document_id: str,
