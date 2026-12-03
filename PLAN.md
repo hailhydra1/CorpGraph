@@ -17,8 +17,8 @@
 ## Status
 
 - **Current phase:** 8 (in progress)
-- **Last completed feature:** 8.2 Component metrics, with the held-out `test` run (next: 8.3 Triage ablation)
-- **Notes / decisions:** LangSmith account is in the APAC region (`CORPGRAPH_LANGSMITH_ENDPOINT=https://apac.api.smith.langchain.com`, project `corpgraph`). Python 3.11 only (local and Docker). Docker image build not yet verified. Commits are made by the user; Claude only supplies the message in chat. The 8.1 labels were made by Claude reading page images; a person checked a sample of 20 of 112 on 2026-12-01 and agreed with all of them (see EVALS.md 8.1 caveats); `dev` cases may be tuned on, `test` cases may not. 8.2 `test` run made on 2026-11-30 (64/75 end to end, page recall 37/47; EVALS.md 8.2); `dev` not run. The 30-answer human spot-check was done on 2026-12-01: 28/30 agree with the automatic score (22/30 before six verdicts were revised after Claude asked about them; not blind). Read the EVALS.md 8.2 caveats before quoting any number. The `test` failures have now been read: tune only on `dev`, and a held-out claim for a later fix needs new companies.
+- **Last completed feature:** 8.3 Triage ablation (next: 8.4 Iterate + failure analysis)
+- **Notes / decisions:** LangSmith account is in the APAC region (`CORPGRAPH_LANGSMITH_ENDPOINT=https://apac.api.smith.langchain.com`, project `corpgraph`). Python 3.11 only (local and Docker). Docker image build not yet verified. Commits are made by the user; Claude only supplies the message in chat. The 8.1 labels were made by Claude reading page images; a person checked a sample of 20 of 112 on 2026-12-01 and agreed with all of them (see EVALS.md 8.1 caveats); `dev` cases may be tuned on, `test` cases may not. 8.2 `test` run made on 2026-11-30 (64/75 end to end, page recall 37/47; EVALS.md 8.2); `dev` not run. The 30-answer human spot-check was done on 2026-12-01: 28/30 agree with the automatic score (22/30 before six verdicts were revised after Claude asked about them; not blind). Read the EVALS.md 8.2 caveats before quoting any number. The `test` failures have now been read: tune only on `dev`, and a held-out claim for a later fix needs new companies. 8.3 (finished 2026-12-03, EVALS.md 8.3): fast OCR alone found the labelled page on 64/66 scanned-filing questions against 54/66 for the old chain; the app now uses a contents page only in documents of more than 100 pages (the user's choice; the line between 66 and 236 pages is unmeasured). The 8.2 end-to-end run predates this change.
 
 ---
 
@@ -192,7 +192,7 @@ corpgraph/
   - *Done when:* `corpgraph/evals/dataset.jsonl` is complete and its method is described in `EVALS.md`.
 - [x] **8.2 Component metrics.** Planner accuracy, route accuracy, filing-selection accuracy, **page-selection recall** (whether the answer page was among those processed), extraction accuracy for figures, end-to-end correctness (exact or normalised match where possible, LLM-as-judge otherwise, spot-checked against 30 human labels), citation accuracy, correct refusals, latency and cost.
   - *Done when:* the runner writes `results/<run_id>.json`, and the metrics are logged to LangSmith experiments.
-- [ ] **8.3 Triage ablation (headline result).** Compare full-document Docling vs. each triage strategy and the combined chain, on processing time, pages OCR'd, page recall and answer correctness.
+- [x] **8.3 Triage ablation (headline result).** Compare full-document Docling vs. each triage strategy and the combined chain, on processing time, pages OCR'd, page recall and answer correctness.
   - *Done when:* the table is in `EVALS.md`, with the chosen default justified.
 - [ ] **8.4 Iterate + failure analysis.** Fix the weakest component, re-run, and record before → after. Categorise the remaining failures (wrong filing, page missed, OCR or table error, wrong period, hallucination) with examples.
   - *Done when:* both are written up in `EVALS.md`.

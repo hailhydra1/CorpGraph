@@ -180,6 +180,7 @@ def test_a_page_that_is_not_a_contents_page_is_not_read_as_one(text):
     assert parse_scanned_contents(6, text, TITLES) is None
 
 
+@pytest.mark.usefixtures("contents_at_any_length")
 def test_a_scanned_contents_page_on_page_six_is_found_and_read_across_columns(tmp_path):
     pages = [filler(n) for n in range(1, 41)]
     pages[5] = TWO_COLUMN_CONTENTS  # PDF page 6
@@ -191,6 +192,7 @@ def test_a_scanned_contents_page_on_page_six_is_found_and_read_across_columns(tm
     assert 6 in run.pages_ocrd and engine.reads <= 9
 
 
+@pytest.mark.usefixtures("contents_at_any_length")
 def test_a_contents_page_beyond_the_eighth_page_is_not_looked_for(tmp_path):
     pages = [filler(n) for n in range(1, 41)]
     pages[9] = TWO_COLUMN_CONTENTS  # PDF page 10
@@ -200,12 +202,12 @@ def test_a_contents_page_beyond_the_eighth_page_is_not_looked_for(tmp_path):
     assert engine.reads == 8
 
 
-def test_a_short_scan_keeps_the_five_page_window(tmp_path):
-    pages = [filler(n) for n in range(1, 21)]
-    pages[5] = TWO_COLUMN_CONTENTS  # PDF page 6 of 20: not worth reading 6 pages to find
-    path, engine = make(tmp_path, pages, scan=range(1, 21))
+def test_a_scan_of_100_pages_or_fewer_spends_no_ocr_on_a_contents_page(tmp_path):
+    pages = [filler(n) for n in range(1, 41)]
+    pages[5] = TWO_COLUMN_CONTENTS
+    path, engine = make(tmp_path, pages, scan=range(1, 41))
     run = OutlineStrategy().rank(context(path, TURNOVER, engine))
-    assert not run.confident and engine.reads == 5
+    assert not run.candidates and run.pages_ocrd == [] and engine.reads == 0
 
 
 # --- header scan: when the pages do not fit in the budget -------------------------------------
@@ -291,10 +293,9 @@ def test_notes_questions_are_still_read_from_the_back_with_no_header_scan(tmp_pa
 def test_title_strips_are_counted_in_the_outcome(tmp_path):
     path, engine = titled_document(tmp_path, 40, 30)
     outcome = triage_pdf(path, TURNOVER, engine=engine, max_ocr_pages=8)
-    # Pages 1-8 were already read in full (looking for a contents page), so need no strip.
-    assert outcome.header_pages == list(range(9, 41))
-    assert outcome.ocr_pages == [*range(1, 9), 30] and 30 in outcome.pages
-    assert "32 title strips" in render_outcome(outcome)
+    assert outcome.header_pages == list(range(1, 41))
+    assert outcome.ocr_pages == [30] and 30 in outcome.pages
+    assert "40 title strips" in render_outcome(outcome)
 
 
 def test_a_page_read_in_full_answers_a_header_read_from_the_cache(tmp_path):

@@ -235,6 +235,7 @@ def contents_doc(tmp_path, cover_pages, entries):
     return pages
 
 
+@pytest.mark.usefixtures("contents_at_any_length")
 def test_contents_entry_with_no_end_page_runs_to_the_page_before_the_next_entry(tmp_path):
     pages = contents_doc(
         tmp_path,
@@ -249,6 +250,7 @@ def test_contents_entry_with_no_end_page_runs_to_the_page_before_the_next_entry(
     assert "contents page" in run.candidates[0].reason
 
 
+@pytest.mark.usefixtures("contents_at_any_length")
 def test_contents_page_numbers_are_matched_to_pdf_pages_whatever_the_offset(tmp_path):
     # A cover and the contents page come before printed page 1: PDF page = printed page + 2.
     entries = ["Strategic report 1", "Directors' report 2", "Balance sheet 3", "Notes 4 - 9"]
@@ -260,6 +262,7 @@ def test_contents_page_numbers_are_matched_to_pdf_pages_whatever_the_offset(tmp_
     assert run.candidates[0].page == 5
 
 
+@pytest.mark.usefixtures("contents_at_any_length")
 def test_contents_page_whose_titles_are_not_on_the_pages_is_not_trusted(tmp_path):
     pages = contents_doc(
         tmp_path, 0, ["Strategic report 2", "Balance sheet 4", "Notes 5 - 12"]
@@ -270,6 +273,7 @@ def test_contents_page_whose_titles_are_not_on_the_pages_is_not_trusted(tmp_path
     assert any("could not be matched" in note for note in run.notes)
 
 
+@pytest.mark.usefixtures("contents_at_any_length")
 def test_contents_page_is_not_scored_as_an_answer(tmp_path):
     # The contents page names every heading; it must not outrank the real balance sheet.
     pages = contents_doc(tmp_path, 0, ["Strategic report 2", "Balance sheet 4", "Notes 5 - 12"])
@@ -291,6 +295,7 @@ def test_no_bookmark_or_contents_entry_for_the_question_is_not_confident(tmp_pat
     assert not run.confident and not run.candidates and run.notes
 
 
+@pytest.mark.usefixtures("contents_at_any_length")
 def test_a_scanned_contents_page_is_read_by_ocr_from_the_first_pages(tmp_path):
     entries = ["Strategic report 2", "Balance sheet 4", "Notes 5 - 12"]
     pages = [filler(1), ["CONTENTS", *entries]] + [filler(n) for n in range(3, 14)]
@@ -304,11 +309,34 @@ def test_a_scanned_contents_page_is_read_by_ocr_from_the_first_pages(tmp_path):
     assert engine.reads == 4
 
 
+@pytest.mark.usefixtures("contents_at_any_length")
 def test_a_scanned_contents_page_is_left_alone_when_there_is_no_ocr_engine(tmp_path):
     pages = [filler(1), ["CONTENTS", "A 2", "B 3", "C 4"]] + [filler(n) for n in range(3, 8)]
     path, _ = make(tmp_path, pages, scan=range(1, 8))
     run = OutlineStrategy().rank(context(path, OWNERSHIP, None))
     assert not run.confident and not run.pages_ocrd
+
+
+@pytest.mark.parametrize(("length", "used"), [(100, False), (101, True)])
+def test_a_contents_page_names_a_section_only_in_a_document_of_over_100_pages(
+    tmp_path, length, used
+):
+    pages = [filler(n) for n in range(1, length + 1)]
+    pages[0] = ["CONTENTS", "Strategic report 2", "Balance sheet 4", "Notes 5 - 12"]
+    pages[3] = BALANCE_SHEET
+    path, _ = make(tmp_path, pages)
+    run = OutlineStrategy().rank(context(path, NET_ASSETS))
+    assert (run.confident, run.section_pages) == ((True, [4]) if used else (False, []))
+    assert any("more than 100 pages" in note for note in run.notes) is not used
+
+
+def test_a_contents_page_not_used_for_a_section_is_still_never_scored(tmp_path):
+    pages = contents_doc(tmp_path, 0, ["Strategic report 2", "Balance sheet 4", "Notes 5 - 12"])
+    pages[3] = BALANCE_SHEET
+    path, _ = make(tmp_path, pages)
+    outcome = triage_pdf(path, NET_ASSETS, use_ocr=False)
+    assert outcome.chosen_by == "text_layer"
+    assert [c.page for c in outcome.candidates] == [4]
 
 
 # --- (b) text layer ---------------------------------------------------------------------------
@@ -509,6 +537,8 @@ class Case:
     chosen_by: str
     scan: set[int] = field(default_factory=set)
     outline: list | None = None
+    # Stands for a document long enough for its contents page to be used.
+    long_document: bool = False
 
 
 def _pages(count: int, **special: list[str]) -> list[list[str]]:
@@ -539,6 +569,7 @@ CASES = [
         TURNOVER,
         5,
         "outline",
+        long_document=True,
     ),
     Case(
         "contents page, printed numbers shifted by two",
@@ -551,6 +582,7 @@ CASES = [
         NET_ASSETS,
         5,
         "outline",
+        long_document=True,
     ),
     Case(
         "digital, no outline, ownership", _pages(8, p6=OWNERSHIP_NOTE), OWNERSHIP, 6, "text_layer"
@@ -589,6 +621,7 @@ CASES = [
         5,
         "outline",
         scan=set(range(1, 14)),
+        long_document=True,
     ),
     Case(
         "digital front, scanned notes",
@@ -610,7 +643,9 @@ CASES = [
 
 
 @pytest.mark.parametrize("case", CASES, ids=[c.name for c in CASES])
-def test_the_chain_picks_the_answer_page(tmp_path, case):
+def test_the_chain_picks_the_answer_page(tmp_path, request, case):
+    if case.long_document:
+        request.getfixturevalue("contents_at_any_length")
     path, engine = make(tmp_path, case.pages, scan=case.scan, outline=case.outline)
     outcome = triage_pdf(path, case.target, engine=engine)
     assert outcome.candidates and outcome.candidates[0].page == case.answer, render_outcome(outcome)

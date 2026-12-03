@@ -8,7 +8,8 @@ For every dataset question whose answer is on a labelled PDF page, the labelled 
 (filing selection is measured in 8.2) and each arm chooses the pages the answer model sees:
 
     full        Docling reads every page; the same keyword scoring as triage then picks the pages
-    outline     bookmarks / contents page only
+    outline     bookmarks / contents page only (since the ablation's result, the contents page
+                is used only in long documents; see qa/triage.py)
     text_layer  keyword scan of pages with a text layer only
     fast_ocr    fast OCR keyword scan only
     chain       outline, then text layer, then fast OCR (what the pipeline does)
@@ -73,7 +74,6 @@ from corpgraph.qa.planner import plan_question
 from corpgraph.qa.targets import TriageTarget, score_page, target_for
 from corpgraph.qa.triage import (
     CONTENTS_OCR_PAGES,
-    LONG_DOCUMENT_PAGES,
     OcrStrategy,
     OutlineStrategy,
     TextLayerStrategy,
@@ -91,6 +91,8 @@ PHASES = ("plan", "triage", "docling", "answers", "report")
 # As in the pipeline: the best candidates and the page either side of each.
 TOP_PAGES = 3
 NEIGHBOURS = 1
+# The `full` arm looks for the contents page (to leave it unscored) further into a long document.
+LONG_DOCUMENT_PAGES = 30
 # After this many questions in a row with no model, stop asking (a daily quota is spent).
 GIVE_UP_AFTER = 3
 

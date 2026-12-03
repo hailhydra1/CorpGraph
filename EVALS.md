@@ -88,6 +88,9 @@ Real OCR on the real scan (CPU, one run each; taken from the CLI output, not sav
 - "Ranked first" misses: profit before tax without a contents page ranks the APM page "Income statement" (219) above the real statement; cash ranks the balance sheet (125) above the cash flow statement (128). The right page is still among the pages sent on.
 
 
+Since 8.3, the contents page is used only in documents of more than 100 pages (see 8.3, "The change made to the app").
+
+
 ## 6.4 iXBRL fast path
 
 **Check:** `pytest tests/test_ixbrl_fixtures.py` (offline, 58 tests). **Data:** `tests/fixtures/ixbrl/`, the XHTML accounts of 7 real small companies as Companies House serves them (names of directors, secretaries and auditors replaced by `REDACTED`; every number untouched, checked by comparing the parsed facts before and after).
@@ -336,7 +339,7 @@ A question **passes** when `correct` and `citation` both hold. For a question th
 
 **Script:** `python -m corpgraph.evals.ablation` (live: Companies House, models, OCR, Docling; saved work under `.cache/ablation/`).
 
-> **Not finished.** Page recall and processing time are complete for both splits, and answers are complete for `dev`. On `test`, only 19 of 47 questions are scored for every method (at most 88 answer calls left; the free daily model quota ran out). `test` answer scores are left out until they are complete.
+**Result file:** `results/ablation-20261202-234852.json` (all 66 questions scored for every method). The answers were collected over several days because of free model quotas. Of the 192 saved answers, 171 are from Groq `gpt-oss-120b` and 21 from Gemini `gemini-3.5-flash`, the fallback when Groq is rate limited; all of Gemini's are on `test` (see below). The 9 judge verdicts are all from `gpt-oss-120b`.
 
 **What is compared.** The 66 questions whose label says "answered" and names a filing and PDF page: 19 `dev` (10 filings, 204 pages) and 47 `test` (11 filings, 436 pages). The labelled filing is **given**, so this measures page choice and what follows from it, not filing selection. **All 21 filings are scans with no bookmarks.**
 
@@ -366,20 +369,26 @@ A question **passes** when `correct` and `citation` both hold. For a question th
 
 **The rule picks `fast_ocr`.** `full` and `fast_ocr` have the best recall (19/19). `chain`, at 17/19, is one question outside the allowance. Both remaining methods answered 19/19 and `fast_ocr` has the lower median (60.4 s against 131 s). All answers came from one model (`gpt-oss-120b` on Groq), and identical evidence for a question was sent only once.
 
-**How strong that is:** not very, on `dev` alone. `chain` falls out by one question, and both of its `dev` misses are the same filing (Fidessa's 2018 accounts) with the same cause. It was also faster than `fast_ocr` (48.3 s against 60.4 s, a gap smaller than the timing variation below). `test` page recall, not used to choose, points the same way.
+**How strong that is:** not very, on `dev` alone. `chain` falls out by one question, and both of its `dev` misses are the same filing (Fidessa's 2018 accounts) with the same cause. It was also faster than `fast_ocr` (48.3 s against 60.4 s, a gap smaller than the timing variation below). `test`, not used to choose, points the same way.
 
-### `test` (47 questions): pages and time
+### `test` (47 questions)
 
-| Method | Page recall | Labelled page ranked first | Median processing time | Median pages OCR'd by triage | Median pages through Docling |
-|---|---|---|---|---|---|
-| `full` | 45/47 | 36/47 | 356.3 s | 0 | 42 |
-| `outline` | 7/47 | 3/47 | 47.7 s | 6 | 0 |
-| `text_layer` | 0/47 | 0/47 | 0 s | 0 | 0 |
-| `fast_ocr` | 45/47 | 39/47 | 145.6 s | 2 | 3 |
-| `chain` | 37/47 | 29/47 | 131.6 s | 10 | 4 |
-| `labelled` | 47/47 | 47/47 | - | 0 | 3 |
+| Method | Page recall | Labelled page ranked first | Correct | Wrong shown as answered | Correct and cited | Median processing time | Median pages OCR'd by triage | Median pages through Docling |
+|---|---|---|---|---|---|---|---|---|
+| `full` | 45/47 | 36/47 | 43/47 | 0 | 41/47 | 356.3 s | 0 | 42 |
+| `outline` | 7/47 | 3/47 | 9/47 | 3 | 7/47 | 47.7 s | 6 | 0 |
+| `text_layer` | 0/47 | 0/47 | 0/47 | 0 | 0/47 | 0 s | 0 | 0 |
+| `fast_ocr` | 45/47 | 39/47 | 42/47 | 1 | 42/47 | 145.6 s | 2 | 3 |
+| `chain` | 37/47 | 29/47 | 35/47 | 3 | 34/47 | 131.6 s | 10 | 4 |
+| `labelled` | 47/47 | 47/47 | 45/47 | 1 | 45/47 | - | 0 | 3 |
 
-A method that finds no page runs no Docling, so a low time can mean it did nothing. `fast_ocr` stops at the first page with a strong keyword match (and reads from the back for ownership questions), which is why its median number of pages read in full is small; on long filings it also reads many page title strips.
+A method that finds no page runs no Docling, so a low time can mean it did nothing. `fast_ocr` stops at the first page with a strong keyword match (and reads from the back for ownership questions), which is why its median number of pages read in full is small; on long filings it also reads many page title strips. `outline` has 9 correct against 7 pages found because two ownership answers (Jaguar Land Rover 2014, Boots 2015) were correct from a page other than the labelled one; they do not count as cited.
+
+**Reading the answers:**
+- **`fast_ocr` against `full`:** 42 against 43 correct. They differ on 5 questions (`full` alone right on 3, `fast_ocr` alone on 2), so this set shows no difference in correctness between them (95% intervals 77-95% and 80-97%).
+- **`fast_ocr` against `chain`:** `fast_ocr` was right on 7 questions that `chain` got wrong, and `chain` on none that `fast_ocr` got wrong. The 7 come from only 3 filings (Jaguar Land Rover 2014, Boots 2015, Asda 2017), and questions on one filing are not independent. Two of `chain`'s 3 wrong answers shown as answered follow from its page choice (a wrong parent company for Boots and for Asda).
+- **The answer step is not perfect with the right page:** `labelled` got 45/47. For Vodafone's 2013 turnover the model gave "£2.3 million", the number in the note-reference column, with a citation that passed the quote check; this is also `fast_ocr`'s one wrong answer shown as answered. For Vodafone's ultimate parent the answer named the right company, but its quote had "..." in the middle, could not be found on the page, and so was marked unverified (also seen on Sky's). `fast_ocr`'s other misses: Sky's ultimate parent (that unverified quote) and Argos's two ownership questions (no page found).
+- **Mixed models:** 25 of the method-and-question results on `test` rest on a Gemini answer, unevenly: 13 for `full`, 3 for `fast_ocr`, 4 for `chain`, 2 for `outline`, 3 for `labelled`. So the one-question gap between `full` and `fast_ocr` is not a controlled comparison.
 
 ### Total time when results are reused
 
@@ -419,9 +428,20 @@ This confirms the cause suspected in 8.2. In all seven filings where `outline` r
 ### What this does not show
 
 - **Digital PDFs, mixed PDFs and bookmarks are not tested.** `fast_ocr` reads only image-only pages, so on its own it **finds nothing in a fully digital PDF**; `text_layer`'s 0 here means there was nothing for it to read, not that it is bad. The result is about scanned filings without bookmarks.
-- On a pure scan, a chain of `text_layer` then `fast_ocr` chooses the same pages at the same cost as `fast_ocr` alone, because `text_layer` has nothing to read. The app's default has **not** been changed.
+- **Long annual reports are not tested.** The 21 filings have 7 to 66 pages. In 6.2, on one 236-page scan (which triage had been tuned on), finding the section from the contents page took a turnover question 48.8 s, against 633 s without it.
+- On a pure scan, a chain of `text_layer` then `fast_ocr` chooses the same pages at the same cost as `fast_ocr` alone, because `text_layer` has nothing to read.
 - The labelled filing is given, only some labels have been checked by a person (8.1), `dev` is 19 questions on 10 filings (7 of them under 20 pages), and questions on one filing are not independent.
 - The `test` misses were read in detail to find the causes above, as the 8.2 failures already were. A fix tuned on `dev` can be made, but a better `test` score afterwards is not a held-out result.
+
+### The change made to the app (2026-12-03)
+
+The app still runs a chain, but `outline` now uses a printed contents page **only in documents of more than 100 pages**. Bookmarks are used at any length, as before, and a contents page that has a text layer is still never scored as an answer page. So on a scan of 100 pages or fewer without bookmarks the app now does what `fast_ocr` did.
+
+- **Why not remove the contents page altogether:** the result above comes from filings of 7 to 66 pages, and on the one long report measured (6.2, 236 pages) the contents page saved about ten minutes. **The 100-page line is a judgement made after seeing these results**: nothing between 66 and 236 pages was measured, and the 236-page report is a single document that triage was tuned on.
+- **Check on the 66 questions:** the new default, run with the saved OCR text, chose the same pages and OCR'd the same number of pages as `fast_ocr` on 66 of 66 (64 labelled pages found). It is a check that the code does what was measured, not a new result.
+- **Check on the 6.2 replay** (offline, 12 cases): 12/12 found and 11 ranked first, as before. The six cases on the 236-page report are unchanged. The six on the 39-page filing now go through `fast_ocr` and read more pages: all 39 for turnover, against 4 before.
+- **Not tested:** bookmarks, and contents pages in digital PDFs of 100 pages or fewer, which are no longer used to find a section.
+- **Which code each number belongs to:** the tables above, and the 8.2 end-to-end run, used the earlier chain (triage code at commit `e939a65`). Running the ablation now would give different `outline` and `chain` rows. The end-to-end `test` run has not been repeated with the new default.
 
 ### Running it
 

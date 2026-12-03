@@ -41,7 +41,7 @@ flowchart TD
     R -- needs filings --> S[Select filings by the date the accounts are made up to]
     S --> X{Is the figure tagged in iXBRL?}
     X -- yes --> TAG[Read the tag, no OCR]
-    X -- no --> T[Page triage: contents page, text layer, fast OCR]
+    X -- no --> T[Page triage: bookmarks, text layer, fast OCR]
     T --> D[Docling reads only the chosen pages]
     D --> A[LLM answers with a quote for each fact]
     A --> V[Code checks each quote is on the cited page]
@@ -63,7 +63,7 @@ The methods, limitations and failures are written up in [EVALS.md](EVALS.md). Th
 
 ### End to end, held-out test set
 
-75 questions on 10 companies that no prompt or rule had been tuned on:
+75 questions on 10 companies that no prompt or rule had been tuned on. This run was made before the change to page finding described below, and has not been repeated since.
 
 | Measure | Result |
 |---|---|
@@ -80,16 +80,15 @@ The methods, limitations and failures are written up in [EVALS.md](EVALS.md). Th
 
 66 questions whose answer is on a known page of a scanned filing. The correct filing is given, so this compares only page finding and what follows. `dev` was used to choose the method; `test` was not.
 
-| Method | `dev` page found | `dev` correct | `dev` median time | `test` page found | `test` median time |
-|---|---|---|---|---|---|
-| Docling on every page | 19/19 | 19/19 | 131 s | 45/47 | 356.3 s |
-| Fast OCR scan | 19/19 | 19/19 | 60.4 s | 45/47 | 145.6 s |
-| Chain (what the app uses now) | 17/19 | 17/19 | 48.3 s | 37/47 | 131.6 s |
-| Contents page only | 7/19 | 7/19 | 35.3 s | 7/47 | 47.7 s |
+| Method | `dev` page found | `dev` correct | `dev` median time | `test` page found | `test` correct | `test` median time |
+|---|---|---|---|---|---|---|
+| Docling on every page | 19/19 | 19/19 | 131 s | 45/47 | 43/47 | 356.3 s |
+| Fast OCR scan | 19/19 | 19/19 | 60.4 s | 45/47 | 42/47 | 145.6 s |
+| Chain (what the app used until this test) | 17/19 | 17/19 | 48.3 s | 37/47 | 35/47 | 131.6 s |
+| Contents page only | 7/19 | 7/19 | 35.3 s | 7/47 | 9/47 | 47.7 s |
 
-*Test-set answer scores for this comparison are still being run.*
-
-- **A rule fixed before the first run picked the fast OCR scan**, using `dev` only. The app has not been switched yet.
+- **A rule fixed before the first run picked the fast OCR scan**, using `dev` only.
+- **The app now works that way on scans of up to 100 pages without bookmarks.** Longer ones still use a contents page, because on one 236-page scan it cut finding a figure from 633 s to 48.8 s. The 100-page line is a judgement: nothing between 66 and 236 pages was measured.
 - **The saving applies to the first question about a filing.** Docling on every page can be reused by later questions. Counting that reuse over all 66 questions, full Docling took less total time than the fast OCR scan (7,249 s against 9,491 s).
 - **The contents-page step hurt.** In the chain it can confidently pick the wrong section, so the OCR scan never runs.
 - All 21 filings are scans without bookmarks, so this says nothing about digital PDFs. Each time is a single measurement on one laptop, and repeat timings varied.

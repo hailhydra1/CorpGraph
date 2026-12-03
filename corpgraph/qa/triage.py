@@ -4,8 +4,9 @@ Extraction (Docling, 6.3) is slow, and reading a whole 200-page annual report to
 is wasteful. Triage ranks the pages first, cheapest evidence first, behind one interface
 (`TriageStrategy.rank`):
 
-    (a) outline    bookmarks, or a printed contents page, name the section (free; for a scan the
-                   first pages are read by OCR to find the contents page)
+    (a) outline    bookmarks name the section (free). In a document of more than
+                   CONTENTS_LOOKUP_OVER_PAGES pages a printed contents page may name it too (for a
+                   scan the first pages are read by OCR to find it)
     (b) text_layer keyword scan of the pages that already have a text layer (free)
     (c) fast_ocr   low-resolution OCR of image-only pages, scored on the same keywords (slow)
 
@@ -32,7 +33,6 @@ from typing import Protocol
 import pypdfium2 as pdfium
 
 from corpgraph.filings.inventory import (
-    CONTENTS_SCAN_PAGES,
     inventory_pdf,
     parse_contents_page,
     parse_scanned_contents,
@@ -46,13 +46,14 @@ from corpgraph.qa.targets import TriageTarget, collapse, heading_hit, score_page
 from corpgraph.tracing import traced_step
 
 DEFAULT_MAX_OCR_PAGES = 40
-# A scan's contents page is looked for by OCR in the first CONTENTS_SCAN_PAGES pages, and in the
-# first CONTENTS_OCR_PAGES of a long document: annual reports start with a cover and a highlights
-# page, so the contents can be on page 6 (Tesco PLC 2026). Each page costs about 8 s, but a found
-# contents page turns a search of the whole document into one section. A short document is not
-# worth it: reading 8 front pages of a 10-page scan is reading most of it.
+# The contents page is used to find a section only in documents longer than this. On 21 scanned
+# filings of 7-66 pages the 8.3 ablation found it cost pages (fast OCR alone found 64 of 66
+# answer pages, the chain that used it 54); on one 236-page scan it saved about ten minutes of
+# OCR (EVALS.md 6.2). Nothing in between was measured, so where the line sits is a judgement.
+CONTENTS_LOOKUP_OVER_PAGES = 100
+# A scan's contents page is looked for by OCR in this many first pages: annual reports start with
+# a cover and a highlights page, so the contents can be on page 6 (Tesco PLC 2026).
 CONTENTS_OCR_PAGES = 8
-LONG_DOCUMENT_PAGES = 30
 # A section this short or shorter is taken as the answer; a longer one only narrows the search.
 SMALL_SECTION = 3
 # A contents line with no end page and nothing after it: assume the section runs this long.
@@ -236,9 +237,9 @@ def _title_match(title: str, target: TriageTarget) -> bool | None:
 
 
 class OutlineStrategy:
-    """Bookmarks first, then the printed contents page, then (for a scan) a contents page read by
-    OCR from the first pages. Finds a section, not a page: the pages of the section are the
-    candidates, first page best."""
+    """Bookmarks first. Then, only in a long document (see CONTENTS_LOOKUP_OVER_PAGES), the
+    printed contents page, which for a scan is read by OCR from the first pages. Finds a section,
+    not a page: the pages of the section are the candidates, first page best."""
 
     name: StrategyName = "outline"
     narrows = True
@@ -250,11 +251,19 @@ class OutlineStrategy:
         sections = self._from_bookmarks(ctx)
         verified = True
         source = "bookmarks"
-        if not sections:
+        if not sections and ctx.inventory.page_count > CONTENTS_LOOKUP_OVER_PAGES:
             source = "contents page"
             sections, verified = self._from_contents(ctx, run)
+        elif not sections and ctx.inventory.contents_page:
+            # Not used to find a section, but it names every heading, so it is never scored.
+            ctx.skip.add(ctx.inventory.contents_page.page)
         if not sections:
             run.notes.append("No bookmark or contents entry names a section for this question.")
+            if ctx.inventory.page_count <= CONTENTS_LOOKUP_OVER_PAGES:
+                run.notes.append(
+                    "A contents page is only used to find a section in documents of more than "
+                    f"{CONTENTS_LOOKUP_OVER_PAGES} pages."
+                )
             return
         # Specific sections beat broad ones; a broad one is only used when there is no specific.
         if any(s.specific for s in sections):
@@ -344,12 +353,8 @@ class OutlineStrategy:
         """A scan has no text for the inventory to find a contents page in, so read the first
         pages by OCR until one parses. Costs a few pages of OCR, and pays off by turning a
         whole-document search into a section."""
-        window = (
-            CONTENTS_OCR_PAGES
-            if ctx.inventory.page_count >= LONG_DOCUMENT_PAGES
-            else CONTENTS_SCAN_PAGES
-        )
-        front = [p.number for p in ctx.inventory.pages[:window] if not p.has_text_layer]
+        pages = ctx.inventory.pages[:CONTENTS_OCR_PAGES]
+        front = [p.number for p in pages if not p.has_text_layer]
         if not front or not ctx.reader.can_ocr:
             return None
         titles = (*ctx.target.titles, *ctx.target.generic_titles)
